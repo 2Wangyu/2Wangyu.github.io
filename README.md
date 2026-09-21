@@ -11,6 +11,7 @@ https://2wangyu.github.io/
 - Excel 处理：PDF 表格、图片表格、DOCX 表格转 Excel；文件仅在浏览器内存中处理，单文件最大 20 MB
 - 页面视觉：`assets/css/styles.css`
 - 联系方式：`index.html` 中的 `contact` 区域
+- 学习日志：`assets/js/blog-data.js`，新增一条记录后会自动出现在 `blog.html` 和首页最新记录区
 
 ## 本地预览
 
@@ -24,6 +25,10 @@ https://2wangyu.github.io/
 4. 等待部署完成后访问 GitHub 提供的网址。
 
 发布前请在 `assets/js/data.js` 和 `index.html` 中替换示例项目、经历与联系方式。工具中心的文本、JSON、时间戳和密码处理均在访问者的浏览器本地完成。
+
+## 每日学习记录
+
+在 `assets/js/blog-data.js` 的 `BLOG_POSTS` 数组顶部新增一条记录，填写 `slug`、`date`、`title`、`category`、`summary`、`tags` 和 `content`。日期使用 `YYYY-MM-DD` 格式，网页会按数组顺序展示，建议始终把最新记录放在最前面。
 
 ## Excel 处理说明
 

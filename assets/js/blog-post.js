@@ -1,0 +1,67 @@
+import { BLOG_POSTS, findPost } from "./blog-data.js";
+
+function element(tagName, className, text) {
+  const node = document.createElement(tagName);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+
+function formatDate(date) {
+  return new Intl.DateTimeFormat("zh-CN", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }).format(new Date(`${date}T00:00:00`));
+}
+
+function renderNotFound(root) {
+  document.title = "记录未找到 · 余旺";
+  const section = element("section", "not-found");
+  section.append(
+    element("p", "eyebrow", "LOG NOT FOUND / 404"),
+    element("h1", "", "这篇记录暂时不存在"),
+    element("p", "", "可能是链接发生变化，也可能这篇学习记录还在整理中。"),
+  );
+  const link = element("a", "text-link", "返回学习日志  ↗");
+  link.href = "blog.html";
+  section.append(link);
+  root.append(section);
+}
+
+function renderPost(root, post) {
+  document.title = `${post.title} · 学习日志`;
+  const hero = element("section", "blog-post-hero");
+  const meta = element("div", "detail-meta");
+  meta.append(
+    element("span", "", "LEARNING LOG"),
+    element("time", "", formatDate(post.date)),
+    element("span", "", post.category),
+  );
+  hero.append(meta, element("h1", "", post.title), element("p", "", post.summary));
+
+  const content = element("article", "blog-post-content");
+  for (const [index, section] of post.content.entries()) {
+    const block = element("section", "blog-post-content__section");
+    block.append(element("span", "", String(index + 1).padStart(2, "0")), element("h2", "", section.heading));
+    for (const paragraph of section.paragraphs) block.append(element("p", "", paragraph));
+    content.append(block);
+  }
+
+  const footer = element("section", "blog-post-close");
+  const tags = element("ul", "detail-tags");
+  tags.setAttribute("aria-label", "文章标签");
+  for (const tag of post.tags) tags.append(element("li", "", tag));
+  const link = element("a", "text-link", "返回全部学习记录  ↗");
+  link.href = "blog.html";
+  footer.append(tags, link);
+  root.append(hero, content, footer);
+}
+
+if (typeof document !== "undefined") {
+  const root = document.querySelector("#blog-post");
+  const slug = new URLSearchParams(location.search).get("id");
+  const post = findPost(BLOG_POSTS, slug);
+  if (post) renderPost(root, post);
+  else renderNotFound(root);
+}

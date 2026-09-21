@@ -10,7 +10,6 @@ test("home page contains the entrance and portfolio landmarks", async () => {
     "id=\"enter-site\"",
     "id=\"site-shell\"",
     "id=\"projects-grid\"",
-    "id=\"tools-grid\"",
   ]) {
     assert.match(html, new RegExp(token));
   }
@@ -19,23 +18,40 @@ test("home page contains the entrance and portfolio landmarks", async () => {
   assert.match(html, /prefers-reduced-motion/);
 });
 
+test("home page exposes the learning log entry point", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+
+  assert.match(html, /href="#blog"[^>]*>\s*博客\s*</);
+  assert.match(html, /id="blog"/);
+  assert.match(html, /id="latest-blog"/);
+});
+
+test("learning log pages use the local blog data module", async () => {
+  const [listPage, detailPage, script] = await Promise.all([
+    readFile(new URL("../blog.html", import.meta.url), "utf8"),
+    readFile(new URL("../blog-post.html", import.meta.url), "utf8"),
+    readFile(new URL("../assets/js/blog.js", import.meta.url), "utf8"),
+  ]);
+
+  assert.match(listPage, /id="blog-list"/);
+  assert.match(detailPage, /id="blog-post"/);
+  assert.match(script, /blog-data\.js/);
+});
+
 test("home page uses only local assets", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.doesNotMatch(html, /https?:\/\//);
 });
 
-test("home page links to the real tool center", async () => {
+test("home page leaves the public tool module empty", async () => {
   const [html, app] = await Promise.all([
     readFile(new URL("../index.html", import.meta.url), "utf8"),
     readFile(new URL("../assets/js/app.js", import.meta.url), "utf8"),
   ]);
-  assert.match(html, /href="tools\.html"/);
+  assert.match(html, /<section[^>]+id="tools"/);
+  assert.doesNotMatch(html, /id="tools-grid"|href="tools\.html"|进入工具中心/);
   assert.match(app, /project\.html\?id=/);
-  for (const id of ["text-stats", "json-formatter", "timestamp", "password"]) {
-    assert.match(app, new RegExp(`"${id}"`));
-  }
-  assert.match(app, /tools\.html#\$\{id\}/);
-  assert.doesNotMatch(app, /coming-soon/);
+  assert.doesNotMatch(app, /renderTools|toolsGrid|tools\.html#/);
   assert.doesNotMatch(app, /innerHTML\s*=/);
 });
 

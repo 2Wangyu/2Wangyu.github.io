@@ -1256,6 +1256,203 @@ a {
   color: var(--muted);
 }
 
+.latest-blog {
+  padding-top: 0;
+}
+
+.blog-preview,
+.blog-list {
+  display: grid;
+  gap: 1px;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.blog-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.32fr 1fr auto;
+  gap: 2rem;
+  align-items: start;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--ink-soft);
+  color: var(--text);
+  text-decoration: none;
+  transition: background 0.25s ease;
+}
+
+.blog-card:hover {
+  background: #111920;
+}
+
+.blog-card__meta,
+.blog-card__copy .eyebrow,
+.blog-tags,
+.blog-card__arrow {
+  font-family: "Microsoft YaHei UI", sans-serif;
+}
+
+.blog-card__meta {
+  display: grid;
+  gap: 0.5rem;
+  color: var(--dim);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.blog-card__meta span {
+  color: var(--signal);
+}
+
+.blog-card__copy h2 {
+  margin: 0.75rem 0;
+  font-size: clamp(1.7rem, 3.3vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.blog-card__copy > p:last-child {
+  max-width: 38rem;
+  margin: 0;
+  color: var(--muted);
+}
+
+.blog-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.blog-tags li {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.42rem 0.65rem;
+  color: var(--muted);
+  font-size: 0.65rem;
+  line-height: 1;
+}
+
+.blog-card__arrow {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.25rem;
+  color: var(--signal);
+  font-size: 1.25rem;
+  transition: transform 0.25s ease;
+}
+
+.blog-card:hover .blog-card__arrow {
+  transform: translate(0.25rem, -0.25rem);
+}
+
+.latest-blog__more {
+  margin-top: 2rem;
+}
+
+.blog-main {
+  width: min(100%, calc(var(--max) + var(--pad) * 2));
+  margin: 0 auto;
+  padding: 0 var(--pad) clamp(6rem, 12vw, 11rem);
+}
+
+.blog-hero {
+  min-height: 63svh;
+  padding-top: clamp(5rem, 12vw, 11rem);
+}
+
+.blog-hero .eyebrow {
+  color: var(--signal);
+}
+
+.blog-hero h1,
+.blog-post-hero h1 {
+  max-width: 10ch;
+  margin: 1.5rem 0 2rem;
+  font-size: clamp(4rem, 11vw, 10rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.06em;
+}
+
+.blog-hero h1 em {
+  color: var(--signal);
+  font-weight: 400;
+}
+
+.blog-hero > p:last-child {
+  max-width: 35rem;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+}
+
+.blog-post-hero,
+.blog-post-content,
+.blog-post-close {
+  padding-right: var(--pad);
+  padding-left: var(--pad);
+}
+
+.blog-post-hero {
+  padding-top: clamp(5rem, 11vw, 10rem);
+  padding-bottom: clamp(5rem, 10vw, 9rem);
+}
+
+.blog-post-hero h1 {
+  max-width: 12ch;
+  margin-top: clamp(3rem, 7vw, 6rem);
+}
+
+.blog-post-hero > p {
+  max-width: 42rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1.15rem, 2vw, 1.6rem);
+}
+
+.blog-post-content {
+  border-top: 1px solid var(--line);
+}
+
+.blog-post-content__section {
+  display: grid;
+  grid-template-columns: 0.18fr 0.5fr 1fr;
+  gap: 2rem;
+  border-bottom: 1px solid var(--line);
+  padding: clamp(2.5rem, 6vw, 5rem) 0;
+}
+
+.blog-post-content__section > span {
+  color: var(--signal);
+  font: 400 1rem/1 Georgia, serif;
+}
+
+.blog-post-content__section h2 {
+  margin: 0;
+  font-size: clamp(1.7rem, 3.2vw, 3rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.blog-post-content__section p {
+  grid-column: 3;
+  max-width: 38rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.blog-post-close {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 34svh;
+}
+
 @keyframes reveal-up {
   from { opacity: 0; transform: translateY(1.2rem); }
   to { opacity: 1; transform: none; }
@@ -1368,6 +1565,30 @@ a {
   }
 
   .detail-narrative__item p {
+    grid-column: 2;
+  }
+
+  .blog-card {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .blog-card__meta {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .blog-card__arrow {
+    top: 1.5rem;
+    right: 1.5rem;
+    bottom: auto;
+  }
+
+  .blog-post-content__section {
+    grid-template-columns: 0.15fr 1fr;
+  }
+
+  .blog-post-content__section p {
     grid-column: 2;
   }
 }
