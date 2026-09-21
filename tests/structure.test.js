@@ -21,7 +21,7 @@ test("home page contains the entrance and portfolio landmarks", async () => {
 test("home page exposes the learning log entry point", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 
-  assert.match(html, /href="#blog"[^>]*>\s*博客\s*</);
+  assert.match(html, /href="#blog"[^>]*>\s*BLOG\s*</);
   assert.match(html, /id="blog"/);
   assert.match(html, /id="latest-blog"/);
 });
@@ -36,6 +36,30 @@ test("learning log pages use the local blog data module", async () => {
   assert.match(listPage, /id="blog-list"/);
   assert.match(detailPage, /id="blog-post"/);
   assert.match(script, /blog-data\.js/);
+});
+
+test("blog includes local editor and fuzzy search controls", async () => {
+  const [listPage, editorPage] = await Promise.all([
+    readFile(new URL("../blog.html", import.meta.url), "utf8"),
+    readFile(new URL("../blog-editor.html", import.meta.url), "utf8"),
+  ]);
+
+  assert.match(listPage, /id="blog-search"/);
+  assert.match(listPage, /blog-editor\.html/);
+  assert.match(editorPage, /id="blog-editor-form"/);
+  assert.match(editorPage, /localStorage/);
+});
+
+test("blog page exposes the interview-ready workspace landmarks", async () => {
+  const html = await readFile(new URL("../blog.html", import.meta.url), "utf8");
+
+  for (const token of ["id=\"blog-sidebar\"", "id=\"blog-feed\"", "id=\"blog-archive\"", "id=\"blog-tags\""]) {
+    assert.match(html, new RegExp(token));
+  }
+  assert.match(html, /ALL POSTS/);
+  assert.match(html, /ARCHIVE/);
+  assert.match(html, /TAGS/);
+  assert.match(html, /WRITE/);
 });
 
 test("home page uses only local assets", async () => {

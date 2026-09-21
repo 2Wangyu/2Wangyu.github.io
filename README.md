@@ -30,6 +30,8 @@ https://2wangyu.github.io/
 
 在 `assets/js/blog-data.js` 的 `BLOG_POSTS` 数组顶部新增一条记录，填写 `slug`、`date`、`title`、`category`、`summary`、`tags` 和 `content`。日期使用 `YYYY-MM-DD` 格式，网页会按数组顺序展示，建议始终把最新记录放在最前面。
 
+也可以直接打开 `blog-editor.html` 在线编辑。编辑器使用浏览器 `localStorage` 保存记录，BLOG 页面支持按标题、分类、标签和正文模糊搜索。浏览器本地记录不会自动同步到 GitHub Pages。
+
 ## Excel 处理说明
 
 - PDF 表格转 Excel：适合可以复制文字的 PDF；扫描版 PDF 请使用图片表格转 Excel。

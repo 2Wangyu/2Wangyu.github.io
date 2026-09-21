@@ -16,25 +16,25 @@ function formatDate(date) {
 }
 
 function renderNotFound(root) {
-  document.title = "记录未找到 · 余旺";
+  document.title = "BLOG ENTRY NOT FOUND · 余旺";
   const section = element("section", "not-found");
   section.append(
-    element("p", "eyebrow", "LOG NOT FOUND / 404"),
+    element("p", "eyebrow", "BLOG NOT FOUND / 404"),
     element("h1", "", "这篇记录暂时不存在"),
     element("p", "", "可能是链接发生变化，也可能这篇学习记录还在整理中。"),
   );
-  const link = element("a", "text-link", "返回学习日志  ↗");
+  const link = element("a", "text-link", "返回 BLOG  ↗");
   link.href = "blog.html";
   section.append(link);
   root.append(section);
 }
 
 function renderPost(root, post) {
-  document.title = `${post.title} · 学习日志`;
+  document.title = `${post.title} · BLOG`;
   const hero = element("section", "blog-post-hero");
   const meta = element("div", "detail-meta");
   meta.append(
-    element("span", "", "LEARNING LOG"),
+    element("span", "", "BLOG ENTRY"),
     element("time", "", formatDate(post.date)),
     element("span", "", post.category),
   );
@@ -52,7 +52,7 @@ function renderPost(root, post) {
   const tags = element("ul", "detail-tags");
   tags.setAttribute("aria-label", "文章标签");
   for (const tag of post.tags) tags.append(element("li", "", tag));
-  const link = element("a", "text-link", "返回全部学习记录  ↗");
+  const link = element("a", "text-link", "返回全部 BLOG  ↗");
   link.href = "blog.html";
   footer.append(tags, link);
   root.append(hero, content, footer);

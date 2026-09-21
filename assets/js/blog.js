@@ -1,4 +1,5 @@
 import { BLOG_POSTS } from "./blog-data.js";
+import { loadLocalPosts, mergePosts, searchPosts } from "./blog-store.js";
 
 function element(tagName, className, text) {
   const node = document.createElement(tagName);
@@ -47,6 +48,37 @@ export function createBlogCard(post, index) {
 if (typeof document !== "undefined") {
   const root = document.querySelector("#blog-list");
   if (root) {
-    for (const [index, post] of BLOG_POSTS.entries()) root.append(createBlogCard(post, index));
+    const allPosts = mergePosts(BLOG_POSTS, loadLocalPosts());
+    const searchInput = document.querySelector("#blog-search");
+    const count = document.querySelector("#blog-count");
+
+    const render = (posts) => {
+      root.replaceChildren();
+      for (const [index, post] of posts.entries()) root.append(createBlogCard(post, index));
+      const empty = document.querySelector("#blog-empty");
+      if (empty) empty.hidden = posts.length > 0;
+      if (count) count.textContent = `${String(posts.length).padStart(2, "0")} POSTS`;
+    };
+
+    const archive = document.querySelector("#blog-archive-list");
+    const tags = document.querySelector("#blog-tags-list");
+    const archiveCounts = new Map();
+    const tagCounts = new Map();
+    for (const post of allPosts) {
+      archiveCounts.set(post.date.slice(0, 7), (archiveCounts.get(post.date.slice(0, 7)) ?? 0) + 1);
+      for (const tag of post.tags ?? []) tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+    }
+    const filterLink = (label, query, countValue) => {
+      const link = element("button", "blog-filter");
+      link.type = "button";
+      link.textContent = `${label}  ${countValue}`;
+      link.addEventListener("click", () => { searchInput.value = query; render(searchPosts(allPosts, query)); });
+      return link;
+    };
+    archive?.replaceChildren(...[...archiveCounts].map(([month, value]) => filterLink(month, month, value)));
+    tags?.replaceChildren(...[...tagCounts].map(([tag, value]) => filterLink(tag, tag, value)));
+
+    render(allPosts);
+    searchInput?.addEventListener("input", () => render(searchPosts(allPosts, searchInput.value)));
   }
 }

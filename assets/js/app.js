@@ -1,5 +1,6 @@
 import { PROFILE, PROJECTS } from "./data.js";
 import { BLOG_POSTS } from "./blog-data.js";
+import { loadLocalPosts, mergePosts } from "./blog-store.js";
 import { createBlogCard } from "./blog.js";
 import { mountAmbient } from "./ambient.js";
 
@@ -61,7 +62,7 @@ function renderProjects(projects, container) {
 
 renderProjects(PROJECTS, projectsGrid);
 
-for (const [index, post] of BLOG_POSTS.slice(0, 3).entries()) {
+for (const [index, post] of mergePosts(BLOG_POSTS, loadLocalPosts()).slice(0, 3).entries()) {
   latestBlog.append(createBlogCard(post, index));
 }
 
