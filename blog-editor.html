@@ -3,22 +3,21 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#070a0e">
+    <meta name="theme-color" content="#f9faf7">
     <title>编辑 BLOG · 余旺</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/portfolio.css?v=1214f"><link rel="stylesheet" href="assets/css/journal.css?v=1214f">
   </head>
   <body class="detail-page">
-    <a class="skip-link" href="#blog-editor-form">跳到编辑器</a>
-    <header class="detail-header">
-      <a class="wordmark" href="index.html" aria-label="返回余旺主页"><span>YW</span><i></i></a>
-      <a class="detail-header__back" href="blog.html">← 返回 BLOG</a>
-      <span class="header-index" aria-hidden="true">BLOG / EDITOR</span>
-    </header>
-    <main class="blog-editor-main">
+    <a class="skip" href="#blog-editor-form">跳到编辑器</a>
+    <header class="bar"><div class="wrap">
+<a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
+<nav aria-label="主要导航"><a href="index.html#work">研究</a><a href="index.html#resume">简历</a><a href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
+<a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a></div></header>
+    <main class="blog-editor-main"><a href="blog.html">← 返回文章列表</a>
       <section class="blog-editor-hero">
         <p class="eyebrow">LOCAL EDITOR / BROWSER STORAGE</p>
-        <h1>写下今天的<br><em>学习记录。</em></h1>
+        <h1>写一篇笔记</h1>
         <p>内容只保存在当前浏览器。保存后会立即出现在 BLOG 列表中。</p>
       </section>
       <form class="blog-editor-form" id="blog-editor-form">
@@ -27,6 +26,10 @@
         <div class="blog-editor-form__row">
           <label><span>日期 / DATE</span><input id="post-date" type="date" required></label>
           <label><span>分类 / CATEGORY</span><input id="post-category" required placeholder="算法、阅读、项目……"></label>
+        </div>
+        <div class="blog-editor-form__row">
+          <label><span>主题 / THEME</span><input id="post-theme" required placeholder="学习记录、项目复盘……"></label>
+          <label><span>封面 / COVER</span><input id="post-cover" placeholder="本地图片路径或图片 URL"></label>
         </div>
         <label><span>摘要 / SUMMARY</span><textarea id="post-summary" rows="3" required placeholder="用一两句话概括今天的内容"></textarea></label>
         <label><span>标签 / TAGS</span><input id="post-tags" required placeholder="用逗号分隔，例如：Transformer, 深度学习"></label>

@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>看见了，为什么还抓不准？我在河北师范大学做的机械臂教学项目 · 余旺</title><meta name="description" content="在河北师范大学的教学项目里，我们把公司的自研 P 手装在 JAKA A5 机械臂上，给它一桌水果和工具。先让它拿起一件，再让它听指令接着搬。"><link rel="stylesheet" href="assets/css/portfolio.css?v=1214f"><link rel="stylesheet" href="assets/css/journal.css?v=1214f"><link rel="stylesheet" href="libero-notes.css?v=1214f"><link rel="icon" href="favicon.svg"><style>
+html{scroll-padding-top:90px}
+.paper main{padding:clamp(32px,5vw,66px) 0 60px}
+.paper main h1{font-size:clamp(30px,4.1vw,46px);line-height:1.28;letter-spacing:-.03em;margin:18px 0}
+.paper h1 span{display:block;font-size:.62em;margin-top:9px;color:var(--pine)}
+.paper main figure{margin:26px 0 36px}
+.paper main video{display:block;width:100%;aspect-ratio:16/9;background:#172525;border-radius:16px}
+.paper main figcaption{font:14px/1.75 system-ui;color:var(--soft);text-align:left;margin-top:10px}
+.cues{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.cues button{border:1px solid var(--line);background:white;color:var(--pine);border-radius:20px;font:600 14px/1.5 system-ui;padding:8px 13px;cursor:pointer}
+.cues button:is(:hover,[aria-pressed=true]){background:var(--pine);color:white}
+.lesson{border-top:1px solid var(--line);padding:32px 0;margin:0}
+.paper .lesson h2{font:700 clamp(21px,3vw,27px)/1.45 system-ui;margin:8px 0 14px;letter-spacing:-.02em}
+.paper .lesson p{margin:12px 0}
+.lesson a,.lesson small{font-size:14px}
+.paper aside{padding:22px;background:#e8f3ec;border-radius:14px;margin-bottom:28px}
+@media(max-width:550px){.paper main{font-size:16px}.cues{display:grid;grid-template-columns:1fr 1fr}.cues button{padding:9px 4px}}
+</style></head><body class="paper">
+<header class="bar"><div class="wrap">
+<a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
+<nav aria-label="主要导航"><a href="index.html#work">研究</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
+<a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a></div></header><main><small><a href="blog.html">BLOG</a>　/　真机教学　·　余旺　2026.10.08</small>
+<h1>看见了，为什么还抓不准？<span>河北师范大学机械臂教学项目</span></h1>
+<p>这是我从零开始做的第一个机器人项目。我们给 JAKA A5 机械臂装上公司自研的 P 手，手边还固定了一台相机。桌上摆着苹果、香蕉、橙子、柠檬，换一组任务还有锤子和螺丝刀。</p>
+<p>先看一小段实拍。盯着前排的黄色水果看几秒，再把视线移到后面那台机械臂。两只手做的事很像，可要让程序知道手指该往哪儿合，我从相机选型一路折腾到了手指关节。</p>
+<figure id="demo"><video controls playsinline muted preload="none" poster="assets/jaka/lab.jpg" src="assets/jaka/lab.mp4" aria-label="河北师范大学教学工位，多台 JAKA A5 与 P 手搬运水果">请<a href="assets/jaka/lab.mp4">打开实拍视频</a></video>
+<div class="cues" role="group" aria-label="跳到实拍片段">
+<button data-t="0">00:00　工位全景</button><button data-t="6">00:06　靠近黄果</button><button data-t="9">00:09　提起橙子</button><button data-t="42">00:42　侧看手臂</button></div>
+<figcaption>现场实拍 · 59 秒 · 无声节选。镜头沿着工位移动，拍到了多台设备。后面讲的拨开物体和切换指令，在这段画面里看不到完整过程。</figcaption></figure>
+<p>我在掘金把开发过程写成了五篇。这里挑一件最普通的事来讲，假设现在要拿起桌上的一个苹果，程序得先弄清楚什么？</p><section class="lesson"><small>01　/　相机与手眼标定</small><h2>第一道坎，距离就差了 20 厘米</h2><p>一开始用海康工业相机，拍出来的图挺清楚。可我想知道苹果离镜头多远，光有彩色图还差一个深度值。我试了 MoGe-2 和 InfiniDepth。有一次用机械臂位姿估出来的参考距离是 800 毫米，MoGe-2 给了 600 毫米。看深度图，桌上的东西远近分明。换成机械臂要走的距离，差了整整 20 厘米。</p><p>后来换成 Gemini 2，先把彩色图和深度图对齐。相机跟着手走，同一个苹果换个角度拍，相机读到的坐标自然会变。我固定好棋盘格，每拍一张就记下当时的末端位姿。第一批照片角度太像，后来特意拉开高度、位置和转角，再做手眼标定。</p><p>最后我把点云换算到机械臂底座的坐标系里，拿桌面高度做了一次核对。当时差了几毫米。这个数包含相机测深、标定和机械臂位姿等环节，不能拿来当作 P 手的抓取精度。</p><a href="https://juejin.cn/post/7693481478181830692" target="_blank" rel="noopener">掘金原文 · 相机与手眼标定 ↗</a></section>
+<section class="lesson"><small>02　/　识别与点云</small><h2>苹果的框里，还有一块桌面</h2><p>最初用 YOLO11s，有些目标怎么调置信度都认不全。我换成 YOLOE 做分割，这样就能沿着苹果的轮廓取深度，尽量排除框里的桌面。</p><p>取多远也有讲究。中心那一个像素刚好没深度怎么办？我先取中心附近、轮廓内有效深度的中位数。附近都没有，再把范围放宽到整个掩膜。结合这些点的位置，才能估出手该从哪边靠近、张开多宽。</p><a href="https://juejin.cn/post/7696703662613151779" target="_blank" rel="noopener">掘金原文 · 识别与点云 ↗</a></section>
+<section class="lesson"><small>03　/　灵巧手求解</small><h2>一只五指手，我先算了两根手指</h2><p>如果把苹果想成夹在两指之间，就可以从抓取中心沿开合方向往两边各走半个开口宽度，给拇指和食指各定一个接触点。我把手模型和苹果点云放到一起，看看指尖能不能够到两侧，手掌会不会偏到一边。</p><p>模型算出来的是关节角，P 手接收的是硬件通道值。我得把每个关节的角度范围对应到协议里的取值范围。那版协议一共 9 个通道，两个预留。中指、无名指和小指跟着食指弯，先把这套动作跑通。</p><a href="https://juejin.cn/post/7696485975317970963" target="_blank" rel="noopener">掘金原文 · 灵巧手求解 ↗</a></section>
+<section class="lesson"><small>04　/　真机联调</small><h2>苹果的中心、手掌的位置和机械臂的终点</h2><p>我后来排查抓偏，会先问一句，刚才发给机械臂的到底是哪个点？苹果在指尖之间，手的基座在后面，控制器用的工具中心点（TCP）又有自己的定义。直接把苹果中心发过去，哪怕机械臂走得很准，手指也可能错过苹果。</p><p>我先用手模型求出手基座该放在哪儿，再按安装关系反推 TCP 的目标位姿。执行时把靠近、闭合和抬起分开看。那一版程序合手后等了 6 秒，读完反馈才抬。这个停顿很实用，我能看清是合手之前就偏了，还是抬起来时才掉。</p><a href="https://juejin.cn/post/7696710972371157042" target="_blank" rel="noopener">掘金原文 · 真机联调 ↗</a></section>
+<section class="lesson"><small>05　/　连续任务与小智</small><h2>拨开一堆水果之后，得再看一眼</h2><p>苹果和香蕉挤在一起，手指可能伸不进去。程序会先判断哪些物体挤成一组，规划一次水平拨动。拨完以后，刚才算的苹果位置就过期了。下一步要重新拍照、分割、算抓取姿态，才能继续搬。</p><p>接入小智后又多了个问题。假如手里还拿着苹果，串口收到了搬香蕉的指令，怎么办？我留了一个待执行的位置，只存最新一条。循环搬运时先完成手头这次放置，再切换任务。没有下一条，就回观察位。</p><a href="https://juejin.cn/post/7696542332338864179" target="_blank" rel="noopener">掘金原文 · 连续任务与小智 ↗</a></section>
+<aside>做完这个项目，我再看抓取失败的录像，会先找出动作从哪一刻开始不对。手还没碰到苹果就偏了，先看坐标转换。合上手才出问题，就看手形和反馈。拨完之后抓空了，先确认程序用的是哪一帧图。这样排查，比一上来就换识别模型省事得多。</aside>
+<a href="blog.html">← 全部文章</a>　 <a href="libero.html">另一个项目 · GPT 操作仿真机械臂 →</a></main>
+<script>
+const film=document.querySelector("video"), cues=[...document.querySelectorAll("[data-t]")];
+const original=film.getAttribute("src");
+let fallback,requested=0;
+const statusLine=document.createElement("div");
+statusLine.setAttribute("role","status");
+document.querySelector(".cues").after(statusLine);
+function ready(){
+ if(film.readyState>=1)return Promise.resolve();
+ return new Promise((resolve,reject)=>{
+   film.addEventListener("loadedmetadata",resolve,{once:true});
+   film.addEventListener("error",reject,{once:true});
+ });
+}
+for(const button of cues) button.onclick=async()=>{
+ const id=++requested,t=Number(button.dataset.t);
+ statusLine.textContent="正在定位片段…";
+ try{
+   film.preload="auto";
+   await ready();
+   if(t && !film.src.startsWith("blob:") && (!film.seekable.length || film.seekable.end(0)<t)){
+     fallback??=fetch(original).then(r=>{if(!r.ok)throw Error();return r.blob()}).then(blob=>URL.createObjectURL(blob));
+     const src=await fallback;
+     if(id!==requested)return;
+     film.src=src;
+     await ready();
+   }
+   if(id!==requested)return;
+   film.currentTime=t;
+   await film.play();
+   if(id===requested)statusLine.textContent="";
+ }catch{
+   if(id===requested){fallback=null;statusLine.textContent="请点击播放器继续，或刷新后重试。";}
+ }
+};
+film.ontimeupdate=()=>{
+ const current=cues.filter(b=>Number(b.dataset.t)<=film.currentTime).pop();
+ cues.forEach(b=>b.setAttribute("aria-pressed",String(b===current)));
+};
+</script></body></html>

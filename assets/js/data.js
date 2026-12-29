@@ -1,8 +1,8 @@
 export const PROFILE = {
   name: "余旺",
   romanizedName: "YU WANG",
-  role: "探索、创造与持续成长",
-  intro: "这里将记录我的项目、实践与成果。",
+  role: "机器人与人工智能",
+  intro: "记录机械臂仿真、人体姿态识别和日常开发工具。",
 };
 
 export const PROJECTS = [

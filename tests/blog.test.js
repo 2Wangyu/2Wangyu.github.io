@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { BLOG_POSTS, findPost } from "../assets/js/blog-data.js";
 
 test("learning log posts have complete fields and newest post comes first", () => {
-  assert.ok(BLOG_POSTS.length >= 1);
+  assert.equal(findPost(BLOG_POSTS, "libero")?.url, "libero.html");
   assert.deepEqual(
     BLOG_POSTS.map(({ date }) => date),
     [...BLOG_POSTS].map(({ date }) => date).sort().reverse(),
@@ -13,9 +13,17 @@ test("learning log posts have complete fields and newest post comes first", () =
     for (const key of ["slug", "date", "title", "category", "summary", "content"]) {
       assert.ok(post[key], `${post.slug || "post"}.${key} is required`);
     }
+    assert.ok(post.cover, `${post.slug || "post"}.cover is required`);
+    assert.ok(post.theme, `${post.slug || "post"}.theme is required`);
     assert.ok(Array.isArray(post.tags) && post.tags.length >= 1);
     assert.ok(Array.isArray(post.content) && post.content.length >= 1);
   }
+});
+
+test("the Juejin entry points to the published Codex article", () => {
+  const post = findPost(BLOG_POSTS, "juejin-codex-claude-open-source");
+  assert.equal(post?.url, "https://juejin.cn/post/7687865854437474354");
+  assert.match(post?.title ?? "", /Codex \/ Claude/);
 });
 
 test("findPost resolves a valid slug and rejects an unknown slug", () => {
@@ -23,3 +31,19 @@ test("findPost resolves a valid slug and rejects an unknown slug", () => {
   assert.equal(findPost(BLOG_POSTS, "unknown"), null);
 });
 
+test("archive months select local and external posts independently", async () => {
+  const { searchPosts } = await import("../assets/js/blog-store.js");
+  assert.deepEqual(searchPosts(BLOG_POSTS, "2026-12").map(p => p.url), ["hand-sim2real.html", "libero.html", "soda-real.html"]);
+  assert.deepEqual(searchPosts(BLOG_POSTS, "URDF Sim2Real").map(p => p.url), ["hand-sim2real.html"]);
+  assert.deepEqual(searchPosts(BLOG_POSTS, "2026-10-08").map(p => p.url), ["jaka.html"]);
+  assert.equal(searchPosts(BLOG_POSTS, "2026-09")[0]?.slug, "juejin-codex-claude-open-source");
+});
+
+test("LIBERO is an HTML blog post with a cover and 24 case records", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const post = findPost(BLOG_POSTS, "libero");
+  const html = await readFile(new URL("../" + post.url, import.meta.url), "utf8");
+  assert.ok((await readFile(new URL("../" + post.cover, import.meta.url))).length);
+  assert.equal(html.split("<details")[1].split("</details>")[0].match(/<p>libero_[a-z0-9]+-[0-9]+/g).length, 24);
+  assert.match(html, /href="blog.html"/);
+});

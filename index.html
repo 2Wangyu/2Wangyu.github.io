@@ -1,129 +1,39 @@
 <!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="余旺的个人作品集与成果展示网站。">
-    <meta name="theme-color" content="#070a0e">
-    <title>余旺 · 个人作品集</title>
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <script>
-      document.documentElement.classList.toggle("reduce-motion", matchMedia("(prefers-reduced-motion: reduce)").matches);
-    </script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main-content">跳到主要内容</a>
-
-    <section class="intro" id="intro" aria-label="网站开场">
-      <canvas class="intro__canvas" id="ambient-canvas" aria-hidden="true"></canvas>
-      <div class="intro__grid" aria-hidden="true"></div>
-      <div class="intro__coordinates" aria-hidden="true">
-        <span>31°14′N</span>
-        <span>121°28′E</span>
-      </div>
-      <div class="intro__status" aria-hidden="true">
-        <i></i>
-        <span>SIGNAL ONLINE</span>
-      </div>
-      <div class="intro__content">
-        <p class="eyebrow">PERSONAL ARCHIVE · 2026</p>
-        <h1 class="intro__name">
-          <span class="intro__name-cn">余旺</span>
-          <span class="intro__name-en">YU&nbsp;WANG</span>
-        </h1>
-        <p class="intro__line">记录实践、思考与正在发生的创造。</p>
-        <button class="enter-button" id="enter-site" type="button">
-          <span>进入档案</span>
-          <svg viewBox="0 0 48 20" aria-hidden="true">
-            <path d="M1 10h42M35 2l8 8-8 8" />
-          </svg>
-        </button>
-      </div>
-      <p class="intro__hint">移动指针 · 感知信号</p>
-    </section>
-
-    <div class="site-shell" id="site-shell" aria-hidden="true">
-      <header class="site-header">
-        <a class="wordmark" href="#top" aria-label="余旺主页">
-          <span>YW</span>
-          <i></i>
-        </a>
-        <nav class="site-nav" aria-label="主要导航">
-          <a href="#work">作品</a>
-          <a href="#about">关于</a>
-          <a href="#resume">简历</a>
-          <a href="#blog">BLOG</a>
-          <a href="#tools">工具</a>
-          <a href="#contact">联系</a>
-        </nav>
-        <span class="header-index" aria-hidden="true">INDEX / 001</span>
-      </header>
-
-      <main id="main-content" tabindex="-1">
-        <section class="hero section" id="top">
-          <div class="hero__index" aria-hidden="true">00</div>
-          <div class="hero__copy">
-            <p class="eyebrow">PORTFOLIO / PERSONAL RECORDS</p>
-            <h2>把想法变成<br><em>看得见的成果。</em></h2>
-            <p class="hero__intro" id="profile-intro"></p>
-            <div class="hero__actions">
-              <a class="text-link" href="#work">查看作品 <span>↘</span></a>
-              <a class="text-link text-link--muted" href="#resume">浏览简历 <span>↘</span></a>
-            </div>
-          </div>
-          <div class="hero__orb" aria-hidden="true">
-            <div class="hero__orb-core"></div>
-            <span>Y.W</span>
-          </div>
-        </section>
-
-        <section class="section work" id="work" aria-labelledby="work-title">
-          <div class="section-heading">
-            <span class="section-heading__index">01</span>
-            <div>
-              <p class="eyebrow">SELECTED OUTPUTS</p>
-              <h2 id="work-title">作品档案</h2>
-            </div>
-            <p>从问题、过程到结果。每个项目都是一次清晰的思考记录。</p>
-          </div>
-          <div class="projects-grid" id="projects-grid"></div>
-        </section>
-
-        <section class="section about" id="about" aria-labelledby="about-title">
-          <div class="about__statement">
-            <span class="section-heading__index">02</span>
-            <p class="eyebrow">ABOUT THE PERSON</p>
-            <h2 id="about-title">保持好奇，<br>持续构建。</h2>
-          </div>
-          <div class="about__body">
-            <p class="about__lead">我是余旺。我关注工具、体验与信息之间的关系，也享受把模糊的想法一步步变成可使用的成果。</p>
-            <p>这里是我的个人档案。随着新的项目完成，它会继续生长。</p>
-            <ul class="skill-list" aria-label="能力方向">
-              <li>问题拆解</li>
-              <li>界面与体验</li>
-              <li>工具实践</li>
-              <li>持续学习</li>
-            </ul>
-          </div>
-        </section>
-
-        <section class="section resume" id="resume" aria-labelledby="resume-title">
-          <div class="section-heading section-heading--compact">
-            <span class="section-heading__index">03</span>
-            <div>
-              <p class="eyebrow">CURRICULUM VITAE</p>
-              <h2 id="resume-title">个人简历</h2>
-            </div>
-          </div>
-          <div class="resume-sheet">
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>余旺 · 算法工程师 | 研究与简历</title>
+<meta name="description" content="余旺，北京交通大学软件工程。小样本学习、多模态感知、强化学习与机器人操作实验。">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="assets/css/portfolio.css?v=1214f"><link rel="stylesheet" href="assets/css/journal.css?v=timeline2">
+</head><body id="top">
+<a class="skip" href="#main-content">跳至正文</a>
+<div id="site-shell">
+<header class="bar"><div class="wrap">
+<a class="brand" href="#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
+<nav aria-label="主要导航"><a href="#work">研究</a><a href="#resume">简历</a><a href="#blog">BLOG</a><a href="#contact">联系</a></nav>
+<a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a></div></header>
+<main class="wrap" id="main-content">
+<section class="hero" id="intro"><div id="about">
+<small><i></i> 求职方向　/　算法工程师</small>
+<h1>余旺 <em>Yu Wang</em></h1>
+<p class="school">北京交通大学 · 软件工程　<span>专业前 5.3%</span></p>
+<p class="lead">研究小样本人体活动识别与信号建模。<br>最近在 LIBERO 里测试 GPT 能否独立操作机械臂。</p>
+<div class="actions"><a id="enter-site" href="#resume">查看简历 <span>↓</span></a><a href="#work">研究成果 ↘</a><a href="blog.html">浏览 BLOG ↗</a></div></div>
+<div class="portrait"><svg aria-hidden="true" viewBox="0 0 600 380" preserveAspectRatio="none"><g stroke="currentColor" stroke-width="1.2" fill="none"><path d="M-30 118 C110 430 160 -185 310 95 S490 470 670 65"/><path d="M-30 123 C110 425 160 -177 310 101 S490 462 670 68"/><path d="M-30 128 C110 420 160 -169 310 107 S490 454 670 71"/><path d="M-30 133 C110 415 160 -161 310 113 S490 446 670 74"/><path d="M-30 138 C110 410 160 -153 310 119 S490 438 670 77"/><path d="M-30 143 C110 405 160 -145 310 125 S490 430 670 80"/><path d="M-30 148 C110 400 160 -137 310 131 S490 422 670 83"/><path d="M-30 153 C110 395 160 -129 310 137 S490 414 670 86"/><path d="M-30 158 C110 390 160 -121 310 143 S490 406 670 89"/><path d="M-30 163 C110 385 160 -113 310 149 S490 398 670 92"/><path d="M-30 168 C110 380 160 -105 310 155 S490 390 670 95"/><path d="M-30 173 C110 375 160 -97 310 161 S490 382 670 98"/><path d="M-30 178 C110 370 160 -89 310 167 S490 374 670 101"/><path d="M-30 183 C110 365 160 -81 310 173 S490 366 670 104"/><path d="M-30 188 C110 360 160 -73 310 179 S490 358 670 107"/><path d="M-30 193 C110 355 160 -65 310 185 S490 350 670 110"/><path d="M-30 198 C110 350 160 -57 310 191 S490 342 670 113"/><path d="M-30 203 C110 345 160 -49 310 197 S490 334 670 116"/><path d="M-30 208 C110 340 160 -41 310 203 S490 326 670 119"/><path d="M-30 213 C110 335 160 -33 310 209 S490 318 670 122"/><path d="M-30 218 C110 330 160 -25 310 215 S490 310 670 125"/><path d="M-30 223 C110 325 160 -17 310 221 S490 302 670 128"/><path d="M-30 228 C110 320 160 -9 310 227 S490 294 670 131"/><path d="M-30 233 C110 315 160 -1 310 233 S490 286 670 134"/><path d="M-30 238 C110 310 160 7 310 239 S490 278 670 137"/><path d="M-30 243 C110 305 160 15 310 245 S490 270 670 140"/><path d="M-30 248 C110 300 160 23 310 251 S490 262 670 143"/><path d="M-30 253 C110 295 160 31 310 257 S490 254 670 146"/><path d="M-30 258 C110 290 160 39 310 263 S490 246 670 149"/><path d="M-30 263 C110 285 160 47 310 269 S490 238 670 152"/><path d="M-30 268 C110 280 160 55 310 275 S490 230 670 155"/><path d="M-30 273 C110 275 160 63 310 281 S490 222 670 158"/><path d="M-30 278 C110 270 160 71 310 287 S490 214 670 161"/><path d="M-30 283 C110 265 160 79 310 293 S490 206 670 164"/><path d="M-30 288 C110 260 160 87 310 299 S490 198 670 167"/><path d="M-30 293 C110 255 160 95 310 305 S490 190 670 170"/></g></svg>
+<img src="assets/images/resume-photo.jpg" alt="余旺" width="280" height="327"></div></section>
+<section id="work"><div class="title"><h2>研究与实践</h2><small>SELECTED RESEARCH</small></div>
+<div id="projects-grid">
+<a href="#sia"><small>01　/　小样本学习</small><span class="diagram signal" aria-hidden="true"></span><strong>90%+ <em>准确率</em></strong><h3>Wi-Fi 人体活动识别</h3><p>用 Sia-RSNet 识别 11 类人体活动。第一作者，论文在投 IEEE TCCN。</p><b>项目经历 ↘</b></a>
+<a href="#dtsat"><small>02　/　强化学习</small><span class="diagram points" aria-hidden="true"></span><strong>ICONIP <em>2025</em></strong><h3>复杂信道下的信号建模</h3><p>融合双 TCN 与自注意力机制。DTSAT-DRQN 获 ICONIP 录用，第二作者。</p><b>项目经历 ↘</b></a>
+</div></section>
+<section id="resume" aria-labelledby="resume-title"><div class="title"><h2 id="resume-title">个人简历</h2><button id="print" type="button">打印 / 保存 PDF ↗</button></div>
+<div class="resume-sheet">
             <header class="resume-profile">
               <div class="resume-profile__copy">
                 <h3>余旺</h3>
                 <p class="resume-profile__intent">求职意向：算法工程师 <span aria-hidden="true">|</span> 随时到岗</p>
                 <ul class="resume-profile__facts" aria-label="个人信息">
-                  <li>21岁</li>
-                  <li>男</li>
+                  <li>软件工程 · 本科</li>
+
                   <li>中共党员</li>
                 </ul>
                 <div class="resume-profile__contact">
@@ -143,18 +53,18 @@
                 <article class="resume-entry">
                   <div class="resume-entry__title">
                     <h4>北京交通大学 211（已保研） <span>软件工程 · 本科</span></h4>
-                    <time>2022-09 ~ 2026-06</time>
+                    <time>2022.09 – 2026.06</time>
                   </div>
                   <ul class="resume-list">
-                    <li>成绩排名：10/188（5.3%）　GPA：3.68/4</li>
-                    <li>英语能力：CET4: 589　CET6: 529</li>
+                    <li>成绩排名：10/188（5.3%）　GPA 3.68 / 4</li>
+                    <li>英语能力：CET-4 589　·　CET-6 529</li>
                     <li>专业课程：计算机网络、操作系统、机器学习、人工智能、算法设计与分析</li>
                   </ul>
-                  <ol class="resume-awards">
-                    <li>2024-2025北京市级大学生创新创业训练项目 国家自然科学基金项目</li>
-                    <li>第十四届MathorCup数学建模挑战赛全国二等奖</li>
+                  <h5>科研项目与荣誉</h5><ul class="resume-awards">
+                    <li>2024–2025 北京市级大学生创新创业训练项目、国家自然科学基金项目</li>
+                    <li>第十四届 MathorCup 数学建模挑战赛全国二等奖</li>
                     <li>学习优秀奖学金，社会工作奖学金，校级优秀共青团干部，校级优秀共青团员</li>
-                  </ol>
+                  </ul>
                 </article>
               </div>
             </section>
@@ -167,99 +77,43 @@
               <div class="resume-block__content">
                 <article class="resume-entry">
                   <div class="resume-entry__title">
-                    <h4>基于小样本学习的CSI人体姿态识别算法研究 <span>算法研究</span></h4>
-                    <time>2024-05 ~ 2025-07</time>
+                    <h4 id="sia">小样本 Wi-Fi CSI 人体活动识别 <span>算法研究</span></h4>
+                    <time>2024.05 – 2025.07</time>
                   </div>
                   <ul class="resume-list">
-                    <li>人体活动识别领域探索利用 WIFI 信号中的 CSI数据检测人体活动，为解决其面临数据样本有限和时效性要求高的问题，提出一种融合Resnet和注意力机制的Siamese网络模型，该方法将11类人体活动检测准确率提升至90%以上。</li>
-                    <li>本人负责：滤波与时频变换组合的数据预处理，开发Sia-RSNet网络模型，同时完成论文的撰写工作。</li>
-                    <li>成果：Sia-RSNet: A Siamese Network Model Integrating Resnet and Squeeze-and-Excitation for Human Activity Recognition(IEEE TCCN，中科院1区在投，一作)，一种结合残差网络和注意力机制的人体活动识别方法(申请号：202510555837.0)。</li>
-                  </ul>
+                    <li>针对标注样本有限的场景，设计融合残差网络与通道注意力的孪生网络，在 11 类人体活动识别任务中取得 90% 以上准确率。</li>
+<li>负责 Wi-Fi CSI 信号滤波、时频变换、Sia-RSNet 模型开发和论文撰写。</li>
+<li>IEEE TCCN 在投，第一作者。相关人体活动识别专利申请号 202510555837.0。</li></ul>
                 </article>
 
                 <article class="resume-entry">
                   <div class="resume-entry__title">
-                    <h4>基于强化学习的增强型OFDM-DCSK混沌加密模型算法研究 <span>算法研究</span></h4>
-                    <time>2024-12 ~ 2025-06</time>
+                    <h4 id="dtsat">强化学习与 OFDM-DCSK 混沌通信 <span>算法研究</span></h4>
+                    <time>2024.12 – 2025.06</time>
                   </div>
                   <ul class="resume-list">
-                    <li>为解决混沌系统中参考信号的直接传输削弱安全性，复杂信道如快衰落/铁路信道下误码率高、泛化能力差的问题，提出了一种先进的OFDM-DCSK混沌通信模型，该方法优化混沌调制信号建模，提升复杂场景鲁棒性。</li>
-                    <li>本人负责：引入双TCN来克服传统通信信号处理在时间序列特征提取方面的局限性，将自注意力机制与Transformer网络融合。</li>
-                    <li>成果:DTSAT-DRQN: An Enhanced OFDM-DCSK Chaos Communication Model Integrating Dual TCN, Self-Attention, Transformer, and DRQN (2025 ICONIP，CCF C类会议录用，二作)，一种基于深度强化学习的增强型OFDM-DCSK混沌加密方法(二作)。</li>
-                  </ul>
-                </article>
-              </div>
-            </section>
-
-            <section class="resume-block" aria-labelledby="resume-internship">
-              <div class="resume-block__heading">
-                <span>03</span>
-                <h3 id="resume-internship">实习经历</h3>
-              </div>
-              <div class="resume-block__content">
-                <article class="resume-entry">
-                  <div class="resume-entry__title">
-                    <h4>中国科学院软件研究所 <span>算法研究实习生</span></h4>
-                    <time>2025-07 ~ 2025-08</time>
-                  </div>
-                  <p class="resume-entry__paragraph">多模态图像融合与检测系统：提出了一个基于双层次优化的目标感知双对抗学习框架，通过一个生成器和两个分别关注红外目标与可见光细节的判别器，实现检测导向的红外-可见光图像融合。在融合效果方面，融合质量指标较优，在目标检测方面，我们使用YOLOv5和FCOS作为检测器，评估了融合图像对检测性能的提升，我们的方法在mAP@0.5上达到了70%以上。</p>
+                    <li>面向快衰落和铁路信道下的误码问题，参与设计基于深度强化学习的 OFDM-DCSK 混沌通信模型。</li>
+<li>负责引入双 TCN 提取时序特征，结合自注意力与 Transformer 建模信号依赖关系。</li>
+<li>DTSAT-DRQN 获 ICONIP 2025 录用（CCF C 类，第二作者）。</li></ul>
                 </article>
               </div>
             </section>
 
             <section class="resume-block" aria-labelledby="resume-summary">
               <div class="resume-block__heading">
-                <span>04</span>
-                <h3 id="resume-summary">自我评价</h3>
+                <span>03</span>
+                <h3 id="resume-summary">研究方向</h3>
               </div>
               <div class="resume-block__content">
-                <p class="resume-summary">深耕算法研究1年以上，发表论文2篇(含在投)及专利1项，主攻深度学习、强化学习优化(DTSAT-DRQN混沌加密)与小样本学习(Sia-RSNet人体识别)，熟练运用Transformer、self-Attention等技术解决动态建模问题。</p>
+                <p class="resume-summary">关注小样本学习与强化学习。近期在 LIBERO 仿真中对比 GPT 直接控制与调用抓放技能，记录任务完成率、碰撞与撤离后的停稳情况。<a href="libero.html">阅读实验复盘 ↗</a></p>
               </div>
             </section>
           </div>
         </section>
 
-        <section class="section latest-blog" id="blog" aria-labelledby="latest-blog-title">
-          <div class="section-heading">
-            <span class="section-heading__index">04</span>
-            <div>
-              <p class="eyebrow">BLOG / LEARNING ARCHIVE</p>
-              <h2 id="latest-blog-title">BLOG</h2>
-            </div>
-            <p>每天留下一点输入、思考和下一步，让学习有迹可循。</p>
-          </div>
-          <div class="blog-preview" id="latest-blog"></div>
-          <a class="text-link latest-blog__more" href="blog.html">VIEW ALL BLOG <span>↗</span></a>
-        </section>
 
-        <section class="section tools" id="tools" aria-labelledby="tools-title">
-          <div class="section-heading section-heading--compact">
-            <span class="section-heading__index">05</span>
-            <div>
-              <p class="eyebrow">UTILITY LAB</p>
-              <h2 id="tools-title">小工具实验室</h2>
-            </div>
-          </div>
-        </section>
-
-        <section class="section contact" id="contact" aria-labelledby="contact-title">
-          <p class="eyebrow">OPEN CHANNEL</p>
-          <h2 id="contact-title">下一段连接，<br>从这里开始。</h2>
-          <p>联系方式将在内容确认后开放。</p>
-          <div class="contact__links" aria-label="待补充的联系入口">
-            <span>GITHUB / 待补充</span>
-            <span>EMAIL / 待补充</span>
-          </div>
-          <a class="back-top" href="#top">返回顶部 ↑</a>
-        </section>
-      </main>
-
-      <footer class="site-footer">
-        <span>© 2026 YU WANG</span>
-        <span>DESIGNED FOR CONTINUOUS GROWTH</span>
-      </footer>
-    </div>
-
-    <script type="module" src="assets/js/app.js"></script>
-  </body>
-</html>
+<section id="blog"><div class="title"><h2>实验与笔记</h2><a href="blog.html">浏览 BLOG<span> ↗</span></a></div><div id="latest-blog"></div></section>
+<section id="contact"><small>CONTACT</small><h2>联系我</h2><div class="contact-line"><a href="mailto:2974185442@qq.com">2974185442@qq.com ↗</a><button type="button" id="copy" aria-live="polite">复制邮箱</button><a href="tel:13584149536">135 8414 9536</a></div></section>
+</main>
+<footer class="wrap"><span>© 2026 余旺</span><a href="#top">返回顶部 ↑</a></footer></div>
+<script type="module" src="assets/js/app.js?v=soda4"></script></body></html>

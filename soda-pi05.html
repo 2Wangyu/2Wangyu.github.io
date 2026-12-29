@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>让双臂机器人开汽水，π0.5 学到了哪一步？ · 余旺</title>
+<meta name="description" content="从双臂操作示范到 π0.5 自主抓瓶，复盘 20 个仿真验证场景的两种判定。">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="assets/css/portfolio.css?v=1214f">
+<style>
+.story{max-width:822px;margin:auto;padding:44px 24px 72px;font:17px/1.95 "Microsoft YaHei",sans-serif;color:var(--ink);letter-spacing:0}
+.story :is(h1,h2){font-family:"Songti SC",SimSun,serif;line-height:1.4;text-wrap:balance;letter-spacing:0}
+.story h1{font-size:42px;margin:12px 0 22px}
+.story h2{font-size:27px;border-top:1px solid var(--line);padding-top:28px;margin:44px 0 18px}
+.story p{margin:1em 0}
+.story .intro{font-size:19px;color:#364f4a}
+.story :is(a,strong){color:var(--pine)}
+.story a{text-decoration:underline;text-underline-offset:4px}
+.byline,.endlinks{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--pine);font:bold 14px/1.75 monospace}
+.byline{padding:14px 0;border-top:4px solid var(--pine)}
+.story figure{margin:30px 0}
+.cameras{display:grid;grid-template-columns:2fr 1fr;gap:4px}
+.camera{overflow:hidden;position:relative;aspect-ratio:4/3}
+.camera:first-child{grid-row:span 2}
+.camera img{position:absolute;width:200%;max-width:none;height:auto;top:0;left:0}
+.camera:nth-child(2) img,.camera:nth-child(3) img{width:400%;left:-200%}
+.camera:nth-child(3) img{left:-300%}
+.camera span{position:absolute;bottom:0;left:0;font:12px/1.75 monospace;background:#14332ddb;color:white;padding:1px 9px}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);margin:10px 0}
+.stages button{font-weight:600;line-height:1.5;font-family:inherit;font-size:15px;background:none;border:0;border-bottom:2px solid var(--line);padding:10px 0;cursor:pointer;color:var(--soft)}
+.stages button[aria-pressed=true],.stages button:hover{border-color:var(--pine);background:#e6f1eb;color:var(--pine)}
+.story figcaption,.note{font-size:14px;line-height:1.8;color:var(--soft)}
+.story table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin:18px 0}
+.story :is(th,td){text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+.story th{color:var(--pine);background:#e6f1eb}
+.story summary{cursor:pointer;font-weight:bold;color:var(--pine)}
+.story details{margin:24px 0}
+.story .miss{color:#904323}
+.story .yes{color:var(--pine)}
+.story .split{display:flex;gap:3px;margin:22px 0 12px;font-size:15px;text-align:center;color:white}
+.split span{padding:14px 0}
+.endlinks{border-top:1px solid var(--line);padding-top:19px;margin-top:40px}
+@media(max-width:580px){
+.story{padding:22px 17px 58px;font-size:16px}
+.story h1{font-size:31px}.story h2{font-size:24px}.story .intro{font-size:17px}
+.story table,.story .split,.stages button{font-size:13px}
+.story :is(td,th){padding:8px 3px}.cameras{grid-template-columns:1fr 1fr}.camera:first-child{grid-column:span 2;grid-row:auto}
+}
+</style>
+</head>
+<body id="top">
+<a href="#article" class="skip">跳到正文</a>
+<header class="bar"><div class="wrap">
+<a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
+<nav aria-label="主要导航"><a href="index.html#work">研究</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
+<a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a></div></header>
+<main class="story" id="article">
+<article>
+<div class="byline"><a href="blog.html">← 实验与笔记</a><span>双臂操作　/　<time datetime="2026-11-05">11/05</time></span></div>
+<h1>让双臂机器人开汽水，π0.5 学到了哪一步？</h1>
+<p class="intro">第 0028 号场景有两个结果。一栏写着抓瓶成功，旁边一栏却是失败。瓶子明明已经离开桌面 8 厘米，五根手指都握住了，还稳稳地停了半秒。差在哪儿？</p>
+<p>答案藏在手掌上。20 个验证场景里，有 7 个都像 0028 这样。我把这轮实验从头捋了一遍，先从双臂怎么配合开一瓶汽水说起。</p>
+<figure>
+<div class="cameras">
+<div class="camera"><img src="assets/soda/pry.png" alt="撬盖 · 俯视视角"><span>俯视</span></div>
+<div class="camera"><img src="assets/soda/pry.png" alt="撬盖 · 左腕视角"><span>左腕</span></div>
+<div class="camera"><img src="assets/soda/pry.png" alt="撬盖 · 右腕视角"><span>右腕</span></div>
+</div>
+<div class="stages" role="group" aria-label="仿真示范阶段">
+<button data-frame="lift_bottle" aria-pressed="false">01 抬瓶</button>
+<button data-frame="grasp_opener" aria-pressed="false">02 取工具</button>
+<button data-frame="pry" aria-pressed="true">03 撬盖</button>
+<button data-frame="insert_straw" aria-pressed="false">04 插吸管</button>
+</div>
+<figcaption>双臂汽水任务的脚本示范，取自仿真样例 0001。三个视角来自同一时刻，展示动作分工，不是 π0.5 的验证录像。</figcaption>
+</figure>
+<h2>先把一瓶汽水从头开到尾</h2>
+<p>左手握住瓶身，右手拿开瓶器，把钩子送到瓶盖下面。撬开以后，右手还要换成捏吸管的手势，再把细细的吸管插进瓶口。</p>
+<p>把这些动作拆开做，最容易忽略一个问题：左手刚才多挪了两厘米，下一步右手还能对准吗？如果每到一个阶段就把瓶子摆回理想位置，这个问题根本不会暴露出来。所以我在筛选示范时，先查阶段之间有没有重置场景。</p>
+<p>这部分用 MuJoCo 建模、算运动学，在 Isaac Sim 5.1 里用 PhysX 处理接触。程序按阶段控制双臂，同时记录三路画面、关节状态、控制指令和接触力。示范里的吸管允许有明确记录的辅助，抓瓶评测则不允许辅助把瓶子托起来。</p>
+<p><strong>完整开瓶流程由脚本控制。这次让 π0.5 自己做的，只到拿稳瓶子为止。</strong> 抓瓶一旦出了偏差，后面的撬盖和插吸管都跟着受影响。我想先弄清这第一步能有多稳。</p>
+<h2>500 条示范，留哪一段给模型学？</h2>
+<p>不能从视频里数到第几秒就统一剪断。每次起点不同，手握住瓶子的时刻也不同。我在记录里找三个事件：五指建立抓持、无辅助试抬通过、抬起后再次记录抓持姿态。从回合开头一直保留到最后一个事件之后 0.6 秒。</p>
+<p>按这套规则，一段抓瓶数据有 400 到 650 帧，大约 20 到 32.5 秒。500 条验收过的回合里，按初始场景留出 20 条验证，剩下 480 条进入训练。相同初态不会一边喂给模型学，一边又拿来考试。</p>
+<p>用 OpenPI 对 π0.5 做全参数微调时，任务指令始终是“拿起汽水瓶，稳稳地把它抬起来”。同一句话，刚伸手时应该向瓶子靠近，已经抓住时却应该保持手型、往上抬。模型要根据画面和关节状态判断自己走到了哪一步。</p>
+<h2>模型一次给出 0.8 秒的动作</h2>
+<p>我用的动作表示叫 Joint42。每侧手臂 7 个关节，灵巧手 14 个关节，两边合起来 42 维。输入是当前关节实际所在的位置，输出是下一段动作要到达的绝对位置。这里的 14 维是仿真里的关节数，和真机手上能独立控制几个电机是两回事。</p>
+<table>
+<thead><tr><th>同一段 0.8 秒</th><th>频率</th><th>发生了什么</th></tr></thead>
+<tbody><tr><td>观察</td><td>20 Hz</td><td>16 组三相机画面和状态</td></tr>
+<tr><td>控制</td><td>50 Hz</td><td>40 组关节目标</td></tr>
+<tr><td>物理仿真</td><td>500 Hz</td><td>400 步运动与接触更新</td></tr></tbody>
+</table>
+<p>每过 16 帧，模型根据新的观测再预测 40 步。上一段要是把瓶子推歪了，下一次看到的就是歪掉的瓶子。继续播放示范者当时看到的画面，或者让脚本中途接管，就没法知道模型自己能不能把这点偏差补回来。</p>
+<details><summary>另一种做法：让模型预测腕部运动（TCP40）</summary>
+<p>每侧把 7 个臂关节目标换成 3 维平移和 3 维旋转，手指仍保留 14 维，两侧共 40 维。整段动作都以查询时刻的腕部姿态为参考，再用逆运动学求出臂关节目标。仓库提供了这条路径，但下面的结果只来自 Joint42，还不能说哪种表示更好。</p></details>
+<h2>同一批瓶子，为什么一个是 75%，一个是 40%？</h2>
+<p>我先看五指。拇指要和另外四指从相对方向包住瓶子，在最近 50 个物理步里至少有 38 步达到要求。按 500 Hz 算，这个窗口只有 0.1 秒，检查的是接触是否稳定。</p>
+<p>再看瓶子。抬高至少 8 厘米，连续保持至少 0.5 秒，箱体接触力和外部向上支撑力都低于 0.05 N，过程中也没有抓瓶辅助。满足这些条件，记作 <strong>Primary</strong>。</p>
+<p><strong>Strict</strong> 还多看了一件事：在达成有效抬升前，有没有建立过手掌和五指一起握住瓶子的状态。掌部接触力要大于 0.05 N，但不要求整个抬升过程手掌一直贴着瓶子。</p>
+<table>
+<thead><tr><th>评测场景</th><th>Primary</th><th>Strict</th></tr></thead>
+<tbody><tr><td>验证集</td><td>15/20 · 75%</td><td>8/20 · 40%</td></tr>
+<tr><td>选定训练子集</td><td>22/32 · 68.75%</td><td>12/32 · 37.5%</td></tr></tbody>
+</table>
+<figure>
+<div class="split"><span style="flex:8;background:#066757">两项通过 8</span><span style="flex:7;background:#994325">只过一项 7</span><span style="flex:5;background:#4b5e66">未通过 5</span></div>
+<figcaption>20 个验证场景。前两段相加是 Primary 的 15 次通过；第一段是 Strict 的 8 次通过。</figcaption>
+</figure>
+<details id="scenes"><summary>逐项核对 20 个验证场景</summary>
+<table><thead><tr><th>场景编号</th><th>Primary</th><th>Strict</th></tr></thead><tbody>
+<tr data-scene="episode_0015"><td>0015</td><td class="miss">未通过</td><td class="miss">未通过</td></tr>
+<tr data-scene="episode_0028"><td>0028</td><td class="yes">通过</td><td class="miss">未通过</td></tr>
+<tr data-scene="episode_0045"><td>0045</td><td class="yes">通过</td><td class="miss">未通过</td></tr>
+<tr data-scene="episode_0070"><td>0070</td><td class="yes">通过</td><td class="yes">通过</td></tr>
+<tr data-scene="episode_0087"><td>0087</td><td class="yes">通过</td><td class="yes">通过</td></tr>
+<tr data-scene="episode_0107"><td>0107</td><td class="miss">未通过</td><td class="miss">未通过</td></tr>
+<tr data-scene="episode_0140"><td>0140</td><td class="yes">通过</td><td class="yes">通过</td></tr>
+<tr data-scene="episode_0178"><td>0178</td><td class="miss">未通过</td><td class="miss">未通过</td></tr>
+<tr data-scene="episode_0230"><td>0230</td><td class="miss">未通过</td><td class="miss">未通过</td></tr>
+<tr data-scene="episode_0243"><td>0243</td><td class="yes">通过</td><td class="yes">通过</td></tr>
+<tr data-scene="episode_0266"><td>0266</td><td class="yes">通过</td><td class="yes">通过</td></tr>
+<tr data-scene="episode_0298"><td>0298</td><td class="miss">未通过</td><td class="miss">未通过</td></tr>
+<tr data-scene="episode_0308"><td>0308</td><td class="yes">通过</td><td class="miss">未通过</td></tr>
+<tr data-scene="episode_0314"><td>0314</td><td class="yes">通过</td><td class="miss">未通过</td></tr>
+<tr data-scene="episode_0384"><td>0384</td><td class="yes">通过</td><td class="miss">未通过</td></tr>
+<tr data-scene="episode_0395"><td>0395</td><td class="yes">通过</td><td class="yes">通过</td></tr>
+<tr data-scene="episode_0430"><td>0430</td><td class="yes">通过</td><td class="miss">未通过</td></tr>
+<tr data-scene="episode_0441"><td>0441</td><td class="yes">通过</td><td class="yes">通过</td></tr>
+<tr data-scene="episode_0465"><td>0465</td><td class="yes">通过</td><td class="yes">通过</td></tr>
+<tr data-scene="episode_0490"><td>0490</td><td class="yes">通过</td><td class="miss">未通过</td></tr>
+</tbody></table></details>
+<p>回到开头的 0028。能确认的是五指抬升过关，掌部抓持这道额外要求没过。至于掌心从来没贴上去、力度没到，还是贴得太晚，只靠结果表的两个数分辨不出来。要把掌部受力和瓶子高度放到同一根时间轴上看。</p>
+<p>如果再看一遍实验，我会先回放这 7 个场景。假如它们已经能靠指尖拿稳，下一步最值得问的是：右手撬盖、瓶身开始受力时，掌心贴住和没贴住，到底会不会影响瓶子的稳定性？</p>
+<p>目前这轮单种子仿真评测还回答不了这个问题。75% 只属于抓瓶这一步，既不代表开瓶全程，也不能照搬到真机上。训练侧只挑了 32 个场景来测，也不能凭两个百分比说模型在新场景表现更好。</p>
+<p class="note">评测设置：π0.5 Joint42，H40，每 16 帧查询一次，推理噪声系数 0.1。<a href="assets/soda/pickup_joint42.csv" download>下载 52 个场景的判定记录（CSV）</a></p>
+<p><a href="soda-real.html">真机系列 · 现场录像与六篇研发手记 →</a></p><div class="endlinks"><a href="blog.html">← 全部文章</a><a href="hand-sim2real.html">相关阅读：灵巧手的仿真与真机映射 →</a></div>
+</article>
+</main>
+<script>
+const stages = document.querySelectorAll(".stages button");
+for (const stage of stages) {
+  stage.addEventListener("click", () => {
+    for (const item of stages) item.setAttribute("aria-pressed", String(item === stage));
+    for (const image of document.querySelectorAll(".camera img")) {
+      image.src = "assets/soda/" + stage.dataset.frame + ".png";
+      image.alt = stage.textContent.slice(3) + " · " + image.nextElementSibling.textContent + "视角";
+    }
+  });
+}
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@ import { BLOG_POSTS } from "./blog-data.js";
 import { BLOG_STORAGE_KEY, loadLocalPosts, mergePosts, saveLocalPosts } from "./blog-store.js";
 
 const form = document.querySelector("#blog-editor-form");
-const fields = Object.fromEntries(["slug", "title", "date", "category", "summary", "tags", "content"].map((id) => [id, document.querySelector(`#post-${id}`)]));
+const fields = Object.fromEntries(["slug", "title", "date", "category", "theme", "cover", "summary", "tags", "content"].map((id) => [id, document.querySelector(`#post-${id}`)]));
 const status = document.querySelector("#editor-status");
 const deleteButton = document.querySelector("#delete-post");
 
@@ -15,6 +15,8 @@ function postToForm(post) {
   fields.title.value = post.title;
   fields.date.value = post.date;
   fields.category.value = post.category;
+  fields.theme.value = post.theme ?? post.category;
+  fields.cover.value = post.cover ?? "assets/images/blog-learning.svg";
   fields.summary.value = post.summary;
   fields.tags.value = post.tags.join(", ");
   fields.content.value = post.content.flatMap((section) => section.paragraphs).join("\n\n");
@@ -29,6 +31,8 @@ function formToPost() {
     date: fields.date.value,
     title,
     category: fields.category.value.trim(),
+    theme: fields.theme.value.trim(),
+    cover: fields.cover.value.trim() || "assets/images/blog-learning.svg",
     summary: fields.summary.value.trim(),
     tags: fields.tags.value.split(",").map((tag) => tag.trim()).filter(Boolean),
     content: [{ heading: "学习记录", paragraphs }],

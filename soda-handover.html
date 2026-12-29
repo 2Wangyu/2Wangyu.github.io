@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>瓶盖开了，为什么还报失败？ · 余旺</title>
+<meta name="description" content="同一天两次递瓶，都是到了人面前才分出成败。">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="assets/css/portfolio.css?v=1214f">
+<link rel="stylesheet" href="assets/css/soda-series.css?v=1229e">
+</head>
+<body id="top">
+<a href="#article" class="skip">跳到正文</a>
+<header class="bar"><div class="wrap">
+<a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
+<nav aria-label="主要导航"><a href="index.html#work">研究</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
+<a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a></div></header>
+<main id="article" class="story reading">
+
+<div class="crumb"><a href="soda-real.html">← 双臂开汽水</a><span>第 06 篇 · 交接</span><span>11.19 — 12.03</span></div>
+<div class="columns">
+  <aside class="side">
+    <details class="soda-index" open>
+      <summary>六篇目录<span>06 / 06</span></summary>
+      <div class="sections">
+        <a href="soda-grasp.html"><span>01</span>抓瓶</a>
+        <a href="soda-vision.html"><span>02</span>定位</a>
+        <a href="soda-pry.html"><span>03</span>撬盖</a>
+        <a href="soda-retreat.html"><span>04</span>退工具</a>
+        <a href="soda-planning.html"><span>05</span>规划耗时</a>
+        <a href="soda-handover.html" aria-current="page"><span>06</span>交接</a>
+        <a class="watch-at" href="soda-real.html?t=64&amp;from=6#film">▶　01:04　实拍片段</a>
+      </div>
+    </details>
+    <a class="index-back" href="soda-real.html#series">全部手记 ↗</a>
+  </aside>
+  <article class="entry-body">
+    <h1>瓶盖开了，为什么还报失败？</h1>
+    <p class="intro">录像最后一帧，汽水已经递出去了，手指还握在瓶身上。我想知道，还差哪几步才能算交接完成？</p>
+
+<figure class="watch" id="watch">
+<a class="frame" href="soda-real.html?t=64&amp;from=6#film" aria-label="回看实拍 01:04，左手把瓶子向前送。镜头在松手前结束。"><img src="assets/soda/64.jpg" width="1280" height="720" alt="左手把瓶子向前送。镜头在松手前结束。"><span class="badge">▶　01:04</span></a>
+<figcaption><span>录像拍到的是持瓶前送。接下来讲的松手和后撤，要看各自的运行记录。</span><a href="soda-real.html?t=64&amp;from=6#film">从 01:04 回看实拍 →</a></figcaption>
+</figure>
+<h2>11 月 19 日，汽水递到了，手却没松</h2>
+<p>我把当天中午和傍晚的两次运行排在一起。视觉都看到了瓶盖脱落，右手都移到了拍照位，程序也都检测到了人。到第 80 秒左右，光看画面应该很难猜出哪次会失败。</p><table class="compare" id="handover"><caption>11 月 19 日的两次递瓶</caption>
+<thead><tr><th scope="col">事件</th><th scope="col">12:11 开始</th><th scope="col">17:12 开始</th></tr></thead><tbody><tr><th scope="row">开盖检查通过</th><td>58.11 秒</td><td>53.07 秒</td></tr><tr><th scope="row">递到人面前</th><td>79.52 秒</td><td>80.49 秒</td></tr><tr><th scope="row">开始等人接瓶</th><td>79.56 秒</td><td>80.52 秒</td></tr><tr><th scope="row">开始张手</th><td>—</td><td>83.83 秒</td></tr><tr><th scope="row">开始撤回</th><td>—</td><td>85.51 秒</td></tr><tr><th scope="row">交接结果</th><td>80.46 秒 失败</td><td>89.18 秒 完成</td></tr></tbody></table>
+<p class="fine">秒数从各自运行开始算。“—”表示日志没有进入该步骤。交接结果取自松手与撤回步骤的结束事件。</p><p>中午这次，开始等人接瓶不到一秒，程序就报了错。日志里写的是“持瓶臂载荷估计无效”。左臂已经把瓶子递到人面前，却没法从关节反馈算出手里还托着多大重量。光知道人站在那里，哪敢松手？</p>
+<p>到了傍晚，松手时的视觉确认和受力确认都通过了。记录里这才有了张手、撤回两步。这两条日志能告诉我差别出在哪儿，单凭它们还没法证明是哪一次改动解决了问题。</p>
+<h2>11 月 27 日，换成放桌上，还是会失败</h2>
+<p>上一篇拆时间的那次，跑到第 86.57 秒，系统确认瓶盖已经离开了。接下来左手要去桌面放置位，到第 104.08 秒，这个步骤报错。左臂偏离预定位置 11.30°，还没走到松手那一步。</p>
+<p>11 月 28 日，程序把预计瓶底落桌的位置和允许继续下降的最远位置分开，回撤也从实际接触的位置开始算。交给人时另有个问题。手指已经张开，瓶子可能还在掌边。29 日的改动又加了一个确认，等瓶子离开手部观察区域再退。</p>
+<h2>四次交接，先算好的路都没用上</h2>
+<p>为了省时间，程序可以在开盖前根据预计的结束姿态，提前规划后面的递瓶路线。等盖子开了，再对一次两臂实际停在哪里。如果起点变了，这条预先算好的路线就得重算。</p>
+<p>我把开盖步骤和整次演示都通过的 5 条记录翻出来看。11 月 29 日到 12 月 1 日的 4 条，全都记着预规划失效。其中 3 条是右臂离开了预设起点，1 条是左臂。程序用当时的反馈重新规划，接着才完成了后面的动作。</p>
+<p>这和第一篇里的瓶口坐标其实是同一个问题。抓瓶前算好的瓶口位置，手一抬就变了。开盖前算好的递瓶路线，手腕转完也可能用不上。上一段结束时机器人实际停在哪里，才是下一段的起点。</p><h2 id="results">把 214 条调试记录分开看</h2><p>归档里有自动演示，也有单步调试。我逐条对过开盖步骤（P3）和整次运行的状态。先挑出 33 条开盖步骤通过的，再往右看它们最后停在哪里。</p><div class="outcomes" aria-label="开盖步骤通过的 33 条记录"><div><b>5</b>整次完成</div><div><b>27</b>后续失败</div><div><b>1</b>人工中止</div></div><p>27 条失败里，21 条记在递瓶或放瓶的规划与移动步骤，5 条记在松手交接步骤，还有 1 条在右臂去拍照位时就停了。步骤名称只说明错误报在哪儿，不能据此把 21 次全部归为规划算法失败。</p>
+<p>开盖的判据也换过。33 条里有 31 条通过视觉验盖，另 2 条只依据工具脱离时的力信号。那 2 条后来都失败了。</p><table class="matrix"><caption>开盖步骤 × 整次运行（条）</caption><thead><tr><th>开盖步骤</th><th>完成</th><th>失败</th><th>中止</th><th>运行中</th><th>合计</th></tr></thead><tbody><tr><th scope="row">通过</th><td>5</td><td>27</td><td>1</td><td>0</td><td>33</td></tr><tr><th scope="row">失败</th><td>0</td><td>48</td><td>0</td><td>0</td><td>48</td></tr><tr><th scope="row">中止</th><td>0</td><td>0</td><td>7</td><td>0</td><td>7</td></tr><tr><th scope="row">跳过</th><td>4</td><td>1</td><td>0</td><td>0</td><td>5</td></tr><tr><th scope="row">待执行</th><td>0</td><td>95</td><td>25</td><td>1</td><td>121</td></tr><tr><th scope="row">合计</th><td>9</td><td>171</td><td>33</td><td>1</td><td>214</td></tr></tbody></table><p class="fine">“运行中”是归档时的状态。中止和跳过单列。<a href="assets/soda/stage-counts.csv" download>下载交叉统计 CSV</a></p><p>再换个方向，从“整次完成”这列往下看，一共有 9 条，其中 4 条直接跳过了开盖。所以，9 条完成不等于开了 9 瓶。这里不断换版本、换起点，还混着跳步，拿 5 除以 214 也得不出这套机器人的开瓶成功率。</p>
+<p>下次再拍这段演示，我会让镜头多留几秒。把对方接稳、机械手张开、瓶子离手和两臂撤回一起拍下来。看完最后这几秒，才好回答开头的问题。</p>
+    <details class="reference"><summary>这篇核对了哪些记录？</summary><p>12 月 3 日归档的 214 条运行索引和对应状态文件，其中自动模式 201 条、单步模式 13 条。11 月 19 日两次交接分别是 15b805、4768de。11 月 27 日的桌面放置是 226c22。四次重规划依据 11 月 29 日至 12 月 1 日的事件顺序。这里的“完成”仅指各次配置要求的步骤，不能推出已经连续跑通取工具、插吸管等全部七段。</p></details>
+
+    <div class="endlinks">
+      <a href="soda-planning.html" rel="prev"><small>← 上一篇</small><b>两只手都不动，程序在等什么？</b></a>
+      <a href="soda-real.html#series" rel="next"><small>全系列 →</small><b>返回六篇目录</b></a>
+    </div>
+    <div class="back"><a href="soda-real.html#series">返回系列目录</a><a href="#top">回到篇首 ↑</a></div>
+  </article>
+</div>
+</main>
+<script src="assets/js/soda-reading.js?v=1229a" defer></script>
+</body></html>

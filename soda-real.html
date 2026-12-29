@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双臂开汽水，瓶盖掉了就算成功吗？ · 余旺</title>
+<meta name="description" content="一段 67 秒的双臂灵巧手实拍，六篇真机研发手记。从抓瓶、挂钩撬盖到递出汽水，结合 214 条调试记录看失败发生在哪一步。">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="assets/css/portfolio.css?v=1214f">
+<link rel="stylesheet" href="assets/css/soda-series.css?v=1229e">
+</head>
+<body id="top">
+<a href="#article" class="skip">跳到正文</a>
+<header class="bar"><div class="wrap">
+<a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
+<nav aria-label="主要导航"><a href="index.html#work">研究</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
+<a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a></div></header>
+<main id="article" class="story hub">
+
+<article>
+  <div class="crumb"><a href="blog.html">← 实验与笔记</a><span>双臂灵巧手</span><span>2026.10.16 – 12.03</span></div>
+  <div class="cover-head">
+    <h1>双臂开汽水，<wbr><span>瓶盖掉了就算成功吗？</span></h1>
+    <a class="toc-jump" href="#series">六篇研发手记 ↓</a>
+  </div>
+  <p class="lead-in">第 53 秒，红色瓶盖掉了。我翻了 214 条调试记录，33 次通过开盖检查，<a href="soda-handover.html#results">其中 27 次又在交接阶段报错</a>。</p>
+  <figure id="film" aria-label="真机演示">
+    <div class="player">
+      <video controls playsinline muted preload="metadata" width="1280" height="720" aria-label="双臂灵巧手开汽水实拍" aria-describedby="film-note" src="assets/soda/demo.mp4" poster="assets/soda/39.jpg"><a href="assets/soda/demo.mp4">打开录像</a></video>
+      <div class="chapters" role="group" aria-label="选择播放时间">
+        <div class="chapter-label"><b>现场实拍</b><span id="rate"></span><span>约 67 秒 · 无声</span></div>
+        <div class="cues">
+          <button type="button" data-at="0" data-hint="右手已有开瓶器，左手空着。" data-article="soda-grasp.html" aria-pressed="false"><time>00:00</time><span>准备</span></button>
+          <button type="button" data-at="10" data-hint="画面右侧是机器人的左手，看手指怎样包住瓶身。" data-article="soda-grasp.html" aria-pressed="false"><time>00:10</time><span>握瓶</span></button>
+          <button type="button" data-at="15" data-hint="左手举起汽水后，两只手都停了一阵。这段时间全花在算路径上了吗？" data-article="soda-planning.html" aria-pressed="false"><time>00:15</time><span>持瓶就位</span></button>
+          <button type="button" data-at="35" data-hint="右手持工具靠近，挂钩要落在盖沿下方。" data-article="soda-vision.html" aria-pressed="false"><time>00:35</time><span>对准盖沿</span></button>
+          <button type="button" data-at="46" data-hint="留意手柄和瓶口的相对位置。" data-article="soda-pry.html" aria-pressed="false"><time>00:46</time><span>撬动</span></button>
+          <button type="button" data-at="52" data-hint="看白色开瓶器的环内，红色瓶盖约在第 53 秒脱离。" data-article="soda-pry.html" aria-pressed="false"><time>00:52</time><span>开盖慢放</span></button>
+          <button type="button" data-at="58" data-hint="工具向外移开后，瓶口才完整露出来。" data-article="soda-retreat.html" aria-pressed="false"><time>00:58</time><span>退出工具</span></button>
+          <button type="button" data-at="64" data-hint="录像到这里结束，瓶子还在左手里。" data-article="soda-handover.html" aria-pressed="false"><time>01:04</time><span>向前递瓶</span></button>
+        </div>
+      </div>
+    </div>
+    <figcaption>
+      <div class="film-meta"><span id="from-time">实拍导读</span><span id="play-note">画面右侧是机器人的左手。点 00:52，用四分之一速看瓶盖脱落。</span></div>
+      <a class="return-read" href="soda-grasp.html">读第 01 篇 · 抓瓶 →</a>
+    </figcaption>
+    <div role="status" id="film-status"></div>
+  </figure>
+  <p class="scope" id="film-note">开拍时，右手已经拿着人递给它的开瓶器。镜头拍到左手递出汽水，没拍到对方接瓶。下文的故障来自不同日期的调试日志。</p>
+  <div class="series-head" id="series"><h2>六篇研发手记</h2><span>按研发日期排列</span></div>
+  <div class="read-list">
+    <a class="episode" href="soda-grasp.html" data-topic="抓瓶">
+      <span class="number">01</span>
+      <span class="entry"><span class="period">10.16 — 10.28　/　抓瓶</span>
+        <b>瓶子离开桌面后，坐标跟谁走？</b><span class="blurb">手指没合到底，先分清是没抓住，还是瓶身挡住了手指。</span></span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="episode" href="soda-vision.html" data-topic="定位">
+      <span class="number">02</span>
+      <span class="entry"><span class="period">10.29 — 11.04　/　定位</span>
+        <b>同一个瓶盖，两个位置差了 15 厘米</b><span class="blurb">程序选中的盖沿附近，49 个像素都没读到深度。</span></span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="episode" href="soda-pry.html" data-topic="撬盖">
+      <span class="number">03</span>
+      <span class="entry"><span class="period">11.04 — 11.06　/　撬盖</span>
+        <b>手腕转了，怎么把整瓶汽水提起来了？</b><span class="blurb">挂钩升了 5 毫米。再量一次支点，问题就清楚了。</span></span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="episode" href="soda-retreat.html" data-topic="退工具">
+      <span class="number">04</span>
+      <span class="entry"><span class="period">11.13 · 11.23　/　退工具</span>
+        <b>上方明明是空的，开瓶器为什么退不出？</b><span class="blurb">一条看着最短的退路，算到第 14 毫米就走不通了。</span></span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="episode" href="soda-planning.html" data-topic="规划耗时">
+      <span class="number">05</span>
+      <span class="entry"><span class="period">11.16 — 11.27　/　规划耗时</span>
+        <b>两只手都不动，程序在等什么？</b><span class="blurb">标着“规划”的 24.51 秒里，有近 9 秒手臂在动。</span></span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="episode" href="soda-handover.html" data-topic="交接">
+      <span class="number">06</span>
+      <span class="entry"><span class="period">11.19 — 12.03　/　交接</span>
+        <b>瓶盖开了，为什么还报失败？</b><span class="blurb">同一天两次递瓶，都是到了人面前才分出成败。</span></span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <aside class="related"><div><small>延伸阅读 · 仿真实验</small><h2><a href="soda-pi05.html">π0.5 自己能抓稳汽水瓶吗？ →</a></h2><p>这次只给仿真里的抓瓶打分。真机用的感知、规划和控制程序另有一套。</p></div><a href="soda-pi05.html" tabindex="-1" aria-hidden="true"><img width="160" height="100" src="assets/soda/pry.png" alt="" loading="lazy"></a></aside>
+  <div class="back"><a href="blog.html">← 全部文章</a><a href="#top">回到顶部 ↑</a></div>
+</article>
+</main>
+<script src="assets/js/soda-video.js?v=1229e" defer></script>
+</body></html>

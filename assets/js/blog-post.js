@@ -1,4 +1,5 @@
-import { BLOG_POSTS, findPost } from "./blog-data.js";
+import { mergePosts, loadLocalPosts } from "./blog-store.js?v=1214f";
+import { BLOG_POSTS, findPost, isArticlePage } from "./blog-data.js?v=soda4";
 
 function element(tagName, className, text) {
   const node = document.createElement(tagName);
@@ -38,7 +39,10 @@ function renderPost(root, post) {
     element("time", "", formatDate(post.date)),
     element("span", "", post.category),
   );
-  hero.append(meta, element("h1", "", post.title), element("p", "", post.summary));
+  const cover = element("img", "blog-post-cover");
+  cover.src = post.cover;
+  cover.alt = `${post.title}封面`;
+  hero.append(meta, element("h1", "", post.title), element("p", "", post.summary), cover);
 
   const content = element("article", "blog-post-content");
   for (const [index, section] of post.content.entries()) {
@@ -55,13 +59,19 @@ function renderPost(root, post) {
   const link = element("a", "text-link", "返回全部 BLOG  ↗");
   link.href = "blog.html";
   footer.append(tags, link);
+  if (post.url?.startsWith("https://juejin.cn/")) {
+    const source = element("a", "text-link", "在掘金打开原文 ↗");
+    source.href = post.url;
+    content.append(source);
+  }
   root.append(hero, content, footer);
 }
 
 if (typeof document !== "undefined") {
   const root = document.querySelector("#blog-post");
   const slug = new URLSearchParams(location.search).get("id");
-  const post = findPost(BLOG_POSTS, slug);
-  if (post) renderPost(root, post);
+  const post = findPost(mergePosts(BLOG_POSTS, loadLocalPosts()), slug);
+  if (isArticlePage(post?.url)) location.replace(post.url);
+  else if (post) renderPost(root, post);
   else renderNotFound(root);
 }

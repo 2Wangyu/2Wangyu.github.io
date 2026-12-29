@@ -10,6 +10,15 @@ test("mergePosts puts local posts first and removes duplicate slugs", () => {
   assert.equal(mergePosts(builtIn, local)[0].title, "新标题");
 });
 
+test("mergePosts removes the retired placeholder learning record", () => {
+  const posts = mergePosts(
+    [{ slug: "real", date: "2026-09-22", title: "真实文章" }],
+    [{ slug: "learning-log-start", date: "2026-09-21", title: "占位文章" }],
+  );
+
+  assert.deepEqual(posts.map(({ slug }) => slug), ["real"]);
+});
+
 test("searchPosts performs case-insensitive fuzzy matching across post fields", () => {
   const posts = [
     { slug: "a", title: "Transformer 注意力", category: "算法", summary: "模型学习", tags: ["深度学习"], content: [] },

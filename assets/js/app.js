@@ -1,83 +1,44 @@
-import { PROFILE, PROJECTS } from "./data.js";
-import { BLOG_POSTS } from "./blog-data.js";
-import { loadLocalPosts, mergePosts } from "./blog-store.js";
-import { createBlogCard } from "./blog.js";
-import { mountAmbient } from "./ambient.js";
+import { BLOG_POSTS } from "./blog-data.js?v=soda4";
+import { loadLocalPosts, mergePosts } from "./blog-store.js?v=1214f";
+import { renderTimeline } from "./blog.js?v=soda4";
 
-const intro = document.querySelector("#intro");
-const enterButton = document.querySelector("#enter-site");
-const siteShell = document.querySelector("#site-shell");
-const mainContent = document.querySelector("#main-content");
-const profileIntro = document.querySelector("#profile-intro");
-const canvas = document.querySelector("#ambient-canvas");
-const projectsGrid = document.querySelector("#projects-grid");
-const latestBlog = document.querySelector("#latest-blog");
-
-profileIntro.textContent = `${PROFILE.name} · ${PROFILE.role}。${PROFILE.intro}`;
-const stopAmbient = mountAmbient(canvas);
-
-function element(tagName, className, text) {
-  const node = document.createElement(tagName);
-  if (className) node.className = className;
-  if (text) node.textContent = text;
-  return node;
+const latest = document.querySelector("#latest-blog");
+renderTimeline(latest, mergePosts(BLOG_POSTS, loadLocalPosts()));
+document.querySelector("#print").addEventListener("click", () => window.print());
+const links = [...document.querySelectorAll(".bar nav a")];
+const sections = links.map(link => document.querySelector(link.hash));
+function highlight() {
+  const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  const current = bottom ? sections.length-1 : sections.findLastIndex(s => s.getBoundingClientRect().top <= 140);
+  links.forEach((link,i) => {
+    if (i === current) link.setAttribute("aria-current","location");
+    else link.removeAttribute("aria-current");
+  });
 }
-
-function renderProjects(projects, container) {
-  for (const project of projects) {
-    const link = element("a", "project-card");
-    link.href = `project.html?id=${encodeURIComponent(project.slug)}`;
-    link.style.setProperty("--project-accent", project.accent);
-    link.setAttribute("aria-label", `查看项目：${project.title}`);
-
-    const top = element("div", "project-card__top");
-    top.append(
-      element("span", "project-card__index", project.index),
-      element("span", "project-card__category", project.category),
-    );
-
-    const visual = element("div", "project-card__visual");
-    visual.setAttribute("aria-hidden", "true");
-    visual.append(
-      element("span", "project-card__signal", "PROJECT SIGNAL"),
-      element("span", "project-card__glyph", project.index),
-    );
-
-    const copy = element("div", "project-card__copy");
-    copy.append(
-      element("h3", "", project.title),
-      element("p", "", project.summary),
-    );
-
-    const tags = element("ul", "project-card__tags");
-    tags.setAttribute("aria-label", "项目标签");
-    for (const tag of project.tags) tags.append(element("li", "", tag));
-
-    const arrow = element("span", "project-card__arrow", "↗");
-    arrow.setAttribute("aria-hidden", "true");
-    link.append(top, visual, copy, tags, arrow);
-    container.append(link);
+let queued = false;
+function scheduleHighlight() {
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(() => { highlight(); queued = false; });
+}
+window.addEventListener("scroll", scheduleHighlight, { passive: true });
+window.addEventListener("resize", scheduleHighlight);
+const copy = document.querySelector("#copy");
+let resetLabel;
+copy.addEventListener("click", async () => {
+  const email = document.querySelector('#contact a[href^="mailto:"]');
+  clearTimeout(resetLabel);
+  try {
+    await navigator.clipboard.writeText(email.getAttribute("href").slice(7));
+    copy.textContent = "邮箱已复制";
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(email);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    copy.textContent = "请手动复制";
   }
-}
-
-renderProjects(PROJECTS, projectsGrid);
-
-for (const [index, post] of mergePosts(BLOG_POSTS, loadLocalPosts()).slice(0, 3).entries()) {
-  latestBlog.append(createBlogCard(post, index));
-}
-
-function enterSite() {
-  document.body.classList.add("is-entered");
-  siteShell.setAttribute("aria-hidden", "false");
-  intro.setAttribute("aria-hidden", "true");
-  window.setTimeout(() => {
-    mainContent.focus({ preventScroll: true });
-    stopAmbient();
-  }, document.documentElement.classList.contains("reduce-motion") ? 0 : 900);
-}
-
-enterButton.addEventListener("click", enterSite);
-
-if (location.hash) {
-  enterSite();
-}
+  resetLabel = setTimeout(() => { copy.textContent = "复制邮箱"; }, 2500);
+});
+highlight();

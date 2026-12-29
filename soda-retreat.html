@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>上方明明是空的，开瓶器为什么退不出？ · 余旺</title>
+<meta name="description" content="一条看着最短的退路，算到第 14 毫米就走不通了。">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="assets/css/portfolio.css?v=1214f">
+<link rel="stylesheet" href="assets/css/soda-series.css?v=1229e">
+</head>
+<body id="top">
+<a href="#article" class="skip">跳到正文</a>
+<header class="bar"><div class="wrap">
+<a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
+<nav aria-label="主要导航"><a href="index.html#work">研究</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
+<a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a></div></header>
+<main id="article" class="story reading">
+
+<div class="crumb"><a href="soda-real.html">← 双臂开汽水</a><span>第 04 篇 · 退工具</span><span>11.13 · 11.23</span></div>
+<div class="columns">
+  <aside class="side">
+    <details class="soda-index" open>
+      <summary>六篇目录<span>04 / 06</span></summary>
+      <div class="sections">
+        <a href="soda-grasp.html"><span>01</span>抓瓶</a>
+        <a href="soda-vision.html"><span>02</span>定位</a>
+        <a href="soda-pry.html"><span>03</span>撬盖</a>
+        <a href="soda-retreat.html" aria-current="page"><span>04</span>退工具</a>
+        <a href="soda-planning.html"><span>05</span>规划耗时</a>
+        <a href="soda-handover.html"><span>06</span>交接</a>
+        <a class="watch-at" href="soda-real.html?t=58&amp;from=4#film">▶　00:58　实拍片段</a>
+      </div>
+    </details>
+    <a class="index-back" href="soda-real.html#series">全部手记 ↗</a>
+  </aside>
+  <article class="entry-body">
+    <h1>上方明明是空的，开瓶器为什么退不出？</h1>
+    <p class="intro">撬盖之后，瓶口上面一片空。可在一次路径规划里，机械臂连把开瓶器向上挪两厘米都做不到。</p>
+
+<figure class="watch" id="watch">
+<div class="pair"><a class="frame" href="soda-real.html?t=55&amp;from=4#film" aria-label="回看实拍 00:55，开瓶器停在瓶口附近"><img src="assets/soda/55.jpg" width="1280" height="720" alt="开瓶器停在瓶口附近"><span class="badge">▶　00:55</span></a><a class="frame" href="soda-real.html?t=58&amp;from=4#film" aria-label="回看实拍 00:58，开瓶器向手柄侧撤出"><img src="assets/soda/58.jpg" width="1280" height="720" alt="开瓶器向手柄侧撤出"><span class="badge">▶　00:58</span></a></div>
+<figcaption><span>左图看工具和瓶口的位置，右图看两者分开后的空间。</span><a href="soda-real.html?t=58&amp;from=4#film">从 00:58 回看实拍 →</a></figcaption>
+</figure>
+<p>11 月 13 日前的方案是沿竖直方向抬起开瓶器。按那次的起始姿态，在规划里往上走约 14 毫米，右臂第 4 个关节就逼近了 −145° 的限位。求解器没法给下一步找到一组合适的关节角。</p>
+<p>日志里有个很重要的细节，<code>motor_commands_sent</code> 的值是 <code>false</code>。那次失败留在规划器里，手臂没有真的撞到限位。</p>
+<h2>试着从旁边出去</h2>
+<p>把手放在桌上，保持手腕角度不变，试着只抬高手背。手肘、肩膀都得配合。机器人也一样。瓶口上面有空位，并不能保证每个关节都还有活动余量。</p>
+<p>后来改成沿瓶盖所在的平面，向开瓶器手柄一侧退。这样能保持挂钩相对瓶口的高度。离线检查时，沿新方向试到 40 毫米，原来快到限位的关节角度基本没变。</p>
+<div class="direction" id="paths">
+  <div><b>竖直向上 ↑</b><strong>约 14 mm</strong><span>原路径在规划中遇到关节限位</span></div>
+  <div><b>沿盖面侧移 ↖</b><strong>40 mm 内</strong><span>新路径离线检查，J4 角度基本不变</span></div>
+</div>
+<p class="fine">方向和检查条件不同。40 毫米是试算范围，不能拿来计算行程提升比例。</p><h2>挂钩走到哪一步，决定了怎么退</h2>
+<p>到 11 月 23 日，调试记录里又出现了另一类误停。工具才走到盖顶就失败了，回退逻辑却拿最后抽出工具的那条预览线，判断当前姿态是不是偏离了路线。它根本还没到过那里，当然对不上。</p>
+<p>改法是记住这一次真正执行过哪些动作。失败时先查挂钩在哪儿，再决定能退哪一段。</p>
+<dl class="cases">
+<dt>刚碰到盖顶</dt><dd>先核对钩子仍在盖沿外，再沿瓶轴退到下压前的位置。没有走过的撬动路径不参与回退。</dd>
+<dt>钩子可能还扣着</dt><dd>按相反顺序退回已经走过的撬动、上探和内探动作。先卸掉负载，等钩子回到外侧再抬。</dd>
+<dt>到了工具脱离阶段</dt><dd>这时才用侧向抽出的路径。工具让出视野，等手臂静止，再取一帧画面检查瓶口。</dd>
+</dl><p>以前看回放，我只在意最后停在哪里。现在还会多问一句，它刚才是从哪条路走到这里的？同一个停点，挂钩有没有钻进过盖沿，决定了下一步能不能直接退。</p>
+    <details class="reference"><summary>这篇核对了哪些记录？</summary><p>11 月 13 日退出方向变更说明，规划记录 187cf5b0 的失败文件与求解器日志，以及 11 月 23 日按失败阶段处理回退的改动。14 毫米和 40 毫米来自当时的路径分析。</p></details>
+
+    <div class="endlinks">
+      <a href="soda-pry.html" rel="prev"><small>← 上一篇</small><b>手腕转了，怎么把整瓶汽水提起来了？</b></a>
+      <a href="soda-planning.html" rel="next"><small>下一篇 →</small><b>两只手都不动，程序在等什么？</b></a>
+    </div>
+    <div class="back"><a href="soda-real.html#series">返回系列目录</a><a href="#top">回到篇首 ↑</a></div>
+  </article>
+</div>
+</main>
+<script src="assets/js/soda-reading.js?v=1229a" defer></script>
+</body></html>

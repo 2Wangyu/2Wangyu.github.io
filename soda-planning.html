@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两只手都不动，程序在等什么？ · 余旺</title>
+<meta name="description" content="标着“规划”的 24.51 秒里，有近 9 秒手臂在动。">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="assets/css/portfolio.css?v=1214f">
+<link rel="stylesheet" href="assets/css/soda-series.css?v=1229e">
+</head>
+<body id="top">
+<a href="#article" class="skip">跳到正文</a>
+<header class="bar"><div class="wrap">
+<a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
+<nav aria-label="主要导航"><a href="index.html#work">研究</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
+<a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a></div></header>
+<main id="article" class="story reading">
+
+<div class="crumb"><a href="soda-real.html">← 双臂开汽水</a><span>第 05 篇 · 规划耗时</span><span>11.16 — 11.27</span></div>
+<div class="columns">
+  <aside class="side">
+    <details class="soda-index" open>
+      <summary>六篇目录<span>05 / 06</span></summary>
+      <div class="sections">
+        <a href="soda-grasp.html"><span>01</span>抓瓶</a>
+        <a href="soda-vision.html"><span>02</span>定位</a>
+        <a href="soda-pry.html"><span>03</span>撬盖</a>
+        <a href="soda-retreat.html"><span>04</span>退工具</a>
+        <a href="soda-planning.html" aria-current="page"><span>05</span>规划耗时</a>
+        <a href="soda-handover.html"><span>06</span>交接</a>
+        <a class="watch-at" href="soda-real.html?t=28&amp;from=5#film">▶　00:28　实拍片段</a>
+      </div>
+    </details>
+    <a class="index-back" href="soda-real.html#series">全部手记 ↗</a>
+  </aside>
+  <article class="entry-body">
+    <h1>两只手都不动，程序在等什么？</h1>
+    <p class="intro">录像里有十几秒，两只手几乎没动。有人可能会问，是不是规划太慢？我也想过这个问题，直到把一条叫“规划”的日志拆开。</p>
+
+<figure class="watch" id="watch">
+<a class="frame" href="soda-real.html?t=28&amp;from=5#film" aria-label="回看实拍 00:28，两臂保持姿态。光看录像，分不出相机、计算和等候各用多久。"><img src="assets/soda/28.jpg" width="1280" height="720" alt="两臂保持姿态。光看录像，分不出相机、计算和等候各用多久。"><span class="badge">▶　00:28</span></a>
+<figcaption><span>录像里只能看出手臂停了多久。下面用另一次调试的日志拆解程序耗时，时间与画面不对应。</span><a href="soda-real.html?t=28&amp;from=5#film">从 00:28 回看实拍 →</a></figcaption>
+</figure>
+<p>11 月 16 日，开盖流程开始给取图、检测目标和计算几何关系分别计时。后来翻到 11 月 27 日下午 4 点 52 分的日志，其中一项让我有点意外。“开瓶可达性预检与绕盖规划”花了 24.51 秒。</p>
+<p>按名字看，这 24 秒像是全用来算路径了。我把这一段的事件按时间排好，逐对减了一遍。</p><figure class="proof" id="timing"><div class="plot-title">预检与规划，共 24.51 秒</div><ol class="timing"><li><span>检查能否走完</span><span class="track"><span style="width:64.19%"></span></span><b>5.71 秒</b></li><li><span>规划调整动作</span><span class="track"><span style="width:21.79%"></span></span><b>1.94 秒</b></li><li class="change"><span>执行姿态调整</span><span class="track"><span style="width:100.00%"></span></span><b>8.90 秒</b></li><li><span>调整后再检查</span><span class="track"><span style="width:25.02%"></span></span><b>2.23 秒</b></li><li><span>预览绕盖路径</span><span class="track"><span style="width:64.42%"></span></span><b>5.73 秒</b></li></ol><figcaption>第一段包含进入检查前的极短间隔。每段按事件边界计时，含等待和通信，未单独测 GPU 耗时。<a download href="assets/soda/timing.csv">下载分段时间表</a></figcaption></figure><p>最长的是第三段。程序给手臂换了个姿态，再检查一遍能不能走完开瓶路径。光是调整动作就用了 8.90 秒。这段时间，手臂还在动。</p>
+<h2>为什么在开盖之前重新摆一次？</h2>
+<p>上一章那次失败，开瓶器在计算退出路径时才遇到限位。如果只检查第一步能不能走到，最坏的情况就是两只手都已经到位，最后一步却怎么也退不出来。</p>
+<p>11 月 24 日的版本把整段动作的可达性往前查。先根据两只手当前握住瓶子和工具的关系，试算从接近到退出各个姿态。如果余量不合适，就先调整，复查后再往下走。11 月 27 日这条记录正好走进了这个分支。</p>
+<h2>那之前的“一秒规划”呢？</h2>
+<p>11 月 16 日的开发记录里，观察、规划、抓瓶这一整段从约 33 秒缩到了约 15 秒。那一轮把经过几个中间点的动作接成了连续轨迹。</p>
+<p>11 月 18 日写的“约 22 秒降到约 1 秒”，说的是当时的一段绕盖路径规划。模型常驻内存，检查可达性的方式也换了。六天后，执行这段规划前又多了刚才那道预检。</p>
+<p>回头看，真正要比的是同一段工作。要评估求解器，就固定同一份场景和起始姿态，单独重放规划。要回答观众等了多久，就得从观察开始，一直算到交接结束。</p>
+    <details class="reference"><summary>这篇核对了哪些记录？</summary><p>11 月 16 日、18 日的性能改动记录和 24 日的可达性预检改动。分段数据取自 11 月 27 日 16:52 的记录 226c22，按同一单调时钟计算。约 1 秒是当时的开发记录，不能视为后续每次运行的保证。</p></details>
+
+    <div class="endlinks">
+      <a href="soda-retreat.html" rel="prev"><small>← 上一篇</small><b>上方明明是空的，开瓶器为什么退不出？</b></a>
+      <a href="soda-handover.html" rel="next"><small>下一篇 →</small><b>瓶盖开了，为什么还报失败？</b></a>
+    </div>
+    <div class="back"><a href="soda-real.html#series">返回系列目录</a><a href="#top">回到篇首 ↑</a></div>
+  </article>
+</div>
+</main>
+<script src="assets/js/soda-reading.js?v=1229a" defer></script>
+</body></html>

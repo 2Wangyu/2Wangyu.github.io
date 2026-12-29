@@ -1,42 +1,25 @@
 <!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="余旺的每日学习记录。">
-    <meta name="theme-color" content="#070a0e">
-    <title>BLOG · 余旺</title>
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="assets/css/styles.css">
-  </head>
-  <body class="detail-page">
-    <a class="skip-link" href="#blog-feed">跳到 BLOG</a>
-    <header class="detail-header">
-      <a class="wordmark" href="index.html" aria-label="返回余旺主页"><span>YW</span><i></i></a>
-      <a class="detail-header__back" href="index.html#blog">← 返回主页</a>
-      <span class="header-index" aria-hidden="true">BLOG / 001</span>
-    </header>
-    <main class="blog-workspace">
-      <aside class="blog-sidebar" id="blog-sidebar" aria-label="BLOG 导航">
-        <div class="blog-sidebar__identity"><span class="eyebrow">YU WANG / BLOG</span><strong>学习档案</strong><span>持续输入，持续构建。</span></div>
-        <nav class="blog-sidebar__nav" aria-label="BLOG sections">
-          <a class="is-active" href="#blog-feed">ALL POSTS <span>↗</span></a>
-          <a href="#blog-archive">ARCHIVE <span>↘</span></a>
-          <a href="#blog-tags">TAGS <span>↘</span></a>
-          <a class="blog-sidebar__write" href="blog-editor.html">WRITE <span>＋</span></a>
-        </nav>
-        <section class="blog-sidebar__module" id="blog-archive" aria-labelledby="archive-title"><h2 id="archive-title">ARCHIVE</h2><div id="blog-archive-list"></div></section>
-        <section class="blog-sidebar__module" id="blog-tags" aria-labelledby="tags-title"><h2 id="tags-title">TAGS</h2><div id="blog-tags-list"></div></section>
-        <a class="blog-sidebar__back" href="index.html#blog">← BACK TO PORTFOLIO</a>
-      </aside>
-      <section class="blog-feed" id="blog-feed" aria-label="BLOG 文章流">
-        <header class="blog-feed__hero"><div><p class="eyebrow">BLOG / DAILY RECORDS</p><h1>把每天的学习，<em>留下来。</em></h1></div><p>记录输入、思考与下一步行动，让持续学习变成能够回望的轨迹。</p></header>
-        <div class="blog-controls" aria-label="BLOG 工具"><label class="blog-search"><span>SEARCH BLOG</span><input id="blog-search" type="search" placeholder="搜索标题、分类、标签或正文" autocomplete="off"></label><span class="blog-feed__count" id="blog-count"></span></div>
-        <div class="blog-list" id="blog-list" aria-label="BLOG 列表"></div>
-        <p class="blog-empty" id="blog-empty" hidden>没有找到匹配的记录。</p>
-      </section>
-    </main>
-    <footer class="site-footer"><span>© 2026 YU WANG</span><a href="index.html">HOME ↗</a></footer>
-    <script type="module" src="assets/js/blog.js"></script>
-  </body>
-</html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实验与笔记 · 余旺</title>
+<meta name="description" content="余旺的机器人实验、算法实践和 AI 编程笔记。">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="assets/css/portfolio.css?v=1214f"><link rel="stylesheet" href="assets/css/journal.css?v=timeline2">
+</head><body id="top">
+<a href="#blog-feed" class="skip">跳到文章列表</a>
+<header class="bar"><div class="wrap">
+<a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
+<nav aria-label="主要导航"><a href="index.html#work">研究</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
+<a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a></div></header>
+<main class="wrap journal" id="blog-feed">
+<div class="journal-head">
+<div><small>YU WANG　/　BLOG</small><h1>实验与笔记</h1></div>
+<label class="search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="blog-search" type="search" placeholder="搜索文章、标签或关键词" aria-label="搜索文章"></label></div>
+<div class="filter-row" role="search" aria-label="筛选文章">
+<button id="reset-posts" type="button">全部文章</button>
+<select id="blog-tags" aria-label="按标签筛选"><option value="">全部标签</option></select>
+<select id="blog-archive" aria-label="按月份筛选"><option value="">全部月份</option></select>
+<output id="blog-count" aria-live="polite"></output></div>
+<div id="blog-list"></div>
+<p hidden id="blog-empty">没找到匹配的文章。<button type="button">清除筛选</button></p>
+</main><footer class="wrap"><span>© 2026 余旺</span><a href="index.html#resume">查看简历 ↗</a></footer>
+<script type="module" src="assets/js/blog.js?v=soda4"></script></body></html>

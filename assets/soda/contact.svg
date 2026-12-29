@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340">
+<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#b8d5c9"/></pattern></defs>
+<rect width="640" height="340" fill="#ecf5ee"/><rect width="640" height="340" fill="url(#dots)"/>
+<g stroke="#16584f" stroke-width="5" stroke-linejoin="round" fill="#a2d9c4">
+<path d="M154 340V297Q154 265 197 235L205 143H304L312 235Q355 265 355 297V340"/>
+<path d="M192 153V125H317V153Z" fill="#f9bd69"/>
+<path d="M188 126L198 109H310L321 126Z" fill="#ffd395"/>
+<path d="M205 165H304M217 189H292"/>
+<path d="M300 100L515 36Q542 30 544 57Q545 69 526 75L351 126L344 165H309V149H326L329 120L300 121Z" fill="#fff"/>
+<circle cx="301" cy="110" r="8" fill="#0c6457"/>
+<path d="M409 166Q472 145 477 102M460 115L477 100L490 120" stroke="#bd5b2e" fill="none"/>
+<path d="M293 106L238 64H139M324 161L376 217H462" stroke-width="2" fill="none"/></g>
+<g fill="#155d51" font-family="Microsoft YaHei,sans-serif" font-size="24" font-weight="bold"><text x="140" y="52">支点</text><text x="391" y="249">挂钩</text></g></svg>

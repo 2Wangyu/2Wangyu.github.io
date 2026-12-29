@@ -15,13 +15,14 @@ test("home page contains the entrance and portfolio landmarks", async () => {
   }
 
   assert.match(html, /余旺/);
-  assert.match(html, /prefers-reduced-motion/);
+  assert.match(await readFile(new URL("../assets/css/portfolio.css", import.meta.url), "utf8"), /prefers-reduced-motion/);
 });
 
 test("home page exposes the learning log entry point", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 
   assert.match(html, /href="#blog"[^>]*>\s*BLOG\s*</);
+  assert.match(html, /href="blog\.html"[^>]*>\s*浏览 BLOG\s*</);
   assert.match(html, /id="blog"/);
   assert.match(html, /id="latest-blog"/);
 });
@@ -45,21 +46,31 @@ test("blog includes local editor and fuzzy search controls", async () => {
   ]);
 
   assert.match(listPage, /id="blog-search"/);
-  assert.match(listPage, /blog-editor\.html/);
+  assert.doesNotMatch(listPage, /blog-editor\.html/);
   assert.match(editorPage, /id="blog-editor-form"/);
   assert.match(editorPage, /localStorage/);
 });
 
-test("blog page exposes the interview-ready workspace landmarks", async () => {
+test("blog index keeps filters without the old sidebar and uses the portfolio header", async () => {
   const html = await readFile(new URL("../blog.html", import.meta.url), "utf8");
-
-  for (const token of ["id=\"blog-sidebar\"", "id=\"blog-feed\"", "id=\"blog-archive\"", "id=\"blog-tags\""]) {
-    assert.match(html, new RegExp(token));
+  for (const id of ["blog-feed","blog-search","blog-tags","blog-archive","reset-posts"]) assert.ok(html.includes('id="' + id + '"'));
+  assert.doesNotMatch(html,/blog-sidebar|blog-editor\.html/);
+  for (const file of ["index","blog","blog-post","libero","libero-sol","libero-retry","libero-astra","libero-video"]) {
+    const page = await readFile(new URL("../" + file + ".html", import.meta.url), "utf8");
+    assert.ok(page.includes("portfolio.css") && page.includes('class="bar"'),file);
+    assert.ok(!page.includes('assets/css/styles.css'), file);
   }
-  assert.match(html, /ALL POSTS/);
-  assert.match(html, /ARCHIVE/);
-  assert.match(html, /TAGS/);
-  assert.match(html, /WRITE/);
+});
+
+test("blog cards reserve a responsive cover frame instead of using raw image dimensions", async () => {
+  const [script, css] = await Promise.all([
+    readFile(new URL("../assets/js/blog.js", import.meta.url), "utf8"),
+    readFile(new URL("../assets/css/journal.css", import.meta.url), "utf8"),
+  ]);
+
+  assert.match(script, /blog-card__media/);
+  assert.match(css, /\.blog-card__media[\s\S]*aspect-ratio/);
+  assert.match(css, /\.blog-card__cover[\s\S]*object-fit:\s*cover/);
 });
 
 test("home page uses only local assets", async () => {
@@ -67,19 +78,20 @@ test("home page uses only local assets", async () => {
   assert.doesNotMatch(html, /https?:\/\//);
 });
 
-test("home page leaves the public tool module empty", async () => {
-  const [html, app] = await Promise.all([
-    readFile(new URL("../index.html", import.meta.url), "utf8"),
-    readFile(new URL("../assets/js/app.js", import.meta.url), "utf8"),
-  ]);
-  assert.match(html, /<section[^>]+id="tools"/);
-  assert.doesNotMatch(html, /id="tools-grid"|href="tools\.html"|进入工具中心/);
-  assert.match(app, /project\.html\?id=/);
-  assert.doesNotMatch(app, /renderTools|toolsGrid|tools\.html#/);
+test("home features research links without an empty tool placeholder", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  for (const id of ["sia", "dtsat"]) {
+    assert.ok(html.includes('href="#' + id + '"'));
+    assert.ok(html.includes('id="' + id + '"'));
+  }
+  assert.doesNotMatch(html, /resume-internship|中科院软件所|中国科学院软件研究所|待补充|id="tools"|id="ambient-canvas"/);
+  assert.match(html, /href="#resume">查看简历/);
+  const app = await readFile(new URL("../assets/js/app.js", import.meta.url), "utf8");
+  assert.match(app, /window\.print/);
   assert.doesNotMatch(app, /innerHTML\s*=/);
 });
 
-test("the third home module renders the supplied resume as webpage content", async () => {
+test("the resume module renders the supplied resume as webpage content", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 
   assert.match(html, /href="#resume"[^>]*>\s*简历\s*</);
@@ -93,8 +105,6 @@ test("the third home module renders the supplied resume as webpage content", asy
     "10/188（5.3%）",
     "Sia-RSNet",
     "DTSAT-DRQN",
-    "中国科学院软件研究所",
-    "mAP@0.5上达到了70%以上",
   ]) {
     assert.match(html, new RegExp(content.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   }
@@ -102,7 +112,7 @@ test("the third home module renders the supplied resume as webpage content", asy
   assert.doesNotMatch(html, /<embed[^>]+\.pdf|<iframe[^>]+\.pdf|href="[^"]+\.pdf"/i);
 });
 
-test("the offset hero artwork is clipped within the hero section", async () => {
-  const css = await readFile(new URL("../assets/css/styles.css", import.meta.url), "utf8");
+test("the portrait artwork is clipped within the hero section", async () => {
+  const css = await readFile(new URL("../assets/css/portfolio.css", import.meta.url), "utf8");
   assert.match(css, /\.hero\s*\{[^}]*overflow:\s*clip/s);
 });

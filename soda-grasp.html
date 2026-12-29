@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>瓶子离开桌面后，坐标跟谁走？ · 余旺</title>
+<meta name="description" content="手指没合到底，先分清是没抓住，还是瓶身挡住了手指。">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="assets/css/portfolio.css?v=1214f">
+<link rel="stylesheet" href="assets/css/soda-series.css?v=1229e">
+</head>
+<body id="top">
+<a href="#article" class="skip">跳到正文</a>
+<header class="bar"><div class="wrap">
+<a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
+<nav aria-label="主要导航"><a href="index.html#work">研究</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
+<a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a></div></header>
+<main id="article" class="story reading">
+
+<div class="crumb"><a href="soda-real.html">← 双臂开汽水</a><span>第 01 篇 · 抓瓶</span><span>10.16 — 10.28</span></div>
+<div class="columns">
+  <aside class="side">
+    <details class="soda-index" open>
+      <summary>六篇目录<span>01 / 06</span></summary>
+      <div class="sections">
+        <a href="soda-grasp.html" aria-current="page"><span>01</span>抓瓶</a>
+        <a href="soda-vision.html"><span>02</span>定位</a>
+        <a href="soda-pry.html"><span>03</span>撬盖</a>
+        <a href="soda-retreat.html"><span>04</span>退工具</a>
+        <a href="soda-planning.html"><span>05</span>规划耗时</a>
+        <a href="soda-handover.html"><span>06</span>交接</a>
+        <a class="watch-at" href="soda-real.html?t=10&amp;from=1#film">▶　00:10　实拍片段</a>
+      </div>
+    </details>
+    <a class="index-back" href="soda-real.html#series">全部手记 ↗</a>
+  </aside>
+  <article class="entry-body">
+    <h1>瓶子离开桌面后，坐标跟谁走？</h1>
+    <p class="intro">把实拍停在第 10 秒，瓶子在桌面右边。再过 5 秒，它已经到了两只手之间。右手要找的那个瓶口，左手刚把它挪走了。</p>
+
+<figure class="watch" id="watch">
+<div class="pair"><a class="frame" href="soda-real.html?t=10&amp;from=1#film" aria-label="回看实拍 00:10，手指包住桌上的瓶身"><img src="assets/soda/10.jpg" width="1280" height="720" alt="手指包住桌上的瓶身"><span class="badge">▶　00:10</span></a><a class="frame" href="soda-real.html?t=15&amp;from=1#film" aria-label="回看实拍 00:15，瓶子被移到双臂之间"><img src="assets/soda/15.jpg" width="1280" height="720" alt="瓶子被移到双臂之间"><span class="badge">▶　00:15</span></a></div>
+<figcaption><span>两帧相隔 5 秒。点图可以从这一刻继续看。</span><a href="soda-real.html?t=10&amp;from=1#film">从 00:10 回看实拍 →</a></figcaption>
+</figure>
+<p>10 月 16 日，最早的任务清单把开汽水分成七段。抓瓶、拿工具、开盖、还工具、取吸管、插吸管，最后收尾。录像里有一步提前做了，开瓶器已经放进了右手。这样左手一拿起瓶子，右手就得知道瓶口去了哪儿。</p>
+<h2>同一张图，我先试着把瓶子套准</h2>
+<p>10 月 17 日存下来的一帧图里，有人握着黄瓶子。我把瓶子的三维模型投回照片，对照它跟真实轮廓重合了多少。这一步叫配准。瓶子被遮住一部分，换一种方法猜它最初的方向，最后就能差很多。</p>
+<p>拿同一张图、同一份深度和同一个瓶子模型，先用点云的主轴估计方向（PCA），再换成按点对几何特征匹配（PPF）。三次都最多保留 24 个候选，后面的精细对齐方法也相同。</p>
+<table id="registration"><caption>同一帧的离线对比</caption><thead><tr><th>初始姿态</th><th>轮廓重合度</th><th>点云误差</th></tr></thead>
+<tbody><tr><td>PCA</td><td>0.632</td><td>4.40 mm</td></tr><tr><td>PPF · 0.12</td><td>0.669</td><td>3.73 mm</td></tr><tr><td>PPF · 0.08</td><td>0.421</td><td>6.60 mm</td></tr></tbody></table>
+<p class="fine">0.12 和 0.08 是 PPF 采样参数。轮廓重合度用交并比（IoU），越大越好。点云误差用均方根误差，越小越好。</p>
+<p>当时给首帧定的轮廓门槛是 0.75。三次里最高只有 0.669，把采样调得更密，反倒跌到了 0.421。还有一次用 0.04，生成候选花了太久，中途停了，表里没给它填零分。</p>
+<p>只凭这一帧，没法断言哪种方法更可靠。10 月 20 日接入的观察步骤会做三次检测再择优。多看两眼能给程序挑选的余地，但这张被手挡住的图，依旧没有通过当时的检查。</p>
+<h2>手指没合到底，算抓住了吗？</h2>
+<p>早先，上位机大约每秒发 20 次手指角度，中间指令到得并不均匀。手里的控制器本来就能根据终点和速度自己走完动作。10 月 26 日改成分两段闭合，每段只发一次终点，确认指令被接收，再看反馈。先让四指弯进来，再合拇指。</p>
+<p>这里有个容易弄反的地方。空手能合到底，握住玻璃瓶却可能合不到那个角度。反过来，所有关节都到了目标角，也可能只握住一把空气。</p>
+<p>调试页让人确认瓶子确实拿稳了，再用实际执行到的手部位姿，算出瓶子相对左手的位置和朝向。一键演示另有自己的确认逻辑。比如 11 月 27 日那次，记录写的是按位置证据确认，握力没有经过验证。</p>
+<h2>把参照物从桌面换成左手</h2>
+<p>我关心的是瓶口在掌心的哪个方向、离掌心多远。左手往上抬，瓶口跟着升高。手腕转过一个角度，瓶口也会绕着手腕转。只要瓶子没滑，用左手现在的位置和朝向，就能把瓶口的位置重新算出来。</p>
+<p>问题也出在“没滑”这两个字上。夹偏了一点，或者抬起时瓶子在指间转了，刚才的估计就不准了。所以到开盖前，还得再看一眼。10 月 29 日那张图里，光是找同一个瓶盖，程序就给出了两个相差 15 厘米的位置。</p>
+    <details class="reference"><summary>这篇核对了哪些记录？</summary><p>10 月 17 日的单帧配准报告及三份拟合结果，10 月 20 日观察步骤、10 月 26 日闭手控制的改动。手和瓶的相对位置依据抓瓶调试说明，自动确认的例子来自 11 月 27 日 16:52 的运行日志。实拍画面和单帧测试取自不同场景。</p></details>
+
+    <div class="endlinks">
+      <a href="soda-real.html" rel="prev"><small>← 实拍录像</small><b>从头看 67 秒实拍</b></a>
+      <a href="soda-vision.html" rel="next"><small>下一篇 →</small><b>同一个瓶盖，两个位置差了 15 厘米</b></a>
+    </div>
+    <div class="back"><a href="soda-real.html#series">返回系列目录</a><a href="#top">回到篇首 ↑</a></div>
+  </article>
+</div>
+</main>
+<script src="assets/js/soda-reading.js?v=1229a" defer></script>
+</body></html>

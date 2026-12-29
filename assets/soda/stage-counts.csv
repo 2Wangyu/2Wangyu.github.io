@@ -1,0 +1,11 @@
+﻿P3开盖状态,整次状态,记录数
+aborted,aborted,7
+failed,failed,48
+pending,aborted,25
+pending,failed,95
+pending,running,1
+skipped,complete,4
+skipped,failed,1
+succeeded,aborted,1
+succeeded,complete,5
+succeeded,failed,27
