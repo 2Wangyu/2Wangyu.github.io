@@ -1,18 +1,48 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>从 URDF 到真机：同样是 30°，灵巧手的拇指为什么弯得不一样？ · 余旺</title>
 <link rel="stylesheet" href="assets/css/portfolio.css"><style>
 *{box-sizing:border-box}body{margin:auto;background:#faf9f5;color:#202d32;font:17px/1.95 "Microsoft YaHei",sans-serif}main{max-width:810px;margin:auto;padding:48px 24px 90px}.byline{border-top:4px solid #156b63;padding:16px 0;color:#12645c;font:bold 13px/2 monospace;letter-spacing:1.5px}.byline span{float:right}h1,h2{font-family:"Songti SC",SimSun,serif;line-height:1.38;text-wrap:balance}h1{font-size:clamp(32px,5vw,46px);margin:20px 0 26px}h2{font-size:1.55em;border-top:1px solid #d7dcd5;padding-top:30px;margin-top:50px}p{margin:1.15em 0}h1+p{font-size:1.12em;color:#385659}main a,main strong{color:#09675f}main a{text-underline-offset:4px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.9em}td{padding:10px 7px;border-bottom:1px solid #dce2db;text-align:center}tr:first-child{background:#e5ede7;color:#164c48;font-weight:bold}.scroll,pre{overflow:auto;margin:24px 0}pre{background:#162e35;color:#d3f0e4;border-radius:10px;padding:20px;font:14px/1.75 Consolas,monospace}li{margin:12px 0}ol{padding-left:1.4em}section{border:1px solid #d6dfdc;background:white;border-radius:14px;padding:22px;margin:32px 0}small{color:#536665;display:block;font-size:14px}svg{display:block;width:100%;margin:10px auto}label{display:grid;grid-template-columns:76px 1fr 46px;align-items:center;font-size:15px}input{min-width:0;width:100%;accent-color:#146f64}output{text-align:right}button{font:inherit;color:#196159;background:#edf5f1;border:1px solid #cadbd6;border-radius:6px;padding:4px 12px;cursor:pointer;font-size:14px;margin:9px 6px 10px 0}button:hover{background:#d1eae3}b{color:#b14b28}#read{font-size:1.08em;font-variant-numeric:tabular-nums}h2:last-of-type~p{font-size:14px;color:#52605f}@media(max-width:550px){main{padding:24px 16px}body{font-size:16px}section{padding:12px}td{padding:8px 4px;font-size:13px}.byline{letter-spacing:0}}@media print{body{background:white}section,table{break-inside:avoid}pre{white-space:pre-wrap;color:black}button{display:none}}
-main code{overflow-wrap:anywhere} #p2-left{scroll-margin-top:90px} main kbd{background:#e5ede7;padding:2px 7px;border-radius:5px}
+html{scroll-padding-top:88px;scroll-behavior:auto}
+main code{overflow-wrap:anywhere} main kbd{background:#e5ede7;padding:2px 7px;border-radius:5px}
+#p2-left{padding-top:14px}
+main .jump-links{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;margin:20px 0 24px;border-block:1px solid #d7dcd5;padding:9px 0}
+main .jump-links a{font:600 14px/1.65 system-ui,"Microsoft YaHei",sans-serif;padding:6px 0}
+main a:hover{text-decoration:underline}
+.paper main>section:not(.hero){padding:clamp(12px,3vw,22px);border:1px solid #d6dfdc}
+main .article-end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid #d7dcd5;padding-top:18px}
 main .p2-film{display:grid;grid-template-columns:minmax(0, 42%) 1fr;gap:clamp(16px,3vw,32px);align-items:center;margin:24px 0;padding:16px;background:#fff;border:1px solid #d6dfdc;border-radius:18px}
-main .p2-film video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:12px;background:#102022}
+main .p2-film video{display:block;width:100%;height:auto;max-width:min(100%,max(180px,calc(56.25svh - 115px)));margin:auto;aspect-ratio:9/16;border-radius:12px;background:#102022}
 main .p2-film figcaption{font:16px/1.8 "Microsoft YaHei",sans-serif;text-align:left;color:#324847;padding:0 6px;margin:0}
 main .p2-film h3{font-size:21px;margin:10px 0;color:#154b44}
 main .p2-film p{margin:12px 0}
-@media(max-width:680px){main .p2-film{display:block;padding:12px}main .p2-film video{max-width: min(100%, 38vh);margin:auto}main .p2-film figcaption{margin-top:16px}}
+@media(max-width:680px){
+  html{scroll-padding-top:72px}
+  main .p2-film{display:block;padding:12px;margin-top:12px}
+  main .p2-film figcaption{margin-top:16px}
+  main .jump-links{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 8px}
+  main .jump-links a{font-size:13px;text-align:center;white-space:nowrap}
+  main .jump-links a:nth-child(-n+3){border-bottom:1px solid #d7dcd5}
+  #p2-left{font-size:22px}
+}
+@media(max-height:550px) and (orientation:landscape){
+  #p2-left{padding-top:5px;font-size:19px}
+  main .p2-film{display:grid;grid-template-columns:33% minmax(0,1fr);align-items:start;padding:10px;gap:16px;margin-top:8px}
+  main .p2-film video{height:calc(100svh - 148px);max-width:none;object-fit:contain;margin:0 auto}
+  main .p2-film figcaption{margin:0;padding:0;font-size:14px;line-height:1.65}
+  main .p2-film h3{margin:4px 0;font-size:18px}
+}
+@media print{body.paper main>section:not(#resume){display:block!important}.jump-links,.article-end{display:none!important}}
 </style><body class="paper"><header class="bar"><div class="wrap">
 <a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
 <nav aria-label="主要导航"><a href="index.html#work">研究</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
 <a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a></div></header><main><div class="byline"><a href="blog.html">BLOG</a>　/　灵巧手 · Sim2Real　·　余旺　2026.12.14　·　更新于 12.16</div><h1>同样是 30°，拇指为什么弯得不一样？</h1>
-<p style="font-size:15px"><a href="#p2-left">12 月 16 日更新　P2 左手实拍视频、捏合回放与 URDF 迁移 ↓</a></p>
+<nav class="jump-links" id="contents" aria-label="文章内跳转">
+  <a href="#p2-left">P2 左手实拍 ↓</a>
+  <a href="#pinch">捏合回放</a>
+  <a href="#thumb">P3 拇指联动</a>
+  <a href="#calibration">RGB 标定</a>
+  <a href="#urdf">URDF 迁移</a>
+  <a href="#references">资料与复现</a>
+</nav>
 <p>调 P3 右手时，我把拇指屈曲通道 J3 固定在 30°，只动侧摆 J1。按我最初的想法，拇指应该保持弯曲的样子，整根转过去。后来把标定曲线里的两组数放在一起，才看清侧摆对两个指节的影响有多大。</p>
 <div class="scroll"><table><tr><td>J1 侧摆回读</td><td>J3 屈曲回读</td><td>掌指关节 MCP</td><td>指间关节 IP</td></tr><tr><td>7°</td><td>30°</td><td>12.21°</td><td>−19.78°</td></tr><tr><td>79°</td><td>30°</td><td>1.40°</td><td>−27.30°</td></tr></table></div>
 <p>J1 从 7° 转到 79°，靠近手掌的那一节少弯了约 10.81°，末节反倒多弯了约 7.52°。IP 的负号沿用右手 URDF 的关节轴方向。后两列是用迁移包算出来的，保留两位小数方便复算。实拍估角能精确到多少，还得另测。</p>
@@ -44,7 +74,7 @@ main .p2-film p{margin:12px 0}
 <p>我用保形分段三次 Hermite 插值把各档连起来。迁移包采用 PCHIP 的思路，内部节点两侧斜率同号时取加权调和平均，遇到平台或换向就把该点切线设为零，端点直接采用相邻区间斜率。这样能保留样本中的局部转向，也避免曲线在两档之间凭空多弯一截。</p>
 <p>再把侧摆放开。P3 右手的拇指曲线按 J1 的 7°、69°、79°、89° 分组。每组分别描述 J3 如何带动 MCP 和 IP。中间位置先在左右两组上各求一次值，再按侧摆位置混合。</p>
 <p>设 t 是当前侧摆在两组之间走过的比例，混合权重为 <strong>w = 3t² − 2t³</strong>。例如 J1 为 38°，恰好位于 7° 和 69° 的中点，两组各占一半。超过最外侧分组时沿用边界曲线。部分端点沿用参考角度，曲线平滑并不代表每个位置都拍过照片。</p>
-<section><strong>动手试试 · P3 右手</strong><small>先拖动侧摆，观察同一条竖线上的两个交点。</small>
+<section id="thumb"><strong>动手试试 · P3 右手</strong><small>先拖动侧摆，观察同一条竖线上的两个交点。</small>
 <div id="read" aria-live="polite"></div><svg viewBox="0 0 540 268" role="img" aria-label="横轴为 J3 回读，纵轴为关节角，绿色为掌指关节，橙色为指间关节"></svg>
 <label>J1 侧摆<input id="a" type="range" min="7" max="90" value="7"><output id="va"></output></label>
 <label>J3 屈曲<input id="b" type="range" min="0" max="90" value="30"><output id="vb"></output></label>
@@ -103,7 +133,7 @@ for swing in (7, 79):
 <h2>捏住了，为什么模型里还有缝？</h2>
 <p>前面我用 P3 右手算了一次角度。下面我用一组单独构造的关键点来测二代 P2 左手，和上面的视频分开看。做一个最简单的动作，拇指和食指轻轻捏到一起，再松开。回放时有个数让我停了下来。两根手指都已经合上了，程序算出的距离还有 2.4 毫米。</p>
 <p>先说这两个点是哪来的。摄像头给出人手的关键点，我把它们放到以手掌为参照的坐标系里，看拇指相对另外四根手指的位置。手指在画面里重叠，也可能一前一后隔着一段距离。所以程序还会看末节的朝向、弯曲程度和前后距离，再决定拇指在跟哪根手指对捏。</p>
-<section aria-label="P2 离线回放"><strong>把一次捏合慢放来看</strong>
+<section id="pinch" aria-label="P2 离线回放"><strong>把一次捏合慢放来看</strong>
 <p>拖动滑块，看拇指和食指的模型标记点怎样靠近、分开。</p>
 <div style="display:flex;align-items:center;justify-content:center;gap:0;height:72px;background:#f0f6f3;border-radius:12px" aria-hidden="true"><span style="width:18px;height:18px;border-radius:50%;background:#13695f"></span><span id="p2-gap" style="border-top:2px dashed #6f9186;width:1.4%"></span><span style="width:18px;height:18px;border-radius:50%;background:#bc642b"></span></div>
 <input aria-label="回放采样点" id="p2-sample" type="range" min="0" max="18" value="9" style="width:100%;margin:18px 0;accent-color:#156b63">
@@ -125,10 +155,10 @@ for swing in (7, 79):
 <p>我又单独做了一次几何检查。给定一组拇食指对捏姿态，先换算成设备能接收的整数指令，再算回模型关节角。去掉标记球，只保留两根手指末端的外壳和指腹网格。沿分离方向算出间隙下界，再找最近的一对网格顶点作为上界。</p>
 <div class="scroll"><table><tr><td>测量对象</td><td>离线结果</td></tr><tr><td>连续回放中的两个标记点</td><td>捏合时约 2.4 mm</td></tr><tr><td>单独测试姿态下的外壳和指腹</td><td>约 0.104 至 0.147 mm</td></tr></table></div>
 <p>两次测试用的输入不同，不能把两行相减当成补偿量。第二次检查能说明，在这个姿态下，两片网格非常接近，仍然留了一点缝。真手有没有碰到、碰到以后用了多大的力，光靠这两项计算都回答不了。</p>
-<h2>上位机里的 C 和 P，标的又是什么？</h2>
+<h2 id="calibration">上位机里的 C 和 P，标的又是什么？</h2>
 <p>把已经标定好的 P2 左手换到另一台电脑，为什么还要在镜头前张一次手？因为之前存下的是机械手各通道和关节角的关系。现在换了操作者，手掌大小、指尖位置和拍摄角度也跟着变了。</p>
 <p>在矢量 V2 模式下，我先按 <kbd>C</kbd>，张开左手，让手腕和五根手指完整入镜。想补一个闭合参考时，再让拇指和食指轻触，稳住约一秒，按 <kbd>P</kbd>。这一步可选，只对本次运行有效。画面里的黄圈表示算法估计两指接触。标定时真机同步暂停，跟踪中断后也要手动恢复。</p>
-<h2>换台电脑，为什么只发标定文件夹还不够？</h2>
+<h2 id="urdf">换台电脑，为什么只发标定文件夹还不够？</h2>
 <p>我最初想把标定目录直接打包。打开才发现，里面混着另一代手的参数，模型文件又在上位机目录里。对方即使读到了角度，也看不到那只手。</p>
 <ol><li><strong>先把模型显示出来。</strong> P2 左手包里保留了原始 URDF 和 28 个 STL。独立查看器用 <code>left_portable.urdf</code>，它按相对路径找模型。两份 URDF 的网格路径统一成文件名后，核对过的 XML 结构一致。</li>
 <li><strong>再核对这套参数属于哪只手。</strong> 我用原始 <code>freedom_left_hand.urdf</code> 按映射程序的换行规则计算 SHA-256，分别和标定台数据、上位机配置核对，两处都匹配。相对路径版改过文件内容，不能替代原件做这一步。</li>
@@ -138,6 +168,7 @@ for swing in (7, 79):
 <p>12.03° 这个数看着很漂亮。可我拿同一张曲线选出 29°，再用它算回 12.03°，全程都没量过真手。那 0.03° 是整数指令在模型里留下的差值，拿它报真机精度就错了。</p>
 <p>下一轮我想留几组照片不参与拟合，用独立测量的关节角作参照，比较线性缩放、单条屈曲曲线和按侧摆分组的曲线。除了平均绝对误差，我还会看第 95 百分位，找出偏差集中在哪些手型上。回到抓取实验，物体、腕部位姿和动作流程都固定，只换映射，记录每种方法试了多少次、稳定抬起多少次，以及接触后有没有滑移。</p>
 <p>最想先试的还是开头的 30°。从完全张开走到 30°，再从闭合退回 30°，两次都在手掌坐标系里记下指尖位置。如果同样的 J1、J3 回读能对应两个明显不同的落点，下一版模型就得把运动方向也考虑进去。</p>
-<h2>资料与复现</h2>
+<h2 id="references">资料与复现</h2>
 <p>示例依赖项目内的标定参数和 Python 求值器。网页内嵌了 P3 右手的整数档位计算结果，可以直接拖动滑块复核表中的数值。</p>
-<p>PPF 原理参考 Drost 等人在 CVPR 2010 发表的 <a href="https://publikationen.bibliothek.kit.edu/en/1000118721">Model Globally, Match Locally</a>。</p><p><a href="blog.html">← 返回博客</a></p></main></body></html>
+<p>PPF 原理参考 Drost 等人在 CVPR 2010 发表的 <a href="https://publikationen.bibliothek.kit.edu/en/1000118721">Model Globally, Match Locally</a>。</p>
+<p class="article-end"><a href="blog.html">← 返回博客</a><a href="#contents">回到目录 ↑</a></p></main></body></html>

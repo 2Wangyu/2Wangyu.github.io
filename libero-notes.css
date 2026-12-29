@@ -1,4 +1,4 @@
-html{scroll-padding-top:142px}
+html{scroll-padding-top:142px;scroll-behavior:auto}
 .paper{--green:var(--pine)}
 .paper main{width:min(800px,90%);margin:auto;font-size:17px;line-height:1.95}
 .paper main a{color:var(--pine);font-weight:600}
@@ -61,6 +61,14 @@ main h3{line-height:1.55}
 .paper main>h1{font-size:clamp(28px,3.8vw,42px);letter-spacing:-.02em}
 .paper main>p{line-height:1.97}
 .paper .intro{color:#344f48}
+.case-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+.paper main .case-links a{display:flex;flex-direction:column;justify-content:center;position:relative;padding:16px 29px 16px 16px;background:white;border:1px solid var(--line);border-radius:12px;font-size:15px;line-height:1.6}
+.paper main .case-links a:is(:hover,:focus-visible){color:var(--pine);background:#edf6f0;border-color:var(--pine);text-decoration:none}
+.case-links a:after{content:"↘";position:absolute;right:12px;bottom:16px;font-size:14px}
+.case-links span{display:flex;align-items:baseline;gap:10px;font-size:14px;color:var(--soft);font-weight:500;margin-bottom:4px}
+.case-links b{font-size:26px;line-height:1.25;font-variant-numeric:tabular-nums}
+.row>a,.jump>a{display:block}
+#cases a{display:inline-block}
 .gallery .entry>summary{display:grid;grid-template-columns:74px 1fr auto 18px;align-items:center;gap:16px;list-style:none;margin:0}
 .gallery .entry>summary::-webkit-details-marker{display:none}
 .gallery .entry>summary:after{content:'+';color:var(--green);font-size:20px}
@@ -73,7 +81,7 @@ main h3{line-height:1.55}
 .gallery [data-verdict="官方未通过"] .verdict{background:#fbe8e3;color:#943c25}
 .gallery details h3{font-size:16px;margin:16px 0;font-weight:500;color:var(--soft)}
 .gallery .entry:hover{border-color:var(--pine)}
-.gallery video{width:100%;aspect-ratio:2/1;object-fit:contain;min-height:0}
+.gallery video{width:100%;aspect-ratio:2/1;object-fit:contain;min-height:0;scroll-margin-bottom:8px}
 .paper figure{border-radius:16px;background:white;margin:32px 0;padding:clamp(16px,3.2vw,34px);border:1px solid var(--line)}
 .paper figcaption h3,.paper figcaption small{margin:0}
 .paper figcaption h3{font-size:22px}
@@ -97,6 +105,12 @@ main h3{line-height:1.55}
 @media(max-width:970px){.to-top{display:none}}
 @media(max-width:680px){
 html{scroll-padding-top:120px}
+.case-links{grid-template-columns:1fr;gap:8px}
+.paper main .case-links a{padding:12px 32px 12px 14px;min-height:46px}
+.case-links a:after{top:50%;transform:translateY(-50%);bottom:auto}
+.case-links span{margin:0;font-size:13px;gap:7px}
+.case-links b{font-size:19px}
+.paper main .case-links.results a{display:grid;grid-template-columns:7.5em 1fr;align-items:center;font-size:14px}
 .paper main>small{margin-top:24px;letter-spacing:.02em;font-size:12px}
 .paper main>h1{font-size:clamp(24px,6.7vw,30px)}
 .paper main h2{margin-top:36px;padding-top:22px;font-size:22px}
@@ -116,6 +130,17 @@ html{scroll-padding-top:120px}
 .paper figure p{font-size:15px}
 .stages button{font-size:13px}
 .gallery video{min-height:155px}
+}
+@media(max-width:380px){
+  .paper main .case-links.results a{grid-template-columns:1fr;gap:3px}
+  .chapters{gap:4px;font-size:12px}
+  .chapters span{letter-spacing:0}
+  .chapters a{white-space:nowrap}
+  .gallery .filters select{flex:1}
+  .filters output{white-space:nowrap}
+}
+@media(max-height:550px) and (orientation:landscape){
+  .gallery video{max-height:calc(100svh - 154px);min-height:0}
 }
 @media print{
 body.paper main>section:not(#resume),body.paper footer{display:block!important}
