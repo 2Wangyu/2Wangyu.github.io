@@ -4,7 +4,7 @@
 <nav aria-label="主要导航"><a href="index.html#work">项目</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
 <a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a></div></header><nav class="chapters" aria-label="实验专题"><span>LIBERO</span><a href="libero.html">复盘</a><a href="libero-sol.html">首测</a><a href="libero-retry.html">补跑</a><a aria-current="page" href="libero-astra.html">Astra</a><a href="libero-video.html">录像</a></nav><main>
 <small>余旺　/　LIBERO　·　03　控制来源</small><h1>Astra 的 365 个回合，谁在控制机械臂？</h1>
-<p class="intro">如果只写“24 项全过”，读者很容易以为 Astra 看图后独立完成了所有操作。我把成功回合按实际发动作的方式拆开，差别就清楚了。</p><h2>原始任务要求</h2><blockquote>你需要在mastery_skill中，调用benchmark接口。自主跑这些任务的评测。你需要准确识别，自主规划，有效避开障碍物，以完成任务。运行过程中，保存视频。</blockquote><p>使用 GPT-6.2 Astra light，报告记录耗时 26 分 31 秒。首轮从 seed 7、官方初态 0 开始，依据相机画面选点，再用深度换算三维坐标。首轮通过的只有 libero_90-26 和 libero_90-43。任务取自 Sol 的失败集，不适合拿来给两个模型排名。</p>
+<p class="intro">第 23 题借了第 22 题关抽屉的动作，第 42 题直接重放了同一题的整段轨迹。看到这里，我把 24 个成功回合逐一拆开，先查动作是谁发的。</p><h2>原始任务要求</h2><blockquote>你需要在mastery_skill中，调用benchmark接口。自主跑这些任务的评测。你需要准确识别，自主规划，有效避开障碍物，以完成任务。运行过程中，保存视频。</blockquote><p>使用 GPT-6.2 Astra light，报告记录耗时 26 分 31 秒。首轮从 seed 7、官方初态 0 开始，依据相机画面选点，再用深度换算三维坐标。首轮通过的只有 libero_90-26 和 libero_90-43。任务取自 Sol 的失败集，不适合拿来给两个模型排名。</p>
 <h2>同一批记录，四个分母怎么读</h2>
 <dl><dt>2 / 24 · 8.33%</dt><dd>每项只取第一次官方结果。</dd><dt>24 / 365 · 6.58%</dt><dd>全部有效尝试，失败的重试也算一次。</dd><dt>23 / 24 · 95.83%</dt><dd>仍用原来的摆法，累计有多少项至少完成一次。</dd><dt>24 / 24 · 100%</dt><dd>计入换初态后的结果。第 85 题在初态 0 遇到仿真数值不稳定，初态 2 通过。</dd></dl>
 <h2>什么情况下重新看图</h2><p>接入已有的 TurboVLA 后，策略读取场景相机、腕部相机与机器人状态，连续输出动作。libero_spatial-9 默认每执行 12 步重新看一次，失败。改成 4 步后成功。相同调整用到多道 LIBERO-90 任务时仍然失败。</p>

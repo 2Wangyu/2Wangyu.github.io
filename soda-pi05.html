@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>让双臂机器人开汽水，π0.5 学到了哪一步？ · 余旺</title>
-<meta name="description" content="从双臂操作示范到 π0.5 自主抓瓶，复盘 20 个仿真验证场景的两种判定。">
+<title>π0.5 抓瓶实验，从 500 条双臂示范开始 · 余旺</title>
+<meta name="description" content="500 条双臂示范，480 条训练，20 条验证。我截取抓瓶片段微调 π0.5，核对图像和控制的时序，再按两种接触条件给同一批场景打分。">
+
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
 <style>
@@ -47,6 +48,9 @@
 .story :is(td,th){padding:8px 3px}.cameras{grid-template-columns:1fr 1fr}.camera:first-child{grid-column:span 2;grid-row:auto}
 }
 </style>
+
+<link rel="stylesheet" href="assets/css/field-notes.css?v=1229k">
+<script defer src="assets/js/pickup-cases.js?v=1229k"></script>
 </head>
 <body id="top">
 <a href="#article" class="skip">跳到正文</a>
@@ -54,12 +58,13 @@
 <a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
 <nav aria-label="主要导航"><a href="index.html#work">项目</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
 <a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a></div></header>
-<main class="story" id="article">
+<main class="story pickup-note" id="article">
 <article>
 <div class="byline"><a href="blog.html">← 实验与笔记</a><span>双臂操作　/　<time datetime="2026-11-05">11/05</time></span></div>
-<h1>让双臂机器人开汽水，π0.5 学到了哪一步？</h1>
-<p class="intro">第 0028 号场景有两个结果。一栏写着抓瓶成功，旁边一栏却是失败。瓶子明明已经离开桌面 8 厘米，五根手指都握住了，还稳稳地停了半秒。差在哪儿？</p>
-<p>答案藏在手掌上。20 个验证场景里，有 7 个都像 0028 这样。我把这轮实验从头捋了一遍，先从双臂怎么配合开一瓶汽水说起。</p>
+<h1><span>π0.5 抓瓶实验，</span><span>从 500 条双臂示范开始</span></h1>
+<p class="intro">翻到第 0028 号场景，我得在表格里同时填一个“通过”和一个“未通过”。瓶子已经抬离桌面至少 8 厘米，稳稳地停了半秒。五根手指那一栏过了，连手掌一起算，没过。</p>
+<p>我从 500 条连续示范里截出抓瓶的部分，留了 20 个场景做验证。<strong>15 个能靠五指抓稳抬起，其中 8 个也达到了掌部接触的要求。</strong>和 0028 一样，两种判定有分歧的正好有 7 个。</p>
+<div class="pickup-jumps"><a href="#sync">图像和指令怎么对齐 ↓</a><a href="#cases-lab">核对 20 个场景 ↓</a></div>
 <figure>
 <div class="cameras">
 <div class="camera"><img src="assets/soda/pry.png" alt="撬盖 · 俯视视角"><span>俯视</span></div>
@@ -72,19 +77,40 @@
 <button data-frame="pry" aria-pressed="true">03 撬盖</button>
 <button data-frame="insert_straw" aria-pressed="false">04 插吸管</button>
 </div>
-<figcaption>双臂汽水任务的脚本示范，取自仿真样例 0001。三个视角来自同一时刻，展示动作分工，不是 π0.5 的验证录像。</figcaption>
+<figcaption>脚本示范 0001，同一时刻的三个视角。四个动作里，我只取了第一段来训练和评测 π0.5。</figcaption>
 </figure>
-<h2>先把一瓶汽水从头开到尾</h2>
+<h2>脚本演示四步，训练只取第一步</h2>
 <p>左手握住瓶身，右手拿开瓶器，把钩子送到瓶盖下面。撬开以后，右手还要换成捏吸管的手势，再把细细的吸管插进瓶口。</p>
-<p>把这些动作拆开做，最容易忽略一个问题：左手刚才多挪了两厘米，下一步右手还能对准吗？如果每到一个阶段就把瓶子摆回理想位置，这个问题根本不会暴露出来。所以我在筛选示范时，先查阶段之间有没有重置场景。</p>
+<p>把这些动作拆开做，有个误差容易漏掉。假如左手刚才多挪了两厘米，下一步右手还能对准吗？如果每到一个阶段就把瓶子摆回理想位置，这个问题根本不会暴露出来。所以我在筛选示范时，先查阶段之间有没有重置场景。</p>
 <p>这部分用 MuJoCo 建模、算运动学，在 Isaac Sim 5.1 里用 PhysX 处理接触。程序按阶段控制双臂，同时记录三路画面、关节状态、控制指令和接触力。示范里的吸管允许有明确记录的辅助，抓瓶评测则不允许辅助把瓶子托起来。</p>
-<p><strong>完整开瓶流程由脚本控制。这次让 π0.5 自己做的，只到拿稳瓶子为止。</strong> 抓瓶一旦出了偏差，后面的撬盖和插吸管都跟着受影响。我想先弄清这第一步能有多稳。</p>
+
 <h2>500 条示范，留哪一段给模型学？</h2>
-<p>不能从视频里数到第几秒就统一剪断。每次起点不同，手握住瓶子的时刻也不同。我在记录里找三个事件：五指建立抓持、无辅助试抬通过、抬起后再次记录抓持姿态。从回合开头一直保留到最后一个事件之后 0.6 秒。</p>
-<p>按这套规则，一段抓瓶数据有 400 到 650 帧，大约 20 到 32.5 秒。500 条验收过的回合里，按初始场景留出 20 条验证，剩下 480 条进入训练。相同初态不会一边喂给模型学，一边又拿来考试。</p>
-<p>用 OpenPI 对 π0.5 做全参数微调时，任务指令始终是“拿起汽水瓶，稳稳地把它抬起来”。同一句话，刚伸手时应该向瓶子靠近，已经抓住时却应该保持手型、往上抬。模型要根据画面和关节状态判断自己走到了哪一步。</p>
+<p>不能从视频里数到第几秒就统一剪断。每次起点不同，手握住瓶子的时刻也不同。我在记录里依次找出五指建立抓持、无辅助试抬通过、抬起后再次记录抓持姿态的时刻。从回合开头一直保留到最后一个事件之后 0.6 秒。</p>
+<p>按这套规则，一段抓瓶数据有 400 到 650 帧，大约 20 到 32.5 秒。我先按场景的随机种子分组。重复的种子全留在训练侧，再从三个来源里分别挑 8、2、10 个只出现一次的初态做验证，余下 480 条用来训练。这样，模型在验证时遇不到一模一样的开局。</p>
+<p>用 OpenPI 做全参数微调时，任务指令一直是「拿起汽水瓶，稳稳地把它抬起来」。伸手前和抓住后，听到的是同一句话。模型得看当前三路画面和关节状态，决定是再往前挪，还是保持手型开始抬。</p>
+<details class="lab-extra"><summary>展开看训练配置和数据划分</summary>
+<p>Joint42 的归一化文件记录了 480 条训练轨迹、42 维状态、42 维绝对关节目标和 40 步预测长度。归一化只用训练侧数据，评测时跟着对应的权重一起加载。</p>
+<p>下面是项目运行说明中训练命令的参数节选。批大小、训练步数和学习率来自示例命令，评测结果表没有单独记录这几个值。</p>
+<pre class="lab-code">--action-dim 42 --action-horizon 40
+--model-action-reference absolute
+--batch-size 16 --fsdp-devices 4
+--steps 20000 --peak-lr 1e-6 --decay-lr 1e-7
+--disable-image-augmentation</pre>
+</details>
+<h2>第 50 毫秒的照片，配哪条指令？</h2>
+<p>取第一张图的时刻为零。第二张图在第 50 毫秒，相邻两条控制指令却分别发在第 40 和第 60 毫秒。它们离照片一样近，但拍照时，后面那条还没发出去。</p>
+<figure class="lab-figure sync-view" id="sync">
+  <figcaption><span class="lab-tag">前 100 毫秒　·　按记录频率还原</span><strong>50 毫秒这一帧仍在执行 40 毫秒的目标</strong></figcaption>
+  <div class="sync-body" aria-label="相机在 0、50、100 毫秒采样。控制器在 0、20、40、60、80、100 毫秒更新。">
+    <div class="sync-row"><span>图像帧</span><div class="sync-cam"><i>0</i><i>50</i><i>100</i></div></div>
+    <div class="sync-row"><span>控制指令</span><div class="sync-act"><i>0</i><i>20</i><i>40</i><i>60</i><i>80</i><i>100</i></div></div>
+    <div class="sync-row"><span>存储行</span><div class="sync-tick"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i></div></div>
+  </div>
+  <p class="lab-note">存储行从 0 开始编号。橙线是拍照时刻，绿色区间是那条指令生效的时间。</p>
+</figure>
+<p>所以我按 10 毫秒一格存轨迹。同一个控制目标连续占两格，图像每五格取一次。第 5 行对应第 50 毫秒，它用的是编号 2 的指令，从 40 毫秒生效，一直用到 60 毫秒前。存储频率虽然是 100 Hz，控制器仍然按 50 Hz 工作。</p>
 <h2>模型一次给出 0.8 秒的动作</h2>
-<p>我用的动作表示叫 Joint42。每侧手臂 7 个关节，灵巧手 14 个关节，两边合起来 42 维。输入是当前关节实际所在的位置，输出是下一段动作要到达的绝对位置。这里的 14 维是仿真里的关节数，和真机手上能独立控制几个电机是两回事。</p>
+<p>我用的动作表示叫 Joint42。每侧手臂 7 个关节，灵巧手 14 个关节，两边合起来 42 维。输入是当前关节实际所在的位置，输出是下一段动作要到达的绝对位置。这里的 14 维数的是仿真关节。真机的一个通道可以同时带动两个关节，<a href="hand-sim2real.html">拇指的屈曲</a>就是一个例子。</p>
 <table>
 <thead><tr><th>同一段 0.8 秒</th><th>频率</th><th>发生了什么</th></tr></thead>
 <tbody><tr><td>观察</td><td>20 Hz</td><td>16 组三相机画面和状态</td></tr>
@@ -97,16 +123,24 @@
 <h2>同一批瓶子，为什么一个是 75%，一个是 40%？</h2>
 <p>我先看五指。拇指要和另外四指从相对方向包住瓶子，在最近 50 个物理步里至少有 38 步达到要求。按 500 Hz 算，这个窗口只有 0.1 秒，检查的是接触是否稳定。</p>
 <p>再看瓶子。抬高至少 8 厘米，连续保持至少 0.5 秒，箱体接触力和外部向上支撑力都低于 0.05 N，过程中也没有抓瓶辅助。满足这些条件，记作 <strong>Primary</strong>。</p>
-<p><strong>Strict</strong> 还多看了一件事：在达成有效抬升前，有没有建立过手掌和五指一起握住瓶子的状态。掌部接触力要大于 0.05 N，但不要求整个抬升过程手掌一直贴着瓶子。</p>
+<p><strong>Strict</strong> 还要追问，在达成有效抬升前，有没有建立过手掌和五指一起握住瓶子的状态。掌部接触力要大于 0.05 N，但不要求整个抬升过程手掌一直贴着瓶子。</p>
 <table>
 <thead><tr><th>评测场景</th><th>Primary</th><th>Strict</th></tr></thead>
 <tbody><tr><td>验证集</td><td>15/20 · 75%</td><td>8/20 · 40%</td></tr>
 <tr><td>选定训练子集</td><td>22/32 · 68.75%</td><td>12/32 · 37.5%</td></tr></tbody>
 </table>
-<figure>
+<figure id="cases-lab">
 <div class="split"><span style="flex:8;background:#066757">两项通过 8</span><span style="flex:7;background:#994325">只过一项 7</span><span style="flex:5;background:#4b5e66">未通过 5</span></div>
-<figcaption>20 个验证场景。前两段相加是 Primary 的 15 次通过；第一段是 Strict 的 8 次通过。</figcaption>
+<figcaption>20 个验证场景。第一段是 Strict 通过的 8 个。加上第二段的 7 个，就是 Primary 通过的 15 个。</figcaption>
 </figure>
+<div class="scene-pick" hidden>
+  <div role="group" aria-label="筛选验证场景">
+    <button type="button" data-outcome="both" aria-pressed="false">两项都过</button>
+    <button type="button" data-outcome="primary" aria-pressed="true">只过五指</button>
+    <button type="button" data-outcome="miss" aria-pressed="false">两项都没过</button>
+  </div>
+  <div class="scene-read" role="status" aria-atomic="true"><strong></strong><span></span><p></p></div>
+</div>
 <details id="scenes"><summary>逐项核对 20 个验证场景</summary>
 <table><thead><tr><th>场景编号</th><th>Primary</th><th>Strict</th></tr></thead><tbody>
 <tr data-scene="episode_0015"><td>0015</td><td class="miss">未通过</td><td class="miss">未通过</td></tr>
@@ -130,10 +164,18 @@
 <tr data-scene="episode_0465"><td>0465</td><td class="yes">通过</td><td class="yes">通过</td></tr>
 <tr data-scene="episode_0490"><td>0490</td><td class="yes">通过</td><td class="miss">未通过</td></tr>
 </tbody></table></details>
-<p>回到开头的 0028。能确认的是五指抬升过关，掌部抓持这道额外要求没过。至于掌心从来没贴上去、力度没到，还是贴得太晚，只靠结果表的两个数分辨不出来。要把掌部受力和瓶子高度放到同一根时间轴上看。</p>
-<p>如果再看一遍实验，我会先回放这 7 个场景。假如它们已经能靠指尖拿稳，下一步最值得问的是：右手撬盖、瓶身开始受力时，掌心贴住和没贴住，到底会不会影响瓶子的稳定性？</p>
-<p>目前这轮单种子仿真评测还回答不了这个问题。75% 只属于抓瓶这一步，既不代表开瓶全程，也不能照搬到真机上。训练侧只挑了 32 个场景来测，也不能凭两个百分比说模型在新场景表现更好。</p>
-<p class="note">评测设置：π0.5 Joint42，H40，每 16 帧查询一次，推理噪声系数 0.1。<a href="assets/soda/pickup_joint42.csv" download>下载 52 个场景的判定记录（CSV）</a></p>
+<h2>回看 0028，我还缺一条力曲线</h2>
+<p>同一份结果，如果顺手读批量脚本里的 successes，看到的是掌部也算上的 8 次。要数出 15 次，得另读五指抓持的诊断字段。我把两个值按场景编号并排存进了表里。</p>
+<details class="lab-extra"><summary>两个判定值在报告里怎么取</summary>
+<p>对这轮启用严格无支撑抬升检查的有效自主回合，逐个读取报告里的两个布尔值。</p>
+<pre class="lab-code">grasp = report["finger_grasp_hold_diagnostic"]
+primary = grasp["criterion_met"]
+strict = report["physical_pickup"]["success"]</pre>
+<p>“整个抬升过程都保持掌部接触”另有诊断字段。这里统计的是曾经建立过掌部与五指共同抓持。</p>
+</details>
+<p>0028 是五指通过、掌部没过。是掌心没贴上去，还是贴得太晚，或者接触力没到门槛？我手里的结果表到这里就没有细节了。要分清这三种情况，得把手掌受力和瓶底高度画在同一根时间轴上。</p>
+<p>我更想看下一步。右手压住开瓶器的时候，这 7 瓶会不会更容易在左手里转？这次只在仿真里测到抓稳抬起。下次对比，我会把撬盖开始后瓶身转过的角度也记下来。</p>
+<p class="note">这轮验证用单个种子，Joint42 预测 40 步，每 16 帧重新查询，推理噪声系数 0.1。32 个训练场景是单独选出的子集。<a href="assets/soda/pickup_joint42.csv" download>下载 52 个场景的判定记录（CSV）↓</a></p>
 <p><a href="soda-real.html">真机系列 · 现场录像与六篇研发手记 →</a></p><div class="endlinks"><a href="blog.html">← 全部文章</a><a href="hand-sim2real.html">相关阅读：灵巧手的仿真与真机映射 →</a></div>
 </article>
 </main>

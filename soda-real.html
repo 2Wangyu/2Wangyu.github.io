@@ -4,10 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>双臂开汽水，瓶盖掉了就算成功吗？ · 余旺</title>
-<meta name="description" content="一段 67 秒的双臂灵巧手实拍，六篇真机研发手记。从抓瓶、挂钩撬盖到递出汽水，结合 214 条调试记录看失败发生在哪一步。">
+<meta name="description" content="双臂灵巧手开汽水的 67 秒实拍和六篇真机研发手记。214 条调试记录里有 33 条通过开盖检查，沿着抓瓶、撬盖、退工具和交接找出后续的 27 次失败。">
+
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
 <link rel="stylesheet" href="assets/css/soda-series.css?v=1229f">
+
+<link rel="stylesheet" href="assets/css/field-notes.css?v=1229k">
 </head>
 <body id="top">
 <a href="#article" class="skip">跳到正文</a>
@@ -23,7 +26,7 @@
     <h1>双臂开汽水，<wbr><span>瓶盖掉了就算成功吗？</span></h1>
     <a class="toc-jump" href="#series">六篇研发手记 ↓</a>
   </div>
-  <p class="lead-in">第 53 秒，红色瓶盖掉了。我翻了 214 条调试记录，33 次通过开盖检查，<a href="soda-handover.html#results">其中 27 次又在交接阶段报错</a>。</p>
+  <p class="lead-in">第 53 秒，红色瓶盖掉了。这段录像再往后放十几秒，瓶子还在左手里。我翻了 214 条调试记录，33 次通过开盖检查，<a href="soda-handover.html#results">27 次在收尾时失败</a>。其中 14 次，左手要做的只是把瓶子放回桌面。</p>
   <figure id="film" aria-label="真机演示">
     <div class="player">
       <div class="film-screen">
@@ -49,7 +52,7 @@
       <a class="return-read" href="soda-grasp.html">读第 01 篇 · 抓瓶 →</a>
     </figcaption>
   </figure>
-  <p class="scope" id="film-note">开拍时，右手已经拿着人递给它的开瓶器。镜头拍到左手递出汽水，没拍到对方接瓶。下文的故障来自不同日期的调试日志。</p>
+  <p class="scope" id="film-note">实拍从右手已拿好开瓶器开始，镜头停在左手向前递瓶。调试时我还跑过放回桌面的版本。两种收尾共用一套任务编号 P7。</p>
   <div class="series-head" id="series"><h2>六篇研发手记</h2><span>按研发日期排列</span></div>
   <div class="read-list">
     <a class="episode" href="soda-grasp.html" data-topic="抓瓶">
@@ -85,11 +88,24 @@
     <a class="episode" href="soda-handover.html" data-topic="交接">
       <span class="number">06</span>
       <span class="entry"><span class="period">11.19 — 12.03　/　交接</span>
-        <b>瓶盖开了，为什么还报失败？</b><span class="blurb">同一天两次递瓶，都是到了人面前才分出成败。</span></span>
+        <b>瓶盖开了，为什么还报失败？</b><span class="blurb">同一天两次递瓶，从等人接瓶的第一秒开始分出成败。</span></span>
       <span class="arrow" aria-hidden="true">↗</span>
     </a>
   </div>
-  <aside class="related"><div><small>延伸阅读 · 仿真实验</small><h2><a href="soda-pi05.html">π0.5 自己能抓稳汽水瓶吗？ →</a></h2><p>这次只给仿真里的抓瓶打分。真机用的感知、规划和控制程序另有一套。</p></div><a href="soda-pi05.html" tabindex="-1" aria-hidden="true"><img width="160" height="100" src="assets/soda/pry.png" alt="" loading="lazy"></a></aside>
+  <figure class="lab-figure run-clock" id="run-clock">
+    <figcaption><span class="lab-tag">11 月 19 日 17:12　·　运行 4768de</span><strong>把一次交接跑完，开盖之后还用了 36 秒</strong></figcaption>
+    <p>上面的录像只拍了 67 秒。想知道递出去以后手什么时候松，我又挑了一次有完整记录的运行。下面按那次程序启动后的时间排，和视频进度条分开读。</p>
+    <ol class="run-steps">
+      <li><time>12.51 秒</time><strong>左手确认持瓶</strong><span>程序先确认右手已有工具。相机定位瓶子，左手靠近、闭合，程序确认已持瓶。</span></li>
+      <li><time>19.78 秒</time><strong>双臂重新定位</strong><span>用这时的画面找瓶盖和工具，按两者的相对位置规划。</span></li>
+      <li><time>53.07 秒</time><strong>开盖检查通过</strong><span>完成撬动，确认瓶盖脱离。右臂接下来要去拍照位找人。</span></li>
+      <li><time>80.49 秒</time><strong>递到人面前</strong><span>左手还握着瓶子，等待视觉和受力确认。</span></li>
+      <li><time>89.18 秒</time><strong>松手并撤回</strong><span>交接步骤结束。这次运行的全部配置步骤完成。</span></li>
+    </ol>
+    <div class="run-files"><a class="data-link" href="assets/soda/nov19-events.csv" download>14 个完成事件（CSV）↓</a><a class="data-link" href="soda-handover.html#handover">同一天中午，为什么没松手？ →</a></div>
+  </figure>
+  <p class="scope">最初的任务单还包括自己拿取和放回开瓶器、取吸管和插吸管。这批真机记录重点调了持瓶、开盖以及最后的交接。想看带吸管的完整脚本示范，可以接着看下面的仿真实验。</p>
+  <aside class="related"><div><small>延伸阅读 · 仿真实验</small><h2><a href="soda-pi05.html">π0.5 自己能抓稳汽水瓶吗？ →</a></h2><p>仿真里有一整套脚本演示。我截出最前面的抓瓶动作，试了试只靠图像、关节状态和任务指令能学到哪一步。</p></div><a href="soda-pi05.html" tabindex="-1" aria-hidden="true"><img width="160" height="100" src="assets/soda/pry.png" alt="" loading="lazy"></a></aside>
   <div class="back"><a href="blog.html">← 全部文章</a><a href="#top">回到顶部 ↑</a></div>
 </article>
 </main>

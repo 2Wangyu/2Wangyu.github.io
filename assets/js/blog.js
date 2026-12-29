@@ -1,4 +1,4 @@
-import { BLOG_POSTS, isArticlePage } from "./blog-data.js?v=soda4";
+import { BLOG_POSTS, isArticlePage } from "./blog-data.js?v=notes1229";
 import { loadLocalPosts, mergePosts, searchPosts } from "./blog-store.js?v=1214f";
 
 function element(tagName, className, text) {

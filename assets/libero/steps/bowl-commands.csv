@@ -1,0 +1,19 @@
+episode,control_steps_before,function,tool,camera,pixels,xyz,dz,grip,count
+165ecde8f70e,0,robot_view,,,,,,,
+165ecde8f70e,0,robot_point,,agentview,"[[107, 175], [152, 159], [180, 165]]",,,,
+165ecde8f70e,0,robot_view,,,,,,,
+165ecde8f70e,0,robot_act,pick,,,"[0.019, -0.064, 0.92]",0.09,,
+165ecde8f70e,126,robot_act,hold,,,,,1,5
+165ecde8f70e,131,robot_act,move,,,"[0.02, -0.064, 1.1]",,,
+165ecde8f70e,181,robot_point,,agentview,"[[99, 170], [114, 174]]",,,,
+165ecde8f70e,181,robot_act,move,,,"[0.015, -0.087, 0.96]",,-1,
+165ecde8f70e,224,robot_act,move,,,"[0.018, -0.064, 0.925]",,,
+165ecde8f70e,259,robot_act,hold,,,,,1,8
+165ecde8f70e,267,robot_act,move,,,"[0.023, -0.068, 1.08]",,,
+165ecde8f70e,319,robot_act,move,,,"[0, 0.15, 1.08]",,,
+165ecde8f70e,392,robot_act,move,,,"[0, 0.125, 0.99]",,,
+165ecde8f70e,403,robot_act,move,,,"[0.04, 0.095, 1.03]",,,
+165ecde8f70e,411,robot_act,hold,,,,,-1,5
+165ecde8f70e,416,robot_act,move,,,"[-0.06, 0.05, 1.15]",,,
+165ecde8f70e,462,robot_point,,agentview,"[[148, 160]]",,,,
+165ecde8f70e,462,robot_act,move,,,"[0, 0.025, 0.955]",,1,

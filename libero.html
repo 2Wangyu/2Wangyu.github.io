@@ -1,13 +1,101 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>用 GPT 操作仿真机械臂，130 个任务能完成多少？ · 余旺</title><link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a"><link rel="stylesheet" href="assets/css/journal.css?v=1214f"><link rel="stylesheet" href="libero-notes.css?v=1229h"><link rel="icon" href="favicon.svg"></head><body class="paper">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>用 GPT 操作仿真机械臂，130 个任务能完成多少？ · 余旺</title>
+<meta name="description" content="130 项 LIBERO 仿真任务，Sol 首轮通过 106 项。对照同一道黑碗题的三次结果，逐步查看 GPT 的指令、双相机画面和仿真器的评分。"><link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a"><link rel="stylesheet" href="assets/css/journal.css?v=1214f"><link rel="stylesheet" href="libero-notes.css?v=1229h"><link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="assets/css/field-notes.css?v=1229k">
+<script defer src="assets/js/bowl-replay.js?v=1229k"></script>
+</head><body class="paper">
 <header class="bar"><div class="wrap">
 <a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
 <nav aria-label="主要导航"><a href="index.html#work">项目</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
 <a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a></div></header><nav class="chapters" aria-label="实验专题"><span>LIBERO</span><a aria-current="page" href="libero.html">复盘</a><a href="libero-sol.html">首测</a><a href="libero-retry.html">补跑</a><a href="libero-astra.html">Astra</a><a href="libero-video.html">录像</a></nav><main>
-<small>余旺　/　LIBERO　·　更新于 2026.12.14</small><h1>用 GPT 操作仿真机械臂，<wbr>130 个任务能完成多少？</h1>
-<p class="intro">把碗放进抽屉，再关上。我原本最担心的是抓不住碗，后来发现，放完碗怎么把手退出来也很费步数。我在日志里看到，有一回机械臂重新去找把手时，520 步已经用掉了 462 步。</p>
-<p>我把四轮实验放在一起，想弄明白两个问题。让 GPT 看图、自己决定每一段动作，它能做成多少？把抓取和放置写成现成的函数，又能帮上什么忙？</p>
-<div class="quick" aria-label="文内跳转"><a href="#sol">上篇 · 首测与补跑 ↓</a><a href="#skills">下篇 · 技能对照 ↓</a><a href="#cases">任务索引 ↓</a></div>
-<div class="tiles"><a href="libero-sol.html"><b>首测 · 130 项 ↗</b>24 个失败任务如何分类</a><a href="libero-retry.html"><b>补跑 · 115 条记录 ↗</b>逐次查看抓点、路径与判定</a><a href="libero-astra.html"><b>Astra · 365 回合 ↗</b>区分自主操作和动作复用</a><a href="libero-video.html"><b>5090 · 40 段录像 ↗</b>逐项查看官方评分与接触记录</a></div><h2 id="sol">上篇　24 个失败任务，后来怎么做完了？</h2><p>实验在 LIBERO 仿真环境里完成。固定相机看桌面，手腕上的相机看近处。GPT 结合深度和机械臂状态决定下一段动作，控制器连续执行。一次调用可以走很多个控制步。</p><p>第一轮用 GPT-6.2 Sol light，固定 seed=7，每题都从官方第 0 号初始场景开始。跑了约 9 小时 40 分钟，130 个任务过了 106 个，首轮通过率 81.54%。</p><p>翻了下剩下 24 个任务的记录，15 个耗尽了步数，另外 9 个还有步数，Codex 就在目标没完成时结束了回合。给机械臂多留点时间，显然解决不了全部问题。</p><h3>第一次跑，怎么才算过？</h3><p>这 130 个任务里，有的要从几个相似的物体中找到指定的一个，有的要把盘子推到炉灶前，还有的要把碗放进抽屉，再把抽屉关上。</p><p>拿「把黑碗放进底层抽屉，再关上抽屉」这道题来说。GPT 看图、发动作，机械臂执行。最后打分的是 LIBERO，仿真器会根据场景里的实际状态检查两个条件：黑碗在不在底屉里？底屉有没有关上？</p><p>两个条件同时满足，这一回合才算成功。碗放进去了，但用完规定的步数还没关上抽屉，算失败。抽屉关上了，碗却掉在外面，也算失败。做完一半没有半分。</p><p>那第一次抓空了呢？只要还有步数，GPT 就能看一眼新画面，换个位置再抓。哪怕第三次才抓住，只要在这一回合里把碗放进去、把抽屉关好，首轮成绩照样算成功。</p><p>把场景重置再来，就算补跑。比如下面的黑碗任务，补充报告里记了 4 次，前三次都失败，第四次才成功。按这段记录算，4 回合只过了 1 回。统计有多少道题做成过，它又算一道通过。首测成绩仍然是失败。</p><p class="jump"><a href="libero-sol.html">首轮失败分类和任务指令 ↗</a></p><h3>第二轮，看看 Sol 是怎么把失败的任务做完的</h3><p>我给 Sol 的补跑要求很简单，先看失败记录，自己调整做法。每做成一题，记下试了几次、改了什么。从分析失败到核验结果，这一轮用了 4 小时 13 分钟。</p><h3>黑碗进底屉并关上，libero_10-3</h3><p>第一次，前两抓都没抓稳，手腕转了 90 度，第三抓才把碗送进抽屉。推到第 520 步，抽屉还开着。</p><p>第二次改抓前面的碗沿，碗顺利进去了，关抽屉还是超时。第三次省下了抓碗的时间，从把手中间和外侧分别推，推进时又受阻。</p><p>第四次保留抓前碗沿的做法，放下碗后把手抬高退出，从柜外斜着手腕靠近把手，合爪后连续往里推。第 444 步，终于过了。</p><h3>把盘子推到炉灶前，libero_goal-5</h3><p>前三次，盘子几乎没动。贴着柜子下探，机械臂容易碰柜子；绕到盘子前面，夹爪又太高，推了个空。</p><p>第四次先从外侧夹住盘沿，把盘子从柜子旁拖出来。夹爪这才有空间绕到另一边，盘子也动了，可惜方向偏了。第五次把最后一推拆开，先横着推到和炉灶对齐，再换边往炉前推，274 步通过。</p><h3>把字母汤罐放进篮子，libero_object-0</h3><p>第一次，腕部画面里罐子已经在篮子里了，官方却没判过。再看红绿包装上的图案，像是番茄，可能一开始就抓错了。</p><p>第二次认准蓝罐，顺利运到篮子上方。这回按照远处相机估算的落点往下降，把篮子碰动了。</p><p>第三次沿用抓蓝罐的动作，改用手腕上的相机找篮底中心，把落点往篮口中间挪，松手位置也调高了一点。247 步通过。</p><p>最后，130 个任务都有了成功记录。这里面有一道题让我对「官方成功」多留了个心眼。libero_90-85 要把白杯送到收纳盒右侧，仿真器反复在第一步就出现数值异常。把物理模拟的时间步长调到 0.5 毫秒后，机械臂才稳定跑起来。第二次补测到了第 181 步，夹爪还没松开，官方就判成功了。</p><p>所以看到 130/130，我能确认的是每题都触发过官方成功。杯子松开以后能不能在那里放稳，光看这个结果还不知道。</p><p class="jump"><a href="libero-retry.html#libero_10-9">从第 1 到第 25 次，黄白杯怎么进了微波炉 ↗</a></p><h3>第三轮，换 Astra 做同一批任务</h3><p>GPT-6.2 Astra light 第一次只过了 libero_90-26 和 libero_90-43。乍看 2/24 很低，但这 24 道恰好是 Sol 第一次全没做出来的题，拿它跟 Sol 的 106/130 排名并不公平。</p><p>Astra 后来调了电脑上已有的机器人控制策略 TurboVLA。比如 libero_spatial-9，原来连续走 12 步再看一次画面，没过。缩短到每 4 步看一次，这题过了。照搬到另外几道题上，还是失败。</p><p>它还会复用以前的动作。第 22 题已经成功关过底屉，第 23 题要求关底屉、开上屉，它就沿用关底屉那一段，再看当前画面找上屉把手。第 42、75 题甚至直接重放了同一道题已有的完整成功动作。</p><p>把这些做法都算进去，成绩是这样的。</p><p>一共跑了 365 个有效回合，成功 24 回，按回合算是 6.58%。</p><p>保持最初的场景摆法，24 个任务里有 23 个成功过。</p><p>允许换一种摆法，24 个任务都有成功记录。</p><p>差的又是 libero_90-85。Astra 在初态 0 也遇到了仿真数值不稳定，最后换到官方初态 2 才通过。Sol 改过仿真时间步长，Astra 换过初态，两份报告里的「通过」各有前提。</p><p>所以这几轮跑完，我把首次成绩和补跑记录分开留了。第一次能做成多少，看首轮。下一次再卡在柜子边上，或者罐子总放不准，补跑里那些换边、调落点的做法更有参考价值。单独一个 100%，这两件事都说不清楚。</p><p>那只还没松手就判成功的白杯，也引出了下一篇的问题。我在 5090 的评测里加了一项检查，想看看手撤开以后，东西到底放稳了没有。</p><p>对照成功回合，9 项由 TurboVLA 直接控制，1 项复用了部分动作，其余 14 项涉及 RGB-D 定位、控制程序或历史轨迹。把 24 项都算成 GPT 独立操作会高估它的能力。</p><p class="jump"><a href="libero-astra.html">按任务核对控制来源 ↗</a></p><details id="cases"><summary>Sol 首轮失败的 24 项任务 · 原因与调整</summary><p>这里按任务编号整理。每条合并了首测和后续尝试中遇到的问题，列出成功那次的主要调整。括号里的次数按 Sol 补充报告的回合编号计算，页码也对应这份报告。一次改了多个地方的，只能确认这套做法跑通过。</p><p>libero_spatial-4  <a href="libero-retry.html#libero_spatial-4">逐次记录 ↗</a>　上屉黑碗放到盘上。取碗时避障不顺，改选碗沿、转腕夹稳，先沿开口退出再落盘。（第 2 次通过，第 20 页）</p><p>libero_spatial-9  <a href="libero-retry.html#libero_spatial-9">逐次记录 ↗</a>　柜顶黑碗放到盘上。碗滑落，重抓超时。改夹外侧碗沿，短抬确认抓稳，再绕柜外搬运。（第 2 次通过，第 20–21 页）</p><p>libero_object-0  <a href="libero-retry.html#libero_object-0">逐次记录 ↗</a>　字母汤罐入篮。先疑似认错罐子，换蓝罐后又碰动篮子。用腕部画面重新找篮心，提高释放位置。（第 3 次通过，第 19–20 页）</p><p>libero_goal-3  <a href="libero-retry.html#libero_goal-3">逐次记录 ↗</a>　开上屉放碗。下探受阻，后来提碗时又推回抽屉。先从外侧退出，抬高越过前板再下降。（第 3 次通过，第 18 页）</p><p>libero_goal-5  <a href="libero-retry.html#libero_goal-5">逐次记录 ↗</a>　推盘到炉前。夹爪碰柜或没碰到盘沿。先拖离柜子，横推对齐后再换边推。（第 5 次通过，第 18–19 页）</p><p>libero_10-3  <a href="libero-retry.html#libero_10-3">逐次记录 ↗</a>　黑碗入底屉并关屉。反复试抓，关屉时步数用尽。改抓前沿，退出后倾腕连续推关。（第 4 次通过，第 2 页）</p><p>libero_10-9  <a href="libero-retry.html#libero_10-9">逐次记录 ↗</a>　黄白杯入微波炉并关门。碰门、杯沿滑脱，入炉角度也不合适。近水平送杯，再沿铰链圆弧推门。（第 25 次通过，第 2–6 页）</p><p>libero_90-5  <a href="libero-retry.html#libero_90-5">逐次记录 ↗</a>　布丁盒入上屉并关屉。正面下探受阻。先在外侧降到盒子高度，水平靠近夹住窄边，提起越过前板。（第 3 次通过，第 6–7 页）</p><p>libero_90-8  <a href="libero-retry.html#libero_90-8">逐次记录 ↗</a>　拉开上屉放碗。直接下降抓取受阻。缩短移碗距离，转腕抓前沿，给夹爪留出空间。（第 8 次通过，第 7–8 页）</p><p>libero_90-16  <a href="libero-retry.html#libero_90-16">逐次记录 ↗</a>　把前碗叠到中间碗上。视线遮挡，难以对准。先把前碗移到侧面，再估算中间碗的中心。（第 2 次通过，第 8 页）</p><p>libero_90-22  <a href="libero-retry.html#libero_90-22">逐次记录 ↗</a>　关底屉。推到一半停住，重新接近时没能保持接触。倾腕对准把手，合爪连续往里推。（第 5 次通过，第 8–9 页）</p><p>libero_90-23  <a href="libero-retry.html#libero_90-23">逐次记录 ↗</a>　关底屉再开上屉。首测归为避障规划问题。先倾腕关底屉，再用深度重新定位上屉把手。（第 2 次通过，第 9 页）</p><p>libero_90-26  <a href="libero-retry.html#libero_90-26">逐次记录 ↗</a>　酒瓶入底屉。瓶身姿态不合适。夹瓶颈保持直立，移到抽屉中央再垂直下放。（第 3 次通过，第 9–10 页）</p><p>libero_90-27  <a href="libero-retry.html#libero_90-27">逐次记录 ↗</a>　酒瓶放上酒架。放置姿态不合适。找到斜架承托面中部，直立提瓶后垂直下降。（第 2 次通过，第 10 页）</p><p>libero_90-32  <a href="libero-retry.html#libero_90-32">逐次记录 ↗</a>　番茄酱入上屉。瓶身姿态难控制。倾放后提前松手，再把搭在后沿的瓶盖推入。（第 8 次通过，第 11–12 页）</p><p>libero_90-40  <a href="libero-retry.html#libero_90-40">逐次记录 ↗</a>　平底锅放上柜内搁板。目标位置判断有误。确认中层开口，横夹锅柄，水平送入。（第 2 次通过，第 12 页）</p><p>libero_90-42  <a href="libero-retry.html#libero_90-42">逐次记录 ↗</a>　平底锅放到搁板下。未推到指定位置。把锅放平，低位推进，遇阻换接触点再抓柄推。（第 2 次通过，第 12 页）</p><p>libero_90-43  <a href="libero-retry.html#libero_90-43">逐次记录 ↗</a>　白碗放到柜顶。夹起后滑落。降低抓取高度，改夹侧沿，短抬确认后再升到柜顶上方。（第 2 次通过，第 12–13 页）</p><p>libero_90-72  <a href="libero-retry.html#libero_90-72">逐次记录 ↗</a>　白杯放到盘上。滑落后重试超时。沿用已验证的杯柄抓法，用腕部画面修正落点。（第 5 次通过，第 13–14 页）</p><p>libero_90-73  <a href="libero-retry.html#libero_90-73">逐次记录 ↗</a>　书放进前格。落点没对准。高处转书约 91 度，调换书脊朝向再下降。（第 9 次通过，第 14–15 页）</p><p>libero_90-75  <a href="libero-retry.html#libero_90-75">逐次记录 ↗</a>　书放进右格。书斜卡在格口。改在盒子上方转约 90 度，重新对准右格再松手。（第 2 次通过，第 15 页）</p><p>libero_90-81  <a href="libero-retry.html#libero_90-81">逐次记录 ↗</a>　书放进前格。位置不对。沿用另一道前格任务的腕部朝向，在高处转好再下放。（第 4 次通过，第 15–16 页）</p><p>libero_90-85  <a href="libero-retry.html#libero_90-85">逐次记录 ↗</a>　白杯放到收纳盒右侧。首次物体离开画面的原因未确认，后续出现仿真数值异常。调小积分步长，低位夹杯柄并修正落点。（第 9 次通过，第 16–17 页）</p><p>libero_90-89  <a href="libero-retry.html#libero_90-89">逐次记录 ↗</a>　右侧的书送到搁板下。夹爪在柜口受阻。横向错开约 4.4 厘米，调腕角让书的下缘先进去。（第 3 次通过，第 17–18 页）</p></details><h2 id="skills">下篇　加上抓放技能，机械臂会更稳吗？</h2><p>上篇有个白杯，机械臂还没松手，LIBERO 就判成功了。后来在 5090 上跑正式评测，又碰到一个类似的情况。</p><p>libero_spatial-0，官方判过。翻到第 220 步，控制步数刚好用完，夹爪还停在低处，只张开了约 21 毫米。接下来手撤走，东西还能不能放稳？录像和日志都停在这儿了。</p><p>我把这一回记成「官方通过，过程检查未通过」。没有证据说东西掉了，也没看到它脱离夹爪后独立放稳。</p><h3>第四轮，除了看结果，也看看怎么做的</h3><p>前三轮，Sol 首次通过了 130 个任务中的 106 个。剩下的 24 个，Sol 和 Astra 通过补跑都留下了成功记录。这一轮我想看看，固定程序版本、每题只记一次正式成绩，实际表现怎么样。</p><p>我先用 LIBERO-90 做开发，每个任务在 3 个初始场景下调到达标。然后固定版本，在另外 40 个任务上做正式评测。除了官方判定，我还对照接触记录和相机画面，检查有没有误碰其他物体，松手撤离后东西能不能自己放稳。</p><figure class="chart"><figcaption><h3>同样 40 个回合，两种评分</h3><p><span>官方通过</span><span>官方与过程均通过</span>每组 10 项</p></figcaption><div class="split"><span>空间关系</span><div aria-hidden="true"><i style="width:90%"></i><i style="width:70%"></i></div><span>9 / 7</span></div><div class="split"><span>物体识别</span><div aria-hidden="true"><i style="width:90%"></i><i style="width:70%"></i></div><span>9 / 7</span></div><div class="split"><span>目标变化</span><div aria-hidden="true"><i style="width:80%"></i><i style="width:50%"></i></div><span>8 / 5</span></div><div class="split"><span>长程任务</span><div aria-hidden="true"><i style="width:60%"></i><i style="width:20%"></i></div><span>6 / 2</span></div></figure><p>40 个任务，官方通过 32 个，两项都通过 21 个。差距最大的是长程操作，10 个任务里官方过了 6 个，两项都过的只有 2 个。</p><p>11 个回合的差距里，既有实际碰到其他物体的情况，也有开头那种来不及确认撤离和停稳的情况。把它们全算成碰撞也不准确。</p><p class="jump"><a href="libero-video.html">按任务名查看 5090 正式录像 ↗</a></p><figure class="views" aria-label="双相机观测"><figcaption><small>LIBERO-10 / 2　·　5090 正式回合</small><h3>同一个动作，两台相机</h3><p>开炉，把摩卡壶放上去。我挑了五个时刻，点下面的步骤，可以同时看桌面和腕部画面。</p></figcaption>
+<small>余旺　/　LIBERO　·　更新于 2026.12.29</small>
+<h1>用 GPT 操作仿真机械臂，<wbr>130 个任务能完成多少？</h1>
+<p class="intro">“把黑碗放进底层抽屉，再把抽屉关上。”翻到最后一轮工具对照的第 462 步，碗已经进去了，夹爪也退了出来。GPT 这才在画面上重新找把手。还剩 58 步。</p>
+<p>我在 LIBERO 里给机械臂出了 130 道这样的题。每题只开一局，Sol 过了 <strong>106 道</strong>。剩下那 24 道，后来也都做成过。可我把同一道题的几份记录放在一起，发现连“这次是谁做成的”都得翻日志才说得清。</p>
+<a class="bowl-door" href="#bowl-log"><img src="assets/libero/steps/bowl-462-scene.png" alt="" width="256" height="256"><span><strong>跟着相机看这 520 步</strong><em>最后一轮对照 · 黑碗入底屉</em></span><span aria-hidden="true">↓</span></a>
+<div class="pathmap" aria-label="四轮实验，按时间顺序阅读">
+  <a href="#sol"><span>01</span><strong>Sol 首测</strong><em>第一次能过几道</em></a>
+  <a href="#retry"><span>02</span><strong>复盘再试</strong><em>24 道卡在哪儿</em></a>
+  <a href="#astra"><span>03</span><strong>换 Astra</strong><em>谁发出了动作</em></a>
+  <a href="#skills"><span>04</span><strong>5090 复测</strong><em>放手后稳不稳</em></a>
+</div>
+<div class="quick" aria-label="文内跳转"><a href="#cases">24 项失败清单 ↓</a><a href="#bc">技能对照 ↓</a><a href="#place-replay">修复前后 ↓</a><a href="#takeaway">结论 ↓</a></div>
+<h2 id="sol">首轮没过的 24 道题，后来怎么做成了？</h2>
+<p>LIBERO 是一套机器人仿真任务。我给 GPT 看两张图，固定相机拍桌面，腕部相机拍夹爪附近。它选定一个位置，用深度把图上的点换成空间坐标，再决定往哪里挪、夹爪什么时候合。控制器接到指令后连续走一段。所以 520 个控制步，并不用问 GPT 520 次。</p>
+<p>首轮用 GPT-6.2 Sol light，随机种子固定为 7，每题从官方第 0 号初态开始。LIBERO-90 有 90 道，空间、物体、目标和长程四套各 10 道。跑完约 9 小时 40 分钟，首次官方通过率为 106/130（81.54%）。</p>
+<p>翻了下剩下 24 个任务的记录，15 个耗尽了步数，另外 9 个还有步数，Codex 就在目标没完成时结束了回合。给机械臂多留点时间，显然解决不了全部问题。</p>
+<h3>第一次跑，怎么才算过？</h3>
+<p>这 130 个任务里，有的要从几个相似的物体中找到指定的一个，有的要把盘子推到炉灶前，还有的要把碗放进抽屉，再把抽屉关上。</p>
+<p>拿「把黑碗放进底层抽屉，再关上抽屉」这道题来说。GPT 看图、发动作，机械臂执行。最后打分的是 LIBERO，仿真器会根据场景里的实际状态检查两个条件。黑碗在不在底屉里？底屉有没有关上？</p>
+<p>两个条件同时满足，这一回合才算成功。碗放进去了，但用完规定的步数还没关上抽屉，算失败。抽屉关上了，碗却掉在外面，也算失败。做完一半没有半分。</p>
+<p>那第一次抓空了呢？只要还有步数，GPT 就能看一眼新画面，换个位置再抓。哪怕第三次才抓住，只要在这一回合里把碗放进去、把抽屉关好，首轮成绩照样算成功。</p>
+<p>把场景重置再来，就算补跑。比如下面的黑碗任务，补充报告里记了 4 次，前三次都失败，第四次才成功。按这段记录算，4 回合只过了 1 回。统计有多少道题做成过，它又算一道通过。首测成绩仍然是失败。</p>
+<p class="jump"><a href="libero-sol.html">首轮失败分类和任务指令 ↗</a></p>
+<h3 id="retry">第二轮，我让 Sol 带着失败记录再试</h3>
+<p>我给 Sol 的补跑要求很简单，先看失败记录，自己调整做法。每做成一题，记下试了几次、改了什么。从分析失败到核验结果，这一轮用了 4 小时 13 分钟。补充文档有 <a href="libero-retry.html">115 条逐次记录</a>，里面也回顾了部分原始回合。我把它们按题目串起来读，没有再给首测加 115 次。</p>
+<h3>黑碗进底屉并关上，libero_10-3</h3>
+<p>第一次，前两抓都没抓稳，手腕转了 90 度，第三抓才把碗送进抽屉。推到第 520 步，抽屉还开着。</p>
+<p>第二次改抓前面的碗沿，碗顺利进去了，关抽屉还是超时。第三次省下了抓碗的时间，从把手中间和外侧分别推，推进时又受阻。</p>
+<p>第四次保留抓前碗沿的做法，放下碗后把手抬高退出，从柜外倾腕约 57° 靠近把手，合爪后连续往里推。<a href="libero-retry.html#libero_10-3">第 444 步，终于过了</a>。四次都把碗送进去了。前三次卡住的，偏偏是我读题时一眼带过的“关上”。</p>
+<h3>把盘子推到炉灶前，libero_goal-5</h3>
+<p>前三次，盘子几乎没动。贴着柜子下探，机械臂容易碰柜子。绕到盘子前面，夹爪又太高，推了个空。</p>
+<p>第四次先从外侧夹住盘沿，把盘子从柜子旁拖出来。夹爪这才有空间绕到另一边，盘子也动了，可惜方向偏了。第五次把最后一推拆开，先横着推到和炉灶对齐，再换边往炉前推，<a href="libero-retry.html#libero_goal-5">274 步通过</a>。</p>
+<h3>把字母汤罐放进篮子，libero_object-0</h3>
+<p>第一次，腕部画面里罐子已经在篮子里了，官方却没判过。再看红绿包装上的图案，像是番茄，可能一开始就抓错了。</p>
+<p>第二次认准蓝罐，顺利运到篮子上方。这回按照远处相机估算的落点往下降，把篮子碰动了。</p>
+<p>第三次沿用抓蓝罐的动作，改用手腕上的相机找篮底中心，把落点往篮口中间挪，松手位置也调高了一点。<a href="libero-retry.html#libero_object-0">247 步通过</a>。</p>
+<p>最后，130 个任务都有了成功记录。这里面有一道题让我对「官方成功」多留了个心眼。libero_90-85 要把白杯送到收纳盒右侧，仿真器反复在第一步就出现数值异常。第 8 次，我把仿真的积分步长调到 0.5 毫秒，机械臂终于能稳定地把杯子送过去了，落点却偏了。<a href="libero-retry.html#libero_90-85">第 9 次</a>沿用这个步长，改了落点。到第 181 步，夹爪还没松开，官方就判成功了。</p>
+<p>所以看到 130/130，我能确认的是每题都触发过官方成功。杯子松开以后能不能在那里放稳，光看这个结果还不知道。</p>
+<p class="jump"><a href="libero-retry.html#libero_10-9">从第 1 到第 25 次，黄白杯怎么进了微波炉 ↗</a></p>
+<h3 id="astra">第三轮，换 Astra 做那 24 道题</h3>
+<p>GPT-6.2 Astra light 第一次只过了 libero_90-26 和 libero_90-43。乍看 2/24 很低，但这 24 道恰好是 Sol 第一次全没做出来的题，拿它跟 Sol 的 106/130 排名并不公平。</p>
+<p>Astra 后来调了电脑上已有的机器人控制策略 TurboVLA。比如 libero_spatial-9，原来连续走 12 步再看一次画面，没过。缩短到每 4 步看一次，这题过了。照搬到另外几道题上，还是失败。</p>
+<p>它还会复用以前的动作。第 22 题已经成功关过底屉，第 23 题要求关底屉、开上屉，它就沿用关底屉那一段，再看当前画面找上屉把手。第 42、75 题甚至直接重放了同一道题已有的完整成功动作。</p>
+<p>算上反复尝试，Astra 一共留下 365 个有效回合，24 个通过，按回合算是 6.58%。换个问法，最初那 24 道题里，有多少至少做成过一次？保留原来的摆法，有 23 道。允许换初态，最后一道也有了成功记录。</p>
+<p>差的又是 libero_90-85。Astra 在初态 0 也遇到了仿真数值不稳定，最后换到官方初态 2 才通过。Sol 改过仿真时间步长，Astra 换过初态，两份报告里的「通过」各有前提。</p>
+<p>我又逐个核对了成功回合。有 9 项由 TurboVLA 直接控制，1 项复用了部分动作。余下 14 项中，能明确查到 2 项完整重放，另 12 项的控制来源没有逐项写清。<a href="libero-astra.html">查看 24 个题号与控制来源 ↗</a></p>
+<p>那只没松手就过关的白杯一直让我惦记。假如多看两眼，等机械臂走开了，杯子还在原地吗？</p>
+<details id="cases"><summary>Sol 首轮失败的 24 项任务 · 原因与调整</summary>
+<p>这里按任务编号整理。每条合并了首测和后续尝试中遇到的问题，列出成功那次的主要调整。括号里的次数按 Sol 补充报告的回合编号计算，页码也对应这份报告。一次改了多个地方的，只能确认这套做法跑通过。</p>
+<p>libero_spatial-4  <a href="libero-retry.html#libero_spatial-4">逐次记录 ↗</a>　上屉黑碗放到盘上。取碗时避障不顺，改选碗沿、转腕夹稳，先沿开口退出再落盘。（第 2 次通过，第 20 页）</p>
+<p>libero_spatial-9  <a href="libero-retry.html#libero_spatial-9">逐次记录 ↗</a>　柜顶黑碗放到盘上。碗滑落，重抓超时。改夹外侧碗沿，短抬确认抓稳，再绕柜外搬运。（第 2 次通过，第 20–21 页）</p>
+<p>libero_object-0  <a href="libero-retry.html#libero_object-0">逐次记录 ↗</a>　字母汤罐入篮。先疑似认错罐子，换蓝罐后又碰动篮子。用腕部画面重新找篮心，提高释放位置。（第 3 次通过，第 19–20 页）</p>
+<p>libero_goal-3  <a href="libero-retry.html#libero_goal-3">逐次记录 ↗</a>　开上屉放碗。下探受阻，后来提碗时又推回抽屉。先从外侧退出，抬高越过前板再下降。（第 3 次通过，第 18 页）</p>
+<p>libero_goal-5  <a href="libero-retry.html#libero_goal-5">逐次记录 ↗</a>　推盘到炉前。夹爪碰柜或没碰到盘沿。先拖离柜子，横推对齐后再换边推。（第 5 次通过，第 18–19 页）</p>
+<p>libero_10-3  <a href="libero-retry.html#libero_10-3">逐次记录 ↗</a>　黑碗入底屉并关屉。反复试抓，关屉时步数用尽。改抓前沿，退出后倾腕连续推关。（第 4 次通过，第 2 页）</p>
+<p>libero_10-9  <a href="libero-retry.html#libero_10-9">逐次记录 ↗</a>　黄白杯入微波炉并关门。碰门、杯沿滑脱，入炉角度也不合适。近水平送杯，再沿铰链圆弧推门。（第 25 次通过，第 2–6 页）</p>
+<p>libero_90-5  <a href="libero-retry.html#libero_90-5">逐次记录 ↗</a>　布丁盒入上屉并关屉。正面下探受阻。先在外侧降到盒子高度，水平靠近夹住窄边，提起越过前板。（第 3 次通过，第 6–7 页）</p>
+<p>libero_90-8  <a href="libero-retry.html#libero_90-8">逐次记录 ↗</a>　拉开上屉放碗。直接下降抓取受阻。缩短移碗距离，转腕抓前沿，给夹爪留出空间。（第 8 次通过，第 7–8 页）</p>
+<p>libero_90-16  <a href="libero-retry.html#libero_90-16">逐次记录 ↗</a>　把前碗叠到中间碗上。视线遮挡，难以对准。先把前碗移到侧面，再估算中间碗的中心。（第 2 次通过，第 8 页）</p>
+<p>libero_90-22  <a href="libero-retry.html#libero_90-22">逐次记录 ↗</a>　关底屉。推到一半停住，重新接近时没能保持接触。倾腕对准把手，合爪连续往里推。（第 5 次通过，第 8–9 页）</p>
+<p>libero_90-23  <a href="libero-retry.html#libero_90-23">逐次记录 ↗</a>　关底屉再开上屉。首测归为避障规划问题。先倾腕关底屉，再用深度重新定位上屉把手。（第 2 次通过，第 9 页）</p>
+<p>libero_90-26  <a href="libero-retry.html#libero_90-26">逐次记录 ↗</a>　酒瓶入底屉。瓶身姿态不合适。夹瓶颈保持直立，移到抽屉中央再垂直下放。（第 3 次通过，第 9–10 页）</p>
+<p>libero_90-27  <a href="libero-retry.html#libero_90-27">逐次记录 ↗</a>　酒瓶放上酒架。放置姿态不合适。找到斜架承托面中部，直立提瓶后垂直下降。（第 2 次通过，第 10 页）</p>
+<p>libero_90-32  <a href="libero-retry.html#libero_90-32">逐次记录 ↗</a>　番茄酱入上屉。瓶身姿态难控制。倾放后提前松手，再把搭在后沿的瓶盖推入。（第 8 次通过，第 11–12 页）</p>
+<p>libero_90-40  <a href="libero-retry.html#libero_90-40">逐次记录 ↗</a>　平底锅放上柜内搁板。目标位置判断有误。确认中层开口，横夹锅柄，水平送入。（第 2 次通过，第 12 页）</p>
+<p>libero_90-42  <a href="libero-retry.html#libero_90-42">逐次记录 ↗</a>　平底锅放到搁板下。未推到指定位置。把锅放平，低位推进，遇阻换接触点再抓柄推。（第 2 次通过，第 12 页）</p>
+<p>libero_90-43  <a href="libero-retry.html#libero_90-43">逐次记录 ↗</a>　白碗放到柜顶。夹起后滑落。降低抓取高度，改夹侧沿，短抬确认后再升到柜顶上方。（第 2 次通过，第 12–13 页）</p>
+<p>libero_90-72  <a href="libero-retry.html#libero_90-72">逐次记录 ↗</a>　白杯放到盘上。滑落后重试超时。沿用已验证的杯柄抓法，用腕部画面修正落点。（第 5 次通过，第 13–14 页）</p>
+<p>libero_90-73  <a href="libero-retry.html#libero_90-73">逐次记录 ↗</a>　书放进前格。落点没对准。高处转书约 91 度，调换书脊朝向再下降。（第 9 次通过，第 14–15 页）</p>
+<p>libero_90-75  <a href="libero-retry.html#libero_90-75">逐次记录 ↗</a>　书放进右格。书斜卡在格口。改在盒子上方转约 90 度，重新对准右格再松手。（第 2 次通过，第 15 页）</p>
+<p>libero_90-81  <a href="libero-retry.html#libero_90-81">逐次记录 ↗</a>　书放进前格。位置不对。沿用另一道前格任务的腕部朝向，在高处转好再下放。（第 4 次通过，第 15–16 页）</p>
+<p>libero_90-85  <a href="libero-retry.html#libero_90-85">逐次记录 ↗</a>　白杯放到收纳盒右侧。首次物体离开画面的原因未确认，后续出现仿真数值异常。调小积分步长，低位夹杯柄并修正落点。（第 9 次通过，第 16–17 页）</p>
+<p>libero_90-89  <a href="libero-retry.html#libero_90-89">逐次记录 ↗</a>　右侧的书送到搁板下。夹爪在柜口受阻。横向错开约 4.4 厘米，调腕角让书的下缘先进去。（第 3 次通过，第 17–18 页）</p></details>
+<h2 id="skills">第四轮，把“做到了”和“放稳了”分开记</h2>
+<p>在 RTX 5090 上跑正式评测时，我又遇到了一次刚好停在关键帧的情况。</p>
+<p>libero_spatial-0，官方判过。翻到第 220 步，控制步数刚好用完，夹爪还停在低处，只张开了约 21 毫米。接下来手撤走，东西还能不能放稳？录像和日志都停在这儿了。</p>
+<p>我把这一回记成「官方通过，过程检查未通过」。没有证据说东西掉了，也没看到它脱离夹爪后独立放稳。</p>
+<h3>我给 40 段录像打了两次分</h3>
+<p>这轮我用 LIBERO-90 做开发，每题分别在三个官方初态下调到达标。固定程序版本后，另外四套共 40 题，每题只记一次正式成绩，种子和初态编号都是 0。5090 是运行实验的机器，归档里没记下可以核实的具体模型版本。</p>
+<p>一份成绩直接读 LIBERO 的判定。另一份还要核对接触记录和画面，检查有没有误碰其他物体、松手撤离后东西能不能自己放稳。</p>
+<figure class="chart"><figcaption>
+<h3>同样 40 个回合，两种评分</h3>
+<p><span>官方通过</span><span>官方与过程均通过</span>每组 10 项</p></figcaption><div class="split"><span>空间关系</span><div aria-hidden="true"><i style="width:90%"></i><i style="width:70%"></i></div><span>9 / 7</span></div><div class="split"><span>物体识别</span><div aria-hidden="true"><i style="width:90%"></i><i style="width:70%"></i></div><span>9 / 7</span></div><div class="split"><span>目标变化</span><div aria-hidden="true"><i style="width:80%"></i><i style="width:50%"></i></div><span>8 / 5</span></div><div class="split"><span>长程任务</span><div aria-hidden="true"><i style="width:60%"></i><i style="width:20%"></i></div><span>6 / 2</span></div></figure>
+<p>40 个任务，官方通过 32 个，两项都通过 21 个。差距最大的是长程操作，10 个任务里官方过了 6 个，两项都过的只有 2 个。</p>
+<p>11 个回合的差距里，既有实际碰到其他物体的情况，也有开头那种来不及确认撤离和停稳的情况。把它们全算成碰撞也不准确。</p>
+<p class="jump"><a href="libero-video.html">按任务名查看 5090 正式录像 ↗</a></p>
+<figure class="views" aria-label="双相机观测"><figcaption><small>LIBERO-10 / 2　·　5090 正式回合</small>
+<h3>同一个动作，两台相机</h3>
+<p>开炉，把摩卡壶放上去。我挑了五个时刻，点下面的步骤，可以同时看桌面和腕部画面。</p></figcaption>
 <div class="camera-pair"><div><img id="scene" width="256" height="256" loading="lazy" src="assets/libero/frames/moka-agentview-286.png" alt="固定相机，第 286 步">固定相机</div>
 <div><img id="wrist" width="256" height="256" loading="lazy" src="assets/libero/frames/moka-robot0_eye_in_hand-286.png" alt="腕部相机，第 286 步">腕部相机</div></div>
 <div class="stages" role="group" aria-label="选择时刻">
@@ -16,12 +104,77 @@
 <button type="button" data-step="154" aria-pressed="false">抓壶</button>
 <button type="button" data-step="286" aria-pressed="true">放壶</button>
 <button type="button" data-step="299" aria-pressed="false">撤离</button>
-</div><p class="observation" aria-live="polite">第 286 步 · 从上方看，壶已经挡住了大半个炉面。换到固定相机，还能看到壶底和红圈的位置。</p>
+</div>
+<p class="observation" aria-live="polite">第 286 步 · 从上方看，壶已经挡住了大半个炉面。换到固定相机，还能看到壶底和红圈的位置。</p>
 <a href="libero-video.html#libero_10-2">看这段完整录像和接触记录 →</a></figure>
-<h3>想测 GPT 会不会用技能，第一轮对照就跑偏了</h3><p>Sol 首轮失败的 24 个任务，有 7 个也在这次正式评测里。其中 5 个没过。对照 5090 正式评测的记录，同一道题这次卡住的位置有时和 Sol 完全不同。</p><p>libero_object-0，汤罐入篮。把番茄酱当成字母汤罐，下探时掌壳还碰到了篮子。</p><p>libero_goal-3，开上屉放碗。搬运时抽屉回缩，调整位置时碗滑脱。日志不足以确认碗有没有擦到抽屉。</p><p>libero_goal-5，推盘到炉前。最后换边补推时指尖滑出，盘子没到目标区，途中还碰到了柜子和旁边的碗。</p><p>libero_10-3，黑碗进底屉再关屉。碗已放稳，前板看着也接近齐平，官方仍判失败。记录没指出具体是哪项条件没满足。</p><p>libero_10-9，杯子进微波炉再关门。杯子到了炉口内侧，门也接近关上，组合判定没过。和上一题一样，仅凭画面没法确定差在哪里。</p><p>沿用原来的场景，参考之前成功的做法，换用已有的机器人控制策略 TurboVLA，5 个任务都达到了官方目标。加上 3 次专门检查松手和撤离的复测，8 个回合没有一个通过过程检查。</p><p>接下来我想试试，把接近、抓取、抬起封装成一个 pick，把下放、松手、撤离封装成一个 place，能不能让操作稳一点？</p><p>第一版对照，一组用短动作，过了 5 个；一组加了抓放封装，过了 4 个。问题在于，两组都用 TurboVLA 控制。我要看的是 GPT 拿到这些工具后会怎么选，这一轮压根没测到。</p><p>于是重跑。这次两边都用 GPT-6.1 Sol，不再调用 TurboVLA。同一道题从同一初态开始，步数上限相同，各给 120 秒。B 组只能发短动作，C 组还可以自己选 pick 和 place。</p><p>两组都是 0/5。C 组调了 8 次 pick，一次 place 都没调。</p><p>我去翻黑碗进底屉那一回的记录。这里是 GPT 对照的 C 组，和前面正式评测的录像分开计分。碗确实进去了，GPT 自己发了松手和撤离的指令。等它重新找到把手准备关抽屉，520 步只剩 58 步，最后抽屉没关上。另外几题有的连东西都没抓到，有的本来就是推盘子。</p><p>这 5 个失败能说明，开放技能没让这批任务多过一道。至于 place 本身好不好用，它连一次出场机会都没有。</p><h3>这次，GPT 到底发了哪几条指令？</h3><p>我把开头提到的那次底屉回合按控制步展开。第 0 步先量目标位置，再调用 pick。程序接近 100 步、下探 26 步后跟踪失败，GPT 接手。下面摘出三条实际参数，省略了中间的移动与观测。</p>
-<pre>  0   pick  xyz = [0.019, -0.064, 0.92]  dz = 0.09
-411   hold  grip = -1  count = 5
-416   move  xyz = [-0.06, 0.05, 1.15]</pre>
-<p>第 411 步的负号代表张开夹爪，5 步后再移开。第 462 步重新定位把手。搜不到 place，照样能在短动作里找到释放和撤离。日志没有说明 GPT 为什么偏好这一套。</p>
-<h3>把场景存到刚抓稳的那一刻</h3><p>我存了两份仿真快照。一份手里已经抓稳汤罐，接下来要放进篮子。另一份已经抓稳黑碗，面前是打开的上层抽屉。这里不用关抽屉，只看放下以后能不能顺利撤手。</p><p>两组从相同快照开始，各给 120 秒、120 个主动控制步。结束后再让仿真走 10 步，看东西有没有滑落。这次 C 组两次都主动调用了 place，两组最后也都放稳了。</p><p>两题平均耗时，B 组 51.60 秒，C 组 50.74 秒。B 组两题都碰到了周围环境，C 组有一题。每题每组只跑一次，这点差距还看不出谁更快、更稳。</p><p>可把日志往前翻几行，两次 place 都中途报错了。汤罐那次，GPT 补了松手和撤离。黑碗那次，夹爪已经张开，GPT 又发了一段移动才把手撤出来。</p><p>我用原参数把这两段重新放了一遍，才发现同一个报错背后有两个原因。</p><p>汤罐已经碰到篮子，手几乎降不动了，程序还在要求它继续往下。实际位置和预期位置越差越远，最后报错退出。改完后，只有在接近预定落点、横向偏差很小、连续下压又没进展时，才允许停下来松手。离落点还远，照样退出。</p><p>黑碗那次，夹爪张开时右指碰到了抽屉，手往外偏了一点。程序抬手时还想把它拉回原来的横向位置，越拉偏差越大。这处改起来倒简单，松手后重新读一下手在哪儿，从当前位置直接往上抬。</p><p>重放时，汤罐在第 42 步碰到篮子，第 46 步偏差达到 18.67 毫米。修复后只在释放点上方 4–26 毫米、横向偏差不超过 8 毫米且持续下降受阻时原位释放。上屉那次从第 89 步开始右指碰柜，第 98 步偏差达到 18.30 毫米。改为从当前位置向上撤离 30 毫米，两次原始报错的跟踪中止线都是 18 毫米。</p><h3>最后，把 GPT 接手的机会拿掉</h3><p>还是原来的两份快照、调用参数和预算。place 一返回就停止操作，看看只靠这个函数能不能完成。</p><p>汤罐入篮用了 69 步，黑碗入上屉用了 118 步。两次都独立完成了放置，手撤走以后物体也都放稳了。上屉那次右指依然碰到了柜子，离 120 步上限也只差两步。</p><p>再把选择权交还给 GPT，两次它都用短动作完成了放置，没调用修好的 place。</p><p>四轮做完，能下什么结论？</p><p>GPT 确实能根据画面决定动作，靠一段段移动和夹爪指令完成不少仿真任务。失败后回看记录，也能找到具体可改的地方。Sol 首轮的 106/130 和后来补齐的 24 个任务，分别回答了这两个问题。</p><p>抓放技能这边，我能确认的改进要小一些。两个原本需要 GPT 收尾的放置动作，修完以后在原场景里可以自己做完。换个容器、换种摆法还能不能用，GPT 会不会主动选它，整题成功率、碰撞和耗时有没有改善，目前都说不准。</p><p>这次我最想保留的一项记录，是技能返回以后，GPT 又做了什么。少看那几行日志，我就会把两次靠 GPT 接手的成功，都算在 place 头上。</p>
+<h3 id="bc">想看 GPT 怎么选工具，第一次对照就跑偏了</h3>
+<p>Sol 首轮失败的 24 个任务，有 7 个也在这次正式评测里。其中 5 个没过。我挑了这 5 个做对照，先记下每道题停在哪儿。</p>
+<details class="selection"><summary>这 5 道题，正式评测分别卡在哪一步？</summary>
+<p>libero_object-0，汤罐入篮。把番茄酱当成字母汤罐，下探时掌壳还碰到了篮子。</p>
+<p>libero_goal-3，开上屉放碗。搬运时抽屉回缩，调整位置时碗滑脱。日志不足以确认碗有没有擦到抽屉。</p>
+<p>libero_goal-5，推盘到炉前。最后换边补推时指尖滑出，盘子没到目标区，途中还碰到了柜子和旁边的碗。</p>
+<p>libero_10-3，黑碗进底屉再关屉。碗已放进底屉，前板看着也接近齐平，官方仍判失败。记录没指出具体是哪项条件没满足。</p>
+<p>libero_10-9，杯子进微波炉再关门。杯子到了炉口内侧，门也接近关上，组合判定没过。和上一题一样，仅凭画面没法确定差在哪里。</p></details>
+<p>沿用原来的场景，参考之前成功的做法，换用已有的机器人控制策略 TurboVLA，5 个任务都达到了官方目标。加上 3 次专门检查松手和撤离的复测，8 个回合没有一个通过过程检查。</p>
+<p>接下来我想试试，把接近、抓取、抬起封装成一个 pick，把下放、松手、撤离封装成一个 place，能不能让操作稳一点？</p>
+<p>第一版对照，只用短动作的那组过了 5 题，能调用抓放技能的那组过了 4 题。翻回日志才发现，两组都用 TurboVLA 控制。我要看的是 GPT 拿到这些工具后会怎么选，这一轮压根没测到。</p>
+<p>于是重跑。这次两边都用 GPT-6.1 Sol，不再调用 TurboVLA。同一道题从同一初态开始，步数上限相同，各给 120 秒。B 组只能发短动作，C 组还可以自己选 pick 和 place。</p>
+<p><strong>两组都是 0/5。</strong> C 组调了 8 次 pick，一次 place 都没调。翻到逐题记录，8 次抓取里有 4 次用在黄白杯，3 次用在汤罐，剩下 1 次就是开头的黑碗。</p>
+<h3>黑碗进了抽屉，还剩几步能把它关上？</h3>
+<p>还是 libero_10-3。Sol 补跑在第 444 步就关上了抽屉。这回是 GPT 工具对照的 C 组，到第 462 步还在找把手。我按动作前后的观测挑了八个时刻。点第 411 步，再点 416 步，能看见夹爪松开。接下来光是把手挪开就花了 46 步。</p>
+<figure id="bowl-log" class="bowl-reader" data-bowl>
+  <figcaption><span class="lab-tag">GPT-6.1 Sol · C 组 · libero_10-3</span><h3>黑碗入底屉，选一步看指令</h3></figcaption>
+  <div class="bowl-pair">
+    <div><img width="256" height="256" fetchpriority="low" src="assets/libero/steps/bowl-0-scene.png" alt="固定相机，第 0 步，碗在桌上，底屉打开">固定相机</div>
+    <div><img width="256" height="256" fetchpriority="low" src="assets/libero/steps/bowl-0-wrist.png" alt="腕部相机，第 0 步，画面边缘能看到碗">腕部相机</div>
+  </div>
+  <div class="bowl-jumps" role="group" aria-label="选择黑碗回合的控制步" hidden>
+    <button type="button" data-bowl-step="0" aria-pressed="true">0<span>选点</span></button>
+    <button type="button" data-bowl-step="126" aria-pressed="false">126<span>下探停机</span></button>
+    <button type="button" data-bowl-step="181" aria-pressed="false">181<span>抓空</span></button>
+    <button type="button" data-bowl-step="319" aria-pressed="false">319<span>提碗</span></button>
+    <button type="button" data-bowl-step="411" aria-pressed="false">411<span>准备松手</span></button>
+    <button type="button" data-bowl-step="416" aria-pressed="false">416<span>撤手</span></button>
+    <button type="button" data-bowl-step="462" aria-pressed="false">462<span>找把手</span></button>
+    <button type="button" data-bowl-step="520" aria-pressed="false">520<span>判定</span></button>
+  </div>
+  <div class="bowl-info" role="status" aria-atomic="true">
+    <div><strong>第 0 步</strong><span>剩余 520 步</span></div>
+    <progress max="520" value="0" aria-label="已经执行的控制步"></progress>
+    <code>pick xyz=[0.019, -0.064, 0.92] dz=0.09</code>
+    <p>GPT 用 robot_view 看图，用 robot_point 取了三个点，再调用 pick。接下来的靠近和下探由程序连续执行。</p>
+  </div>
+  <a class="data-link" href="assets/libero/steps/bowl-commands.csv" download>下载本回合 18 条调用记录（CSV）↓</a>
+</figure>
+<p>终局文件里有两行结果。碗在底屉里，成立。底屉已关，不成立。两项要同时满足，这一局记失败。回头搜指令，释放是 GPT 发的 hold，后撤是 move。它有放置工具可用，这一局却自己把两步拆开做了。</p>
+<details class="selection"><summary>同一道题，为什么有三种记录？</summary>
+<p><a href="libero-retry.html#libero_10-3">Sol 补跑的第四回</a>，444 步通过。<a href="libero-video.html#libero_10-3">5090 正式录像</a>，组合目标没过，录像里看不出具体差哪一项。上面这次 GPT 对照保留了逐项判定，可以明确指到关屉。</p></details>
+<p>推盘子那题本来就不用抓放，另几题连抓取都不顺。再这样从头跑下去，难说什么时候轮到 place。我把起点往后挪到了刚抓稳的那一刻。</p>
+<h3>把场景存到刚抓稳的那一刻</h3>
+<p>我存了两份仿真快照。一份手里已经抓稳汤罐，接下来要放进篮子。另一份已经抓稳黑碗，面前是打开的上层抽屉。这里不用关抽屉，只看放下以后能不能顺利撤手。</p>
+<p>两组从相同快照开始，各给 120 秒、120 个主动控制步。结束后再让仿真走 10 步，看东西有没有滑落。这次 C 组两次都主动调用了 place，两组最后也都放稳了。</p>
+<p>两题平均耗时，B 组 51.60 秒，C 组 50.74 秒。B 组两题都碰到了周围环境，C 组有一题。每题每组只跑一次，这点差距还看不出谁更快、更稳。</p>
+<p>可把日志往前翻几行，两次 place 都中途报错了。汤罐那次，GPT 补了松手和撤离。黑碗那次，夹爪已经张开，GPT 又发了一段移动才把手撤出来。</p>
+<p>我用原参数把这两段重新放了一遍，才发现同一个报错背后有两个原因。</p>
+<p>汤罐已经碰到篮子，手几乎降不动了，程序还在要求它继续往下。实际位置和预期位置越差越远，最后报错退出。改完后，只有在接近预定落点、横向偏差很小、连续下压又没进展时，才允许停下来松手。离落点还远，照样退出。</p>
+<p>黑碗那次，夹爪张开时右指碰到了抽屉，手往外偏了一点。程序抬手时还想把它拉回原来的横向位置，越拉偏差越大。这处改起来倒简单，松手后重新读一下手在哪儿，从当前位置直接往上抬。</p>
+<p>重放时，汤罐在第 42 步碰到篮子，第 46 步偏差达到 18.67 毫米。修复后只在释放点上方 4–26 毫米、横向偏差不超过 8 毫米且持续下降受阻时原位释放。上屉那次从第 89 步开始右指碰柜，第 98 步偏差达到 18.30 毫米。改为从当前位置向上撤离 30 毫米，两次原始报错的跟踪中止线都是 18 毫米。</p>
+<h3 id="place-replay">最后，把 GPT 接手的机会拿掉</h3>
+<p>还是原来的两份快照、调用参数和预算。place 一返回就停止操作，看看只靠这个函数能不能完成。</p>
+<figure class="can-compare">
+<figcaption><span class="lab-tag">汤罐入篮 · 同一快照 · 各调用一次 place</span>
+<h3>技能交回控制权的那一刻</h3></figcaption>
+<div class="can-grid">
+  <div><strong>修复前 · 第 46 步</strong><img src="assets/libero/steps/can-before-46-scene.png" loading="lazy" width="256" height="256" alt="修复前，夹爪仍在篮口，夹着蓝罐"><img src="assets/libero/steps/can-before-46-wrist.png" loading="lazy" width="256" height="256" alt="修复前腕部画面，罐顶贴近镜头"><span>下探中止，罐子还没放下。</span></div>
+  <div><strong>修复后 · 第 69 步</strong><img src="assets/libero/steps/can-after-69-scene.png" loading="lazy" width="256" height="256" alt="修复后，夹爪已离开篮口"><img src="assets/libero/steps/can-after-69-wrist.png" loading="lazy" width="256" height="256" alt="修复后腕部画面，蓝罐躺在篮底"><span>张开夹爪，向上撤了 28.6 毫米。</span></div>
+</div>
+<p class="lab-note">上排固定相机，下排腕部相机。画面取自技能结束时，之后另等 10 步检查停稳。两次都没有让 GPT 补动作。</p>
+</figure>
+<p>汤罐入篮用了 69 步，黑碗入上屉用了 118 步。两次都独立完成了放置，手撤走以后物体也都放稳了。上屉那次右指依然碰到了柜子，离 120 步上限也只差两步。</p>
+<p>最后一版再把选择权交还给 GPT，两个快照各跑一次。这次它都用短动作放稳了物体，没调用修好的 place。</p>
+<h3 id="takeaway">我现在怎么记一次成功</h3>
+<p>GPT 确实能根据画面决定动作，靠一段段移动和夹爪指令完成不少仿真任务。失败后回看记录，也能找到具体可改的地方。Sol 首轮的 106/130 和后来补齐的 24 个任务，分别回答了这两个问题。</p>
+<p>抓放技能这边，我能确认的改进要小一些。两个原本需要 GPT 收尾的放置动作，修完以后在原场景里可以自己做完。换个容器、换种摆法还能不能用，GPT 会不会主动选它，整题成功率、碰撞和耗时有没有改善，目前都说不准。</p>
+<p>这次我最想保留的一项记录，是技能返回以后，GPT 又做了什么。少看那几行日志，我就会把两次靠 GPT 接手的成功，都算在 place 头上。</p>
+<p class="lab-note">回合索引　黑碗对照 165ecde8f70e，汤罐修复前 8ff3b6591d7c，修复后 59c52876778e。</p>
 <footer>资料依据　三份飞书实验文档、对应本地报告与 5090 结项报告。短动作摘自 long3_C 回合 165ecde8f70e。<br><a href="libero.html">实验总览</a>　<a href="blog.html">所有文章</a>　<a href="#">回到顶部 ↑</a></footer></main><script src="libero-notes.js?v=1229h"></script></body></html>

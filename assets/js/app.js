@@ -1,4 +1,4 @@
-import { BLOG_POSTS, isArticlePage } from "./blog-data.js?v=soda4";
+import { BLOG_POSTS, isArticlePage } from "./blog-data.js?v=notes1229";
 import { loadLocalPosts, mergePosts } from "./blog-store.js?v=1214f";
 
 // A short title list on the home page, full cards and search in the archive.

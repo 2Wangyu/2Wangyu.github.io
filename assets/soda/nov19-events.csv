@@ -1,0 +1,15 @@
+step,事件,距启动秒数
+opener_preloaded,确认右手已有工具,0.06
+p1_observe,检测瓶子,5.26
+p1_plan,抓取规划,6.88
+p1_hand_shape,左手预张,7.35
+p1_approach,接近瓶子,10.54
+p1_grasp,确认持瓶,12.51
+p3_prepare,双臂到准备位,16.73
+p3_localize,定位工具和瓶盖,19.78
+p3_plan_bypass,绕盖规划,23.51
+p3_open_cap,开盖通过,53.07
+p7_right_photo,右臂到拍照位,56.18
+p7_detect_person,识别人,56.64
+p7_plan_handover,递到人面前,80.49
+p7_handover_release,松手并撤回,89.18

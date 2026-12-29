@@ -84,3 +84,4 @@
  .post-timeline .blog-card::before{top:34px}
  .post-timeline .blog-card__meta{gap:4px 12px}
 }
+.journal .filter-row :is(select,button),.journal .search{min-height:44px}

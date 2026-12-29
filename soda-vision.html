@@ -8,6 +8,8 @@
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
 <link rel="stylesheet" href="assets/css/soda-series.css?v=1229e">
+
+<link rel="stylesheet" href="assets/css/field-notes.css?v=1229k">
 </head>
 <body id="top">
 <a href="#article" class="skip">跳到正文</a>
@@ -65,12 +67,13 @@
   <div class="patches"><div class="patch"><b>A · 旧盖沿目标</b><div class="samples" aria-hidden="true"><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span></div><strong>0 / 49 个有效点</strong><span>没有有效深度</span></div><div class="patch"><b>B · 挂钩检测点</b><div class="samples" aria-hidden="true"><span style="--alpha:0.375">439</span><span style="--alpha:0.440">440</span><span style="--alpha:0.440">440</span><span style="--alpha:0.440">440</span><span style="--alpha:0.440">440</span><span style="--alpha:0.505">441</span><span style="--alpha:0.570">442</span><span style="--alpha:0.375">439</span><span style="--alpha:0.375">439</span><span style="--alpha:0.440">440</span><span style="--alpha:0.440">440</span><span style="--alpha:0.440">440</span><span style="--alpha:0.440">440</span><span style="--alpha:0.505">441</span><span style="--alpha:0.310">438</span><span style="--alpha:0.375">439</span><span style="--alpha:0.375">439</span><span style="--alpha:0.375">439</span><span style="--alpha:0.375">439</span><span style="--alpha:0.440">440</span><span style="--alpha:0.440">440</span><span style="--alpha:0.245">437</span><span style="--alpha:0.310">438</span><span style="--alpha:0.375">439</span><span style="--alpha:0.375">439</span><span style="--alpha:0.375">439</span><span style="--alpha:0.375">439</span><span style="--alpha:0.440">440</span><span style="--alpha:0.245">437</span><span style="--alpha:0.245">437</span><span style="--alpha:0.310">438</span><span style="--alpha:0.310">438</span><span style="--alpha:0.375">439</span><span style="--alpha:0.375">439</span><span style="--alpha:0.440">440</span><span style="--alpha:0.245">437</span><span style="--alpha:0.245">437</span><span style="--alpha:0.310">438</span><span style="--alpha:0.310">438</span><span style="--alpha:0.375">439</span><span style="--alpha:0.375">439</span><span style="--alpha:0.440">440</span><span style="--alpha:0.180">436</span><span style="--alpha:0.245">437</span><span style="--alpha:0.245">437</span><span style="--alpha:0.310">438</span><span style="--alpha:0.310">438</span><span style="--alpha:0.310">438</span><span style="--alpha:0.375">439</span></div><strong>49 / 49 个有效点</strong><span>中位数 439 mm</span></div></div>
   <figcaption>原图上的标记按日志坐标添加。A 在 (633, 337)，B 在 (683, 327)。格子里是深度读数，单位为毫米。“·”表示没有读数。</figcaption>
 </figure>
-<p>A 点已经落在红盖外面，附近 49 个像素一个深度值都没有。B 点附近的读数则集中在 439 毫米上下。没有深度读数还不能证明那里是空的，但这足够让我回头查那个被当成标准的整瓶模型。</p>
+<p>A 点已经落在红盖外面，附近 49 个像素一个深度值都没有。B 点附近的读数则集中在 439 毫米上下。传感器没读到距离，只能说明这片像素没有可用的深度证据。我回头查起那个一开始就被当成标准的整瓶模型。</p>
 <p>这里有两个不同的问题。151.6 毫米量的是两种算法算出的<strong>瓶盖中心</strong>之间的距离。A、B 是我拿来排查<strong>挂钩怎么对准盖沿</strong>的两个位置，不能拿这两个点的像素间距去换算那 15 厘米。</p>
 <p>那次示教最终只留下了诊断记录，没有更新正式参考，也没有让机械臂照着这个目标去走。</p>
-<h2>先查深度，再选位置</h2>
+<h2>把判断的顺序倒过来</h2>
 <p>10 月 30 日，感知这一步加上了回放。重抓一瓶，连倾斜角度都可能变了。把同一帧留住，换完算法再算一遍，才知道改动影响了哪个结果。</p>
 <p>后来两条路都得拿当前画面来核对。直接拟合也好，从整瓶推算也好，先看它落没落在红盖区域，深度对不对。过不了这两关，结果只留给调试用。还有多个候选时，才比较轮廓重合度、内点比例和拟合误差。</p>
+<p>回到这张图，旧流程先选了一个参照，再拿它淘汰另一个候选。现在我先逐个问，当前帧里有什么读数支持这个位置？如果两个位置都经不起复核，这一帧就不更新目标。前面那 49 个空值，正是这道检查想拦住的情况。</p>
 <p>整瓶模型还有个好用的地方。把实拍停在第 15 秒，瓶子歪了，垂直桌面往下走就可能撞在盖顶。11 月 2 日的改动借瓶身这条长轴估计瓶口朝向，随后把靠近、绕到盖沿外侧、试探接触拆开调。至于挂钩到底有没有扣住，下一步还要看两只手的反馈。</p>
     <details class="reference"><summary>这篇核对了哪些记录？</summary><p>10 月 29 日 22:38 示教记录，原始深度图与拟合报告。151.6 毫米是两种候选中心的三维距离，7 × 7 取样是这次复盘时做的局部核对。两者都不能当作整套系统的定位精度。</p></details>
 

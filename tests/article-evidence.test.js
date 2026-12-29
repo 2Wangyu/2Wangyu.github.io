@@ -1,0 +1,154 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { runInNewContext } from "node:vm";
+import { BLOG_POSTS } from "../assets/js/blog-data.js";
+
+const file = name => new URL("../" + name, import.meta.url);
+const read = name => readFile(file(name), "utf8");
+const lines = async name => (await read(name)).trim().split(/\r?\n/).slice(1);
+// Only the summary tables use unquoted, comma-free values.
+const table = async name => (await lines("assets/soda/" + name)).map(line => line.split(","));
+const runExample = async (name, expression) =>
+  runInNewContext(await read("assets/js/" + name) + "\n" + expression, {document: {querySelector: () => null}});
+
+test("robotics articles match the headings and titles readers see in the index", async () => {
+  const plain = text => text.replace(/<[^>]*>|[\s，]/g,"");
+  for (const slug of ["libero","hand-sim2real","jaka","soda-real","soda-pi05"]) {
+    const post = BLOG_POSTS.find(p => p.slug === slug);
+    assert.equal(post.url, slug + ".html");
+    const body = await read(post.url);
+    assert.equal(body.match(/<title>(.*?)<\/title>/)[1], post.title + " · 余旺");
+    assert.equal(plain(body.match(/<h1>(.*?)<\/h1>/s)[1]), plain(post.title));
+    assert.match(body, /name="description" content="[^"]+"/);
+  }
+});
+
+test("LIBERO keyframes, public command log and final predicates describe one C run", async () => {
+  const root = "assets/libero/steps/";
+  const page = await read("libero.html");
+  const moments = await runExample("bowl-replay.js", "bowlMoments");
+  const steps = [...page.matchAll(/data-bowl-step="(\d+)"/g)].map(m=>m[1]);
+  assert.deepEqual(steps, ["0","126","181","319","411","416","462","520"]);
+  assert.deepEqual(Object.keys(moments), steps);
+  // Read the four leading fields only. Later fields may contain quoted vectors.
+  const rows = (await lines(root + "bowl-commands.csv")).map(s => s.split(",",4));
+  assert.equal(rows.length, 18);
+  assert.ok(rows.every(([run]) => run === "165ecde8f70e"));
+  assert.deepEqual(["robot_view","robot_point","robot_act"].map(f=>rows.filter(r=>r[2]===f).length), [2,3,13]);
+  assert.equal(rows.filter(r=>r[3]==="pick").length, 1);
+  assert.ok(!rows.some(r=>r[3]==="place"));
+  for (const step of steps.slice(0,-1)) {
+    const action = moments[step][0].split(" ")[0];
+    assert.ok(rows.some(([,s,fn,tool]) => s===step && (tool || fn)===action), "step " + step);
+  }
+  assert.match(moments[520][0], /in = true.*close = false/);
+  const assets = [...steps.map(s => "bowl-" + s), "can-before-46", "can-after-69"];
+  const frames = [];
+  for (const prefix of assets) {
+    for (const camera of ["scene","wrist"]) {
+      const path = root + prefix + "-" + camera + ".png";
+      const data = await readFile(file(path));
+      assert.equal(data.subarray(0,8).toString("hex"),"89504e470d0a1a0a");
+      assert.deepEqual([data.readUInt32BE(16),data.readUInt32BE(20)],[256,256],path);
+      assert.ok(frames.every(frame=>!frame.equals(data)), "repeated frame " + path);
+      frames.push(data);
+      if (prefix.startsWith("can-")) assert.ok(page.includes(path));
+    }
+  }
+});
+
+test("Sol notes pair translations with the 15 original observations and link the five mug attempts", async () => {
+  const notes = await read("libero-retry.html");
+  const pairs = [...notes.matchAll(/<p>([\u4e00-\u9fff][^<]*)<\/p><p class="raw-observation" lang="en">([A-Za-z][^<]+)<\/p>/g)];
+  assert.equal(pairs.length, 15);
+  const guide = [...notes.matchAll(/href="#mug-(\d+)"/g)].map(m=>Number(m[1]));
+  assert.deepEqual(guide,[9,17,20,23,25]);
+  const task = notes.split('id="libero_10-9"')[1].split("</details>")[0];
+  for (const n of guide) {
+    const row = task.split('id="mug-' + n + '"')[1];
+    assert.ok(row.startsWith("><strong>第 " + n + " 次"));
+    assert.ok(row.split("</strong>")[0].includes(n===25 ? "成功" : "失败"));
+  }
+});
+
+test("P3 thumb plot covers all integer readings and reproduces the inverse examples", async () => {
+  const page = await read("hand-sim2real.html");
+  const angles = JSON.parse(page.match(/const data=(\[.*?\]),el=id=>/s)[1]);
+  assert.equal(angles.length, 84);
+  for (const row of angles) {
+    assert.equal(row.length, 91);
+    assert.ok(row.every(([mcp,ip]) => mcp >= 0 && mcp <= 25.5 && ip >= -62 && ip <= 0));
+  }
+  for (const [j1, at30, j3, nearest] of [
+    [7,[12.21,-19.78],29,[12.03,-18.28]],
+    [79,[1.40,-27.30],62,[11.99,-46.83]]
+  ]) {
+    const row = angles[j1-7];
+    const round = pair => pair.map(v=>Number(v.toFixed(2)));
+    assert.deepEqual(round(row[30]), at30);
+    const errors = row.map(([mcp])=>Math.abs(mcp-12));
+    assert.equal(errors.indexOf(Math.min(...errors)), j3);
+    assert.deepEqual(round(row[j3]), nearest);
+  }
+});
+
+test("JAKA example takes median inside the mask and rejects missing depth", async () => {
+  for (const [mode,count,expected] of [["center",8,611],["patch",12,624.5],["none",0,null]]) {
+    const out = await runExample("jaka-depth.js", 'depthExample("' + mode + '")');
+    assert.equal(out.cells.length, 49);
+    assert.equal(out.picked.length, count);
+    assert.ok(out.picked.every(p=>p.inside && p.value>0 && (out.fallback || p.near)));
+    assert.equal(out.median,expected);
+  }
+});
+
+test("pi0.5 scene IDs and verdicts reproduce the validation CSV without the 32 training cases", async () => {
+  const records = await table("pickup_joint42.csv");
+  const training = records.filter(r=>r[0]==="train");
+  const valid = records.filter(r=>r[0]==="validation");
+  assert.equal(records.length,52);
+  assert.equal(new Set(records.map(r=>r[1])).size,52);
+  assert.equal(training.length,32);
+  assert.equal(valid.length,20);
+  const html = await read("soda-pi05.html");
+  const displayed = [...html.matchAll(/<tr data-scene="([^"]+)"><td>(\d+)<\/td><td class="(yes|miss)">(.*?)<\/td><td class="(yes|miss)">(.*?)<\/td><\/tr>/g)]
+    .map(([,id,short,first,a,second,b])=>{
+      assert.equal(id,"episode_"+short);
+      const bit=(cls,text)=>{
+        assert.equal(text,cls==="yes" ? "通过" : "未通过");
+        return cls==="yes" ? "1" : "0";
+      };
+      return ["validation",id,bit(first,a),bit(second,b)];
+    });
+  assert.deepEqual(displayed, valid);
+  assert.deepEqual(["11","10","00"].map(key=>valid.filter(r=>r[2]+r[3]===key).length),[8,7,5]);
+});
+
+test("P7 chart partitions only the 27 failed runs following confirmed opening", async () => {
+  const counts = await table("stage-counts.csv");
+  const opened = counts.filter(r=>r[0]==="succeeded");
+  const sum = rows=>rows.reduce((n,row)=>n+Number(row.at(-1)),0);
+  assert.equal(sum(counts),214);
+  assert.equal(sum(opened),33);
+  const failed = sum(opened.filter(r=>r[1]==="failed"));
+  const stops = await table("p7-breakdown.csv");
+  assert.equal(failed,27);
+  assert.equal(sum(stops),failed);
+  const html=await read("soda-handover.html");
+  const bars=[...html.matchAll(/<dt>([^<]+)<\/dt><dd><span style="width:([\d.]+)%"><\/span>(\d+) 次<\/dd>/g)];
+  assert.deepEqual(bars.map(([,label,,n])=>[label,n]),stops);
+  const largest=Math.max(...stops.map(r=>Number(r[1])));
+  for(const [,,pct,n] of bars) assert.ok(Math.abs(n/largest*100-pct)<0.001);
+});
+
+test("Soda clock uses the logged run rather than the demonstration video", async () => {
+  const events = await table("nov19-events.csv");
+  assert.equal(events.length,14);
+  assert.ok(events.every((e,i)=>!i || Number(e[2])>Number(events[i-1][2])));
+  const at=Object.fromEntries(events.map(([name,,seconds])=>[name,seconds]));
+  const steps=["p1_grasp","p3_localize","p3_open_cap","p7_plan_handover","p7_handover_release"];
+  const timeline=(await read("soda-real.html")).match(/<ol class="run-steps">([\s\S]+?)<\/ol>/)[1];
+  assert.deepEqual([...timeline.matchAll(/<time>([\d.]+) 秒<\/time>/g)].map(m=>m[1]),steps.map(s=>at[s]));
+  assert.equal(Math.round((at.p7_handover_release-at.p3_open_cap)*100),3611);
+});
