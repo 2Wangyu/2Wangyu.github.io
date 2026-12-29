@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
-import { visibleSection } from "../assets/js/app.js";
+import { pinnedAnchor, visibleSection } from "../assets/js/app.js";
 import { BLOG_POSTS } from "../assets/js/blog-data.js";
 
 const file = path => readFile(new URL("../" + path, import.meta.url));
@@ -68,6 +68,15 @@ test("the active section follows a click even when blog and contact have identic
   assert.equal(visibleSection(sections([-3000,-1545,-201,494]), 61, true, "#blog"), 3);
   assert.equal(visibleSection(sections([-900,-550,73,804]), 61, false, "#resume"), 2);
   assert.equal(visibleSection(sections([100,825,2200,2700]), 61, false, ""), -1);
+});
+
+test("on rotation a selected heading stays at the top without pulling a reader back up", () => {
+  assert.ok(pinnedAnchor(73, 61, false));
+  assert.ok(pinnedAnchor(89, 61, false));
+  assert.ok(pinnedAnchor(570, 61, true));
+  assert.equal(pinnedAnchor(-200, 61, false), false);
+  assert.equal(pinnedAnchor(-300, 75, true), false);
+  assert.equal(pinnedAnchor(390, 61, false), false);
 });
 
 test("the public A4 download is one page with the current HTML content, portrait and all seven project links", async () => {

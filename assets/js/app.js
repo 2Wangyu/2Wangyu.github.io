@@ -51,15 +51,67 @@ export function visibleSection(sections, barBottom, atEnd, hash) {
   return current;
 }
 
+// Keep a selected heading pinned only while it is at its landing position.
+// Once the reader scrolls on, the visible paragraph or card takes priority.
+export function pinnedAnchor(top, barBottom, atEnd) {
+  return top >= barBottom - 2 && (atEnd || top <= barBottom + 34);
+}
+
+function readingMark(barBottom, atEnd) {
+  if (window.scrollY < 2) return null;
+  const target = document.querySelector(":target");
+  if (target && pinnedAnchor(target.getBoundingClientRect().top, barBottom, atEnd)) {
+    return { node: target, pinned: true };
+  }
+  // A line of white space can sit immediately under the header. In that case
+  // keep the next readable row in view, rather than its parent section.
+  for (const gap of [36, 64, 98]) {
+    const node = document.elementFromPoint(window.innerWidth * .4, barBottom + gap)?.closest(
+      ".project-row, .research-item, .section-head, .resume-profile, .cv-heading, .scores, " +
+      ".cv-block h3, .cv-block h5, .cv-block li, .cv-block p, .case-notes a, .post-line, #contact"
+    );
+    if (!node) continue;
+    const rect = node.getBoundingClientRect();
+    const offset = rect.top - barBottom;
+    return { node, gap: Math.max(0, offset), progress: Math.max(0, -offset / rect.height) };
+  }
+  return null;
+}
+
+function realign(mark, barBottom) {
+  if (document.fullscreenElement || window.matchMedia("print").matches) return;
+  const film = document.querySelector("#demo-film");
+  if (!film.paused && !document.pictureInPictureElement) {
+    const rect = film.getBoundingClientRect();
+    if (rect.top < barBottom || rect.bottom > window.innerHeight) {
+      film.scrollIntoView({ block: "center", behavior: "instant" });
+    }
+  } else if (mark?.pinned) {
+    mark.node.scrollIntoView({ block: "start", behavior: "instant" });
+  } else if (mark) {
+    const rect = mark.node.getBoundingClientRect();
+    const delta = rect.top + rect.height * mark.progress - barBottom - mark.gap;
+    if (rect.height && Math.abs(delta) > 1) window.scrollBy({ top: delta, behavior: "instant" });
+  }
+}
+
 function trackReading() {
   const bar = document.querySelector(".bar");
   const links = Array.from(bar.querySelectorAll("nav a"));
   const sections = links.map(link => document.querySelector(link.hash));
   let queued = false;
+  let width = window.innerWidth;
+  let hash = location.hash;
+  let mark = null;
   function update() {
     queued = false;
     const barBottom = bar.getBoundingClientRect().bottom;
+    // Ignore height-only changes caused by a phone's address bar or keyboard.
+    if (width !== window.innerWidth && hash === location.hash) realign(mark, barBottom);
+    width = window.innerWidth;
+    hash = location.hash;
     const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    mark = readingMark(barBottom, atEnd);
     const positions = sections.map(section => ({ id: section.id, top: section.getBoundingClientRect().top }));
     const current = visibleSection(positions, barBottom, atEnd, location.hash);
     links.forEach((link, i) => {
@@ -113,7 +165,9 @@ function initFilm() {
   window.addEventListener("pagehide", () => video.pause());
   if ("IntersectionObserver" in window) {
     const visibility = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting && !video.paused && !document.pictureInPictureElement && !document.fullscreenElement) video.pause();
+      if (entry.isIntersecting || video.paused || document.pictureInPictureElement || document.fullscreenElement) return;
+      const current = video.getBoundingClientRect();
+      if (current.bottom <= 0 || current.top >= window.innerHeight) video.pause();
     });
     visibility.observe(video);
   }
