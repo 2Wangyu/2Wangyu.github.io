@@ -43,6 +43,11 @@ test("LIBERO keyframes, public command log and final predicates describe one C r
     assert.ok(rows.some(([,s,fn,tool]) => s===step && (tool || fn)===action), "step " + step);
   }
   assert.match(moments[520][0], /in = true.*close = false/);
+  const retry = (await read("libero-retry.html")).split('id="libero_10-3"')[1].split("</details>")[0];
+  const formal = (await read("libero-video.html")).split('id="libero_10-3"')[1].split("</details>")[0];
+  assert.match(retry,/第 4 次\s+成功 · 444 步/);
+  assert.match(formal,/507 控制步/);
+  assert.match(page,/<strong>444 步<\/strong>[^]*?<strong>507 步<\/strong>[^]*?<strong>520 步<\/strong>/);
   const assets = [...steps.map(s => "bowl-" + s), "can-before-46", "can-after-69"];
   const frames = [];
   for (const prefix of assets) {
@@ -101,6 +106,61 @@ test("JAKA example takes median inside the mask and rejects missing depth", asyn
     assert.ok(out.picked.every(p=>p.inside && p.value>0 && (out.fallback || p.near)));
     assert.equal(out.median,expected);
   }
+});
+
+test("JAKA timeline images carry the same time as their player buttons", async () => {
+  const page = await read("jaka.html");
+  const cues = [...page.matchAll(/data-t="(\d+)"[^>]*><time>(\d+):(\d+)<\/time>.*?<img src="([^"]+)"/g)];
+  assert.equal(cues.length, 4);
+  for (const [,t,m,s,path] of cues) {
+    assert.equal(+t, Number(m)*60 + Number(s));
+    assert.equal(path, "assets/jaka/cue-" + t + ".webp");
+    const data = await readFile(file(path));
+    assert.equal(data.toString("ascii",8,12),"WEBP");
+  }
+});
+
+test("JAKA slow seek offers a full-file retry only when the same cue is chosen again", async () => {
+  const ui = {textContent:""};
+  const buttons = [0,6,9,42].map(n=>({
+    dataset:{t:String(n)},
+    addEventListener(type,fn) { this[type]=fn; },
+    setAttribute(name,value) { this[name]=value; },
+    querySelector: tag=>({textContent:tag==="time" ? "00:"+String(n).padStart(2,"0") : "片段"})
+  }));
+  const bar = {getBoundingClientRect:()=>({bottom:40})};
+  const controls = {querySelectorAll:()=>buttons, getBoundingClientRect:()=>({bottom:500})};
+  const film = {
+    src:"https://example.test/lab.mp4", readyState:1, currentTime:0,
+    getBoundingClientRect:()=>({top:70}), seekable:{length:1,end:()=>59},
+    addEventListener() {},
+    async play() { if (this.src.startsWith("blob:")) this.readyState=4; }
+  };
+  const demo = {querySelector:s=>({video:film,".cues":controls,"#film-status":ui})[s]};
+  const requests=[];
+  let timeout;
+  runInNewContext(await read("assets/js/jaka.js"),{
+    document:{querySelector:s=>s==="#demo"?demo:bar},window:{addEventListener(){}},
+    URL:class extends URL { static createObjectURL(){ return "blob:cached"; } },
+    innerHeight:700, setTimeout(fn){timeout=fn;return fn;},clearTimeout(fn){if(fn===timeout)timeout=null;},
+    fetch:async url=>{ requests.push(url);return {status:200,blob:async()=>({})}; }
+  });
+  await buttons[1].click();
+  timeout();
+  assert.match(ui.textContent,/00:06.*19 MB/);
+  await buttons[3].click();
+  assert.equal(film.currentTime,42);
+  assert.match(ui.textContent,/00:42/);
+  timeout();
+  assert.equal(requests.length,0);
+  await buttons[3].click();
+  assert.deepEqual(requests,["https://example.test/lab.mp4?full=1"]);
+  assert.equal(film.src,"blob:cached");
+  assert.equal(film.currentTime,42);
+  assert.equal(ui.textContent,"");
+  await buttons[2].click();
+  assert.equal(requests.length,1);
+  assert.equal(film.currentTime,9);
 });
 
 test("pi0.5 scene IDs and verdicts reproduce the validation CSV without the 32 training cases", async () => {

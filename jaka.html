@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>我的第一个机器人项目，从相机标定到灵巧手抓取 · 余旺</title>
-<meta name="description" content="河北师范大学教学项目。我把 Gemini 2、JAKA A5 和自研 P 手接起来，从一颗苹果的深度值讲到手眼标定、抓取求解和连续搬运。"><link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a"><link rel="stylesheet" href="assets/css/jaka.css?v=1229g"><link rel="icon" href="favicon.svg">
+<meta name="description" content="河北师范大学教学项目。我把 Gemini 2、JAKA A5 和自研 P 手接起来，从一颗苹果的深度值讲到手眼标定、抓取求解和连续搬运。"><link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a"><link rel="stylesheet" href="assets/css/jaka.css?v=1229frames"><link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="assets/css/field-notes.css?v=1229k">
 <script defer src="assets/js/jaka-depth.js?v=1229k"></script>
 </head><body class="paper"><a class="skip" href="#demo">直接看实拍</a>
@@ -18,21 +18,21 @@
 </nav>
 <p>有一版调试程序里，我特意让机械臂等了 6 秒。手指合上，先别抬。水果掉了，到底是合手前就没对准，还是抬起来才滑脱？动作连起来太快，我看不清。</p>
 <p>这是我在河北师范大学做的教学项目，也是我从零开始做的第一个机器人项目。我们给 JAKA A5 装上公司自研的 P 手，手边固定一台相机。我从选相机、做手眼标定，一路调到了手指怎么合、抓完一个怎么去找下一个。</p>
-<p>现场录像里看前排工位。第 6 秒，手往黄色水果靠。第 9 秒，水果已经离开桌面。录像里的时间和调试时那段等待分开看。下面拿苹果举例，拆开讲一次抓取。</p>
+<p>拍这段录像时，好几台机械臂在同时干活。第 6 秒，近处的手正往黄色水果上方落。镜头顺着桌边往前走，到第 9 秒，画面中央已经换成了隔壁工位。再看一秒，橙色的水果就被提起来了。</p>
 <figure id="demo">
 <div class="screen">
   <video controls playsinline muted preload="metadata" width="1280" height="720" poster="assets/jaka/lab.jpg" src="assets/jaka/lab.mp4" aria-label="河北师范大学教学工位，多台 JAKA A5 与 P 手搬运水果" aria-describedby="demo-caption"></video>
   <div role="status" aria-atomic="true" id="film-status"></div>
 </div>
 <div class="cues" role="group" aria-label="跳到实拍片段">
-  <button type="button" data-t="0" aria-pressed="false"><time>00:00</time> 工位全景</button>
-  <button type="button" data-t="6" aria-pressed="false"><time>00:06</time> 靠近黄果</button>
-  <button type="button" data-t="9" aria-pressed="false"><time>00:09</time> 提起橙子</button>
-  <button type="button" data-t="42" aria-pressed="false"><time>00:42</time> 侧看手臂</button>
+  <button type="button" data-t="0" aria-pressed="false"><time>00:00</time> <span>工位全景</span><img src="assets/jaka/cue-0.webp" alt="" width="480" height="270"></button>
+  <button type="button" data-t="6" aria-pressed="false"><time>00:06</time> <span>靠近黄果</span><img src="assets/jaka/cue-6.webp" alt="" width="480" height="270"></button>
+  <button type="button" data-t="9" aria-pressed="false"><time>00:09</time> <span>邻桌抓取</span><img src="assets/jaka/cue-9.webp" alt="" width="480" height="270"></button>
+  <button type="button" data-t="42" aria-pressed="false"><time>00:42</time> <span>侧看手臂</span><img src="assets/jaka/cue-42.webp" alt="" width="480" height="270"></button>
 </div>
 <figcaption id="demo-caption">
   <div><span>现场实拍 · 59 秒 · 无声节选</span><a href="assets/jaka/lab.mp4">单独打开视频 ↗</a></div>
-  镜头沿着工位移动，拍到了多台设备。后面讲的拨开物体和切换指令，在这段画面里看不到完整过程。
+  这段实拍里看不清调试时留的 6 秒等待，也没完整拍到拨开水果和切换指令。下面拿苹果举例，顺着一条抓取指令，看看相机、机械臂和手各做了什么。
 </figcaption>
 </figure>
 <figure class="lab-figure" id="pipeline">
@@ -118,4 +118,4 @@ z = float(np.median(values))</pre>
 <aside>做完这个项目，我再看抓取失败的录像，会先找出动作从哪一刻开始不对。手还没碰到苹果就偏了，先看坐标转换。合上手才出问题，就看手形和反馈。拨完之后抓空了，先确认程序用的是哪一帧图。这样排查，比一上来就换识别模型省事得多。</aside>
 <p>当时我把关节角按范围换成通道值，手能抓起来，就先往下做了。后来单独标定拇指才发现，给屈曲通道同一个数，侧摆一变，两个指节都会跟着变。我把这件事单独写在了<a href="hand-sim2real.html">灵巧手标定笔记</a>里。</p>
 <div class="lesson-footer"><a href="blog.html">← 全部文章</a><a href="#contents">回到目录 ↑</a><a href="libero.html">GPT 操作仿真机械臂 →</a></div></main>
-<script src="assets/js/jaka.js?v=1229g" defer></script></body></html>
+<script src="assets/js/jaka.js?v=1229frames" defer></script></body></html>

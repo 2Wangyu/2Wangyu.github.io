@@ -41,6 +41,18 @@ main aside {padding:20px 24px;background:#e8f3ec;border-radius:14px;margin-botto
 @media(max-width:360px) {
   .cues button,.cues time,#contents a {font-size:12px}
 }
+/* Every chapter shows the frame at its start, even before the first seek has loaded. */
+.cues button{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;padding:0 0 8px;overflow:hidden;background:white}
+.cues img{order:-1;flex:0 0 100%;width:100%;min-width:0;height:auto;aspect-ratio:16/9;margin:0 0 7px}
+.cues button:focus-visible{outline:3px solid var(--pine);outline-offset:2px}
+@media(min-width:534px) and (max-width:680px){.cues{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:533px) and (max-height:700px) and (min-aspect-ratio:7/10), (max-height:560px) {
+  .cues img {display:none}
+  .cues button {padding:7px 1px}
+}
+@media(min-width:681px) and (min-height:561px) {
+  .screen video {max-height:calc(100svh - 267px)}
+}
 @media print {
   body.paper main>section.lesson {display:block!important}
   #contents,.lesson-footer,.cues {display:none}

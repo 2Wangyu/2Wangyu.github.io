@@ -9,6 +9,8 @@
   let fullSource;
   let localUrl;
   let pending = false;
+  let slow;
+  let retry;
   let last;
 
   function updateCue() {
@@ -39,10 +41,13 @@
     });
   }
 
-  // Only use an in-memory file for preview servers without byte-range seeking.
+  // Non-seekable preview servers need a whole file. On a slow connection, offer this
+  // option for a stalled seek only after the reader explicitly selects it again.
   function wholeFilm() {
     if (!fullSource) {
-      fullSource = fetch(original).then(response => {
+      const source = new URL(original);
+      source.searchParams.set("full", "1");
+      fullSource = fetch(source.href).then(response => {
         if (response.status !== 200) throw Error("Missing video");
         return response.blob();
       }).catch(error => {
@@ -58,15 +63,25 @@
     const id = ++selection;
     const t = Number(button.dataset.t);
     const clock = button.querySelector("time").textContent;
+    const useFile = retry === button && !localUrl;
     showFilm();
+    clearStatus();
     pending = true;
-    status.textContent = "正在缓冲 " + clock + "…";
+    status.textContent = useFile ? "正在加载完整录像，稍后从 " + clock + " 播放…" :
+      "正在缓冲 " + clock + " · " + button.querySelector("span").textContent + "…";
+    if (!localUrl && !useFile && !fullSource) {
+      slow = setTimeout(() => {
+        if (id !== selection || !pending || localUrl || fullSource) return;
+        retry = button;
+        status.textContent = clock + " 仍在缓冲。再点一次该片段可加载整段录像（约 19 MB）。";
+      }, 5000);
+    }
     try {
       if (film.error) film.load();
       film.preload = "auto";
-      await metadata();
+      if (!useFile) await metadata();
       if (id !== selection) return;
-      if (t && !localUrl && (!film.seekable.length || film.seekable.end(0) < t)) {
+      if (useFile || (t && !localUrl && (!film.seekable.length || film.seekable.end(0) < t))) {
         const blob = await wholeFilm();
         if (id !== selection) return;
         localUrl = URL.createObjectURL(blob);
@@ -80,13 +95,15 @@
       if (id === selection && !film.seeking && film.readyState >= 3) clearStatus();
     } catch (error) {
       if (id !== selection) return;
-      pending = false;
+      clearStatus();
       status.textContent = error.name === "NotAllowedError"
         ? "已定位到 " + clock + "，请点击播放。" : error.name === "AbortError" ? "" : failed;
     }
   }
 
   function clearStatus() {
+    clearTimeout(slow);
+    retry = undefined;
     pending = false;
     status.textContent = "";
   }
