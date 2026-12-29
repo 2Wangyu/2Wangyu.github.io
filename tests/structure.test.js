@@ -109,7 +109,12 @@ test("the resume module renders the supplied resume as webpage content", async (
     assert.match(html, new RegExp(content.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   }
 
-  assert.doesNotMatch(html, /<embed[^>]+\.pdf|<iframe[^>]+\.pdf|href="[^"]+\.pdf"/i);
+  // The full CV must remain readable in HTML. Its only PDF link is an optional download.
+  assert.doesNotMatch(html, /<(?:embed|iframe|object)\b[^>]*\.pdf/i);
+  const downloads = [...html.matchAll(/<a\b[^>]*href="[^"]+\.pdf(?:[?#][^"]*)?"[^>]*>/gi)];
+  assert.equal(downloads.length, 1);
+  assert.match(downloads[0][0], /\bdownload="/);
+  assert.match(html, /class="resume-sheet"[\s\S]*id="resume-education"[\s\S]*id="resume-projects"[\s\S]*id="resume-summary"/);
 });
 
 test("the portrait artwork is clipped within the hero section", async () => {

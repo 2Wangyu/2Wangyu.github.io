@@ -1,21 +1,25 @@
 # 余旺个人作品集
 
-一个纯静态的个人作品与在线简历网站，包含动态开场、作品主页、项目详情，以及可直接使用的本地工具中心。
-https://2wangyu.github.io/
+余旺的[个人主页](https://2wangyu.github.io/)以静态页面发布，包含机器人实拍、项目记录、[在线简历](https://2wangyu.github.io/#resume)与博客。
 
 ## 修改内容
 
-- 个人介绍和示例项目：`assets/js/data.js`
-- 经历与首页工具入口：`assets/js/app.js`
+- 在 `index.html` 维护首页介绍、项目链接和简历正文。保留已分享的 `#work`、`#resume`、`#sia` 和 `#dtsat` 锚点。
+- `assets/css/portfolio.css` 提供全站通用样式，`assets/css/home.css` 负责首页和打印。首页的视频、文章索引和简历操作由 `assets/js/app.js` 管理。
 - 工具中心与四个本地工具：`tools.html`、`assets/js/tools/`
 - Excel 处理：PDF 表格、图片表格、DOCX 表格转 Excel；文件仅在浏览器内存中处理，单文件最大 20 MB
-- 页面视觉：`assets/css/styles.css`
 - 联系方式：`index.html` 中的 `contact` 区域
 - 学习日志：`assets/js/blog-data.js`，新增一条记录后会自动出现在 `blog.html` 和首页最新记录区
 
 ## 本地预览
 
 在此目录运行任意静态文件服务器，并访问 `index.html`。ES Modules 不能通过双击文件方式完整运行。
+
+## 更新简历
+
+修改简历或证件照后，在仓库根目录运行 `python scripts/build_resume.py`，再用 `npm test` 检查项目链接和下载版的一致性。生成器用到 Python 3.10 以上版本、`reportlab` 和 `lxml`。默认读取 Windows 的微软雅黑，其他系统可通过 `CV_REGULAR` 与 `CV_BOLD` 指定支持中文的常规和粗体 TrueType 字体。
+
+发布前检查 `assets/resume/yu-wang.pdf` 的中文、行距和链接，将它和 `index.html` 一起提交。网页简历和浏览器打印均直接使用 HTML 正文。
 
 ## 发布到 GitHub Pages
 
@@ -24,7 +28,7 @@ https://2wangyu.github.io/
 3. 在仓库 Settings → Pages 中选择从默认分支根目录发布。
 4. 等待部署完成后访问 GitHub 提供的网址。
 
-发布前请在 `assets/js/data.js` 和 `index.html` 中替换示例项目、经历与联系方式。工具中心的文本、JSON、时间戳和密码处理均在访问者的浏览器本地完成。
+工具中心的文本、JSON、时间戳和密码处理均在访问者的浏览器本地完成。
 
 ## 每日学习记录
 

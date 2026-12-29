@@ -1,44 +1,172 @@
-import { BLOG_POSTS } from "./blog-data.js?v=soda4";
+import { BLOG_POSTS, isArticlePage } from "./blog-data.js?v=soda4";
 import { loadLocalPosts, mergePosts } from "./blog-store.js?v=1214f";
-import { renderTimeline } from "./blog.js?v=soda4";
 
-const latest = document.querySelector("#latest-blog");
-renderTimeline(latest, mergePosts(BLOG_POSTS, loadLocalPosts()));
-document.querySelector("#print").addEventListener("click", () => window.print());
-const links = [...document.querySelectorAll(".bar nav a")];
-const sections = links.map(link => document.querySelector(link.hash));
-function highlight() {
-  const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-  const current = bottom ? sections.length-1 : sections.findLastIndex(s => s.getBoundingClientRect().top <= 140);
-  links.forEach((link,i) => {
-    if (i === current) link.setAttribute("aria-current","location");
-    else link.removeAttribute("aria-current");
+// A short title list on the home page, full cards and search in the archive.
+function listNotes() {
+  let local = [];
+  try {
+    local = loadLocalPosts().filter(post => post?.slug && post.title && post.date);
+  } catch {
+    // Some private browsing settings block access to localStorage altogether.
+  }
+  const posts = mergePosts(BLOG_POSTS, local);
+  const rows = posts.map(post => {
+    const external = /^https?:/.test(post.url ?? "");
+    const row = document.createElement("a");
+    row.className = "post-line";
+    row.href = external || isArticlePage(post.url)
+      ? post.url
+      : "blog-post.html?id=" + encodeURIComponent(post.slug);
+
+    const date = document.createElement("time");
+    date.dateTime = post.date;
+    date.textContent = String(post.date).replaceAll("-", ".");
+    const heading = document.createElement("h3");
+    heading.textContent = post.title;
+    if (external) {
+      row.target = "_blank";
+      row.rel = "noreferrer";
+      const source = document.createElement("span");
+      source.className = "source";
+      source.textContent = new URL(row.href).hostname === "juejin.cn" ? "掘金 ↗" : "站外 ↗";
+      heading.append(source);
+    }
+    row.append(date, heading);
+    return row;
+  });
+  document.querySelector("#latest-blog").replaceChildren(...rows);
+}
+
+export function visibleSection(sections, barBottom, atEnd, hash) {
+  const chosen = sections.findIndex(section => "#" + section.id === hash);
+  if (atEnd) {
+    // The blog and contact anchors can share the same final scroll position.
+    if (chosen >= 0 && sections[chosen].top >= barBottom - 2) return chosen;
+    return sections.length - 1;
+  }
+  let current = -1;
+  sections.forEach(({ top }, i) => {
+    if (top <= barBottom + 28) current = i;
+  });
+  return current;
+}
+
+function trackReading() {
+  const bar = document.querySelector(".bar");
+  const links = Array.from(bar.querySelectorAll("nav a"));
+  const sections = links.map(link => document.querySelector(link.hash));
+  let queued = false;
+  function update() {
+    queued = false;
+    const barBottom = bar.getBoundingClientRect().bottom;
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    const positions = sections.map(section => ({ id: section.id, top: section.getBoundingClientRect().top }));
+    const current = visibleSection(positions, barBottom, atEnd, location.hash);
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  function queue() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  }
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  window.addEventListener("hashchange", queue);
+  window.addEventListener("pageshow", queue);
+  update();
+}
+
+function initFilm() {
+  const video = document.querySelector("#demo-film");
+  const play = document.querySelector(".demo-play");
+  const message = document.querySelector(".demo-message");
+  function fallback() {
+    play.hidden = true;
+    video.controls = true;
+    message.hidden = false;
+  }
+
+  if (video.error) return fallback();
+  // With scripting disabled the native player is still usable.
+  video.controls = false;
+  play.hidden = false;
+  play.addEventListener("click", async () => {
+    play.hidden = true;
+    video.controls = true;
+    video.focus({ preventScroll: true });
+    const bounds = video.getBoundingClientRect();
+    const top = document.querySelector(".bar").getBoundingClientRect().bottom;
+    if (bounds.top < top || bounds.bottom > innerHeight) {
+      video.scrollIntoView({ block: "nearest", behavior: "instant" });
+    }
+    try {
+      await video.play();
+    } catch (error) {
+      if (error.name !== "AbortError") fallback();
+    }
+  });
+  video.addEventListener("error", fallback);
+  video.addEventListener("playing", () => { message.hidden = true; });
+  window.addEventListener("pagehide", () => video.pause());
+  if ("IntersectionObserver" in window) {
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting && !video.paused && !document.pictureInPictureElement && !document.fullscreenElement) video.pause();
+    });
+    visibility.observe(video);
+  }
+}
+
+function initPrint() {
+  const button = document.querySelector("#print");
+  const tip = document.querySelector(".print-tip");
+  button.hidden = false;
+  window.addEventListener("beforeprint", () => { tip.hidden = true; });
+  button.addEventListener("click", () => {
+    try {
+      window.print();
+    } catch {
+      tip.hidden = false;
+    }
   });
 }
-let queued = false;
-function scheduleHighlight() {
-  if (queued) return;
-  queued = true;
-  requestAnimationFrame(() => { highlight(); queued = false; });
+
+let clearNotice;
+function copyAction(button, value, success) {
+  const notice = document.querySelector(".copy-notice");
+  button.hidden = false;
+  button.addEventListener("click", async () => {
+    clearTimeout(clearNotice);
+    notice.replaceChildren();
+    try {
+      await navigator.clipboard.writeText(value);
+      notice.textContent = success;
+      clearNotice = setTimeout(() => notice.replaceChildren(), 2200);
+    } catch {
+      const field = document.createElement("input");
+      field.readOnly = true;
+      field.value = value;
+      field.setAttribute("aria-label", "请手动复制");
+      const close = document.createElement("button");
+      close.type = "button";
+      close.textContent = "关闭";
+      const dismiss = () => { notice.replaceChildren(); button.focus(); };
+      close.addEventListener("click", dismiss);
+      field.addEventListener("keydown", event => { if (event.key === "Escape") dismiss(); });
+      notice.append("请手动复制", field, close);
+      field.focus();
+      field.select();
+    }
+  });
 }
-window.addEventListener("scroll", scheduleHighlight, { passive: true });
-window.addEventListener("resize", scheduleHighlight);
-const copy = document.querySelector("#copy");
-let resetLabel;
-copy.addEventListener("click", async () => {
-  const email = document.querySelector('#contact a[href^="mailto:"]');
-  clearTimeout(resetLabel);
-  try {
-    await navigator.clipboard.writeText(email.getAttribute("href").slice(7));
-    copy.textContent = "邮箱已复制";
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents(email);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    copy.textContent = "请手动复制";
-  }
-  resetLabel = setTimeout(() => { copy.textContent = "复制邮箱"; }, 2500);
-});
-highlight();
+
+if (typeof document !== "undefined") {
+  initFilm();
+  initPrint();
+  copyAction(document.querySelector("#copy"), document.querySelector(".email-line a").getAttribute("href").slice(7), "邮箱已复制");
+  copyAction(document.querySelector("#share"), new URL("./#resume", location.href).href, "简历链接已复制");
+  listNotes();
+  trackReading();
+}
