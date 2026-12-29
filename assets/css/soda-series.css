@@ -45,7 +45,13 @@ html {scroll-padding-top:90px;scroll-behavior:auto}
 .hub figcaption {margin-top:15px;min-height:32px;line-height:1.6;font-size:15px}
 #from-time {color:var(--pine);white-space:nowrap}
 .film-meta {gap:12px}
-#film-status:not(:empty) {margin-top:8px;color:var(--pine);font-size:14px}
+.film-screen {position:relative;align-self:center;min-width:0}
+#film-status:not(:empty) {position:absolute;top:10px;left:10px;max-width:calc(100% - 20px);padding:6px 10px;border-radius:7px;background:#0b302bec;color:#fff;font-size:14px;line-height:1.5;pointer-events:none}
+#film-status a {color:#fff;text-decoration:underline;pointer-events:auto}
+@media(prefers-reduced-motion:no-preference) {
+  #film-status:not(:empty) {animation:film-notice .15s .28s both}
+  @keyframes film-notice {from {opacity:0} to {opacity:1}}
+}
 .scope,.entry-body .fine,.entry-body figcaption,.reference,.related p {font-size:14px;line-height:1.8;color:var(--soft)}
 .scope {margin-top:6px;max-width:63em}
 .series-head {margin:46px 0 16px}

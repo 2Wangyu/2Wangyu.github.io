@@ -7,7 +7,7 @@
 <meta name="description" content="一段 67 秒的双臂灵巧手实拍，六篇真机研发手记。从抓瓶、挂钩撬盖到递出汽水，结合 214 条调试记录看失败发生在哪一步。">
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="assets/css/portfolio.css?v=1214f">
-<link rel="stylesheet" href="assets/css/soda-series.css?v=1229e">
+<link rel="stylesheet" href="assets/css/soda-series.css?v=1229f">
 </head>
 <body id="top">
 <a href="#article" class="skip">跳到正文</a>
@@ -26,7 +26,10 @@
   <p class="lead-in">第 53 秒，红色瓶盖掉了。我翻了 214 条调试记录，33 次通过开盖检查，<a href="soda-handover.html#results">其中 27 次又在交接阶段报错</a>。</p>
   <figure id="film" aria-label="真机演示">
     <div class="player">
-      <video controls playsinline muted preload="metadata" width="1280" height="720" aria-label="双臂灵巧手开汽水实拍" aria-describedby="film-note" src="assets/soda/demo.mp4" poster="assets/soda/39.jpg"><a href="assets/soda/demo.mp4">打开录像</a></video>
+      <div class="film-screen">
+        <video controls playsinline muted preload="metadata" width="1280" height="720" aria-label="双臂灵巧手开汽水实拍" aria-describedby="film-note" src="assets/soda/demo.mp4" poster="assets/soda/39.jpg"><a href="assets/soda/demo.mp4">打开录像</a></video>
+        <div role="status" id="film-status" aria-atomic="true"></div>
+      </div>
       <div class="chapters" role="group" aria-label="选择播放时间">
         <div class="chapter-label"><b>现场实拍</b><span id="rate"></span><span>约 67 秒 · 无声</span></div>
         <div class="cues">
@@ -45,7 +48,6 @@
       <div class="film-meta"><span id="from-time">实拍导读</span><span id="play-note">画面右侧是机器人的左手。点 00:52，用四分之一速看瓶盖脱落。</span></div>
       <a class="return-read" href="soda-grasp.html">读第 01 篇 · 抓瓶 →</a>
     </figcaption>
-    <div role="status" id="film-status"></div>
   </figure>
   <p class="scope" id="film-note">开拍时，右手已经拿着人递给它的开瓶器。镜头拍到左手递出汽水，没拍到对方接瓶。下文的故障来自不同日期的调试日志。</p>
   <div class="series-head" id="series"><h2>六篇研发手记</h2><span>按研发日期排列</span></div>
@@ -91,5 +93,5 @@
   <div class="back"><a href="blog.html">← 全部文章</a><a href="#top">回到顶部 ↑</a></div>
 </article>
 </main>
-<script src="assets/js/soda-video.js?v=1229e" defer></script>
+<script src="assets/js/soda-video.js?v=1229f" defer></script>
 </body></html>

@@ -13,7 +13,7 @@
   const origin = chapters[Number(url.searchParams.get('from')) - 1];
   const original = video.src;
   let selection = 0;
-  let objectUrl, fetching, slowRate;
+  let objectUrl, transfer, slowRate, waiting;
   let started = false;
   let last = null;
   const clock = n => [Math.floor(n / 60), Math.floor(n % 60)].map(x => String(x).padStart(2, '0')).join(':');
@@ -68,17 +68,56 @@
     });
   }
 
-  async function seekableSource() {
-    if (!fetching) {
-      fetching = fetch(original).then(response => {
-        if (!response.ok) throw Error('Video unavailable');
-        return response.blob();
-      }).then(blob => URL.createObjectURL(blob)).catch(error => {
-        fetching = undefined;
-        throw error;
-      });
+  // A separate cache key keeps this whole-file request independent of stalled byte ranges.
+  // Normal playback, including brief seeks, never needs a second download.
+  function completeFilm() {
+    if (transfer) return transfer.promise;
+    const source = new URL(original);
+    source.searchParams.set('full', '1');
+    const controller = new AbortController();
+    const promise = fetch(source.href, {signal: controller.signal}).then(response => {
+      if (response.status !== 200) throw Error('Incomplete video');
+      return response.blob();
+    });
+    transfer = {promise, controller};
+    return promise;
+  }
+
+  function clearWait() {
+    clearTimeout(waiting?.timer);
+    waiting = undefined;
+    if (transfer) {
+      transfer.controller.abort();
+      transfer = undefined;
     }
-    return fetching;
+    status.textContent = '';
+  }
+
+  function buffer(t) {
+    clearWait();
+    const request = {t, selection};
+    waiting = request;
+    status.textContent = '正在缓冲 ' + clock(t) + '…';
+    if (objectUrl || navigator.connection?.saveData) return;
+    request.timer = setTimeout(async () => {
+      if (waiting !== request || request.selection !== selection) return;
+      status.textContent = '正在加载 ' + clock(t) + '，同时尝试备用播放…';
+      try {
+        const blob = await completeFilm();
+        if (waiting !== request || request.selection !== selection) return;
+        // The native player may have recovered or the viewer may have scrubbed elsewhere.
+        if (video.readyState && (video.paused || Math.abs(video.currentTime - t) > 0.25)) return;
+        await playAt(t, false, blob);
+      } catch {
+        if (waiting === request) status.textContent = '网络较慢，正在等待 ' + clock(t) + '，也可以重新点选片段。';
+      }
+    }, 3000);
+  }
+
+  function confirmPlayback() {
+    if (video.paused || video.seeking || video.readyState < 3) return;
+    clearWait();
+    paint();
   }
 
   function showPlayer() {
@@ -89,24 +128,27 @@
     }
   }
 
-  async function playAt(t, manual) {
+  async function playAt(t, manual, blob) {
     const id = ++selection;
     if (manual) showPlayer();
-    status.textContent = '正在定位到 ' + clock(t) + '…';
     try {
+      if (blob) {
+        objectUrl = URL.createObjectURL(blob);
+        video.src = objectUrl;
+      }
+      buffer(t);
       await metadata();
       if (id !== selection) return;
       if (t >= video.duration) {
+        clearWait();
         status.textContent = '时间超出录像长度，请重新选一段。';
         return;
       }
       if (t > 0 && !objectUrl && (!video.seekable.length || video.seekable.end(0) < t)) {
-        const src = await seekableSource();
-        if (id !== selection) return;
-        objectUrl = src;
-        video.src = src;
-        await metadata();
-        if (id !== selection) return;
+        clearTimeout(waiting?.timer);
+        const full = await completeFilm();
+        if (id === selection) return playAt(t, false, full);
+        return;
       }
       restoreRate();
       video.currentTime = t;
@@ -118,9 +160,11 @@
       last = null;
       paint();
       await video.play();
-      if (id === selection) status.textContent = '';
+      if (id === selection) confirmPlayback();
     } catch (error) {
       if (id !== selection) return;
+      clearWait();
+      if (error.name === 'AbortError') return;
       status.textContent = error.name === 'NotAllowedError'
         ? '已定位到 ' + clock(t) + '，请按播放器上的播放键。'
         : '片段暂时无法播放，请重试或打开原片。';
@@ -138,13 +182,25 @@
   video.addEventListener('seeked', paint);
   video.addEventListener('play', () => {
     started = true;
-    status.textContent = '';
     paint();
+  });
+  // 'play' indicates intent. Only 'playing' confirms that frames are arriving.
+  video.addEventListener('playing', confirmPlayback);
+  video.addEventListener('waiting', () => {
+    if (!video.paused && !waiting) buffer(video.currentTime);
+  });
+  video.addEventListener('seeking', () => {
+    if (waiting && !video.paused && Math.abs(video.currentTime - waiting.t) > 0.25) buffer(video.currentTime);
+  });
+  video.addEventListener('pause', () => {
+    if (video.paused && video.readyState && !video.error && waiting) clearWait();
   });
   for (const button of cues) {
     button.addEventListener('click', () => playAt(Number(button.dataset.at), true));
   }
   window.addEventListener('pagehide', event => {
+    ++selection;
+    clearWait();
     if (!event.persisted && objectUrl) URL.revokeObjectURL(objectUrl);
   });
   const time = url.searchParams.get('t');
