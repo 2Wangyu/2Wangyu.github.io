@@ -1,0 +1,82 @@
+/* Only used on the Pick Mastery project overview. */
+.main-project .intro strong { color:var(--forest); font-weight:650 }
+.main-project .intro strong:last-child,
+.main-project .actions .alt { color:var(--brass) }
+.main-project .actions .alt { border-color:#b68e6b }
+.main-project .actions .alt:hover { background:#f8f1e6 }
+.main-project .pm-meta a + a { margin-left:5px }
+.main-project .jump { gap:0 clamp(12px,1.7vw,22px); margin-top:9px }
+.main-project .ochre .jump a,.main-project .ochre h3 a span { color:var(--brass) }
+.main-project .jump a { font-size:14px }
+.main-project .results-box strong { display:block; margin-top:6px; text-wrap:balance }
+.main-project .units { white-space:nowrap }
+.main-project .pm-meta a { display:inline-flex; align-items:center; min-height:40px }
+.main-project .outcomes li { grid-template-columns:5.35em minmax(0,1fr) }
+.main-project .ochre .outcomes li { grid-template-columns:3.5em minmax(0,1fr) }
+.case-study,.findings { padding-block:clamp(34px,4vw,54px); border-top:1px solid var(--line) }
+.case-study h2,.findings h2 { font-size:clamp(26px,2.55vw,34px); letter-spacing:-.028em; line-height:1.43; text-wrap:balance }
+.case-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(40px,6.4vw,84px); margin-top:30px }
+.case-pair section { min-width:0; display:flex; flex-direction:column }
+.case-pair h3 { font-size:clamp(20px,1.85vw,24px); line-height:1.5; margin:9px 0 18px; letter-spacing:-.02em }
+.case-pair p { flex-grow:1 }
+.case-readout { width:100%; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:15px 0; margin-bottom:18px; border-block:1px solid var(--line); font-variant-numeric:tabular-nums }
+.case-readout div { display:grid; justify-items:center; gap:5px }
+.case-readout small { color:var(--soft); font-size:14px }
+.case-readout span { color:var(--quiet); font-size:24px }
+.case-readout b { display:flex; align-items:baseline; gap:4px; font-size:clamp(24px,2.7vw,34px); height:42px; line-height:42px; color:var(--forest); font-weight:630; letter-spacing:-.02em }
+.case-readout em { font-size:14px; font-weight:500; letter-spacing:0; font-style:normal }
+.ochre .case-readout b { width:42px; display:block; background:#ffdf9e; color:#4e3517; text-align:center; border-radius:6px; font-size:24px; box-shadow:inset 0 0 0 1px #e6c27a,0 2px 0 #bd9454 }
+.findings { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.68fr); gap:5% }
+.findings p+p { margin-top:14px }
+.rerun-chart { margin:21px 0 8px; font-size:15px; font-variant-numeric:tabular-nums }
+.rerun-chart figcaption { color:var(--soft); font-size:14px; margin-bottom:10px }
+.rerun-chart ol { padding:0; list-style:none }
+.rerun-chart li { display:grid; grid-template-columns:6.4em minmax(0,1fr) 4.5em; align-items:center; gap:12px; padding-block:7px }
+.rerun-chart b { color:var(--forest); text-align:right; font-weight:670 }
+.rerun-chart meter { appearance:none; display:block; width:100%; height:9px; border:0; border-radius:2px; background:#dce7e1; overflow:hidden }
+.rerun-chart meter::-webkit-meter-bar { height:9px; background:#dce7e1; border:0; border-radius:0 }
+.rerun-chart meter::-webkit-meter-optimum-value { background:#23755f }
+.rerun-chart meter::-moz-meter-bar { background:#23755f }
+.read-order { display:inline-flex; align-items:center; min-height:44px; margin:2px 0 12px; font-size:15px; font-weight:620 }
+.paired-trial { margin-top:23px; border-block:1px solid var(--line); font-size:15px }
+.paired-trial summary { cursor:pointer; padding:14px 0; color:var(--pine); font-size:16px; font-weight:630; line-height:1.6 }
+.paired-trial summary span { color:var(--soft); margin-left:12px; display:inline-block; font-size:14px; font-weight:450 }
+.paired-trial > a { display:inline-flex; align-items:center; min-height:44px; margin:6px 0 9px; font-weight:600 }
+@media (max-width:1000px) {
+  .case-pair { gap:36px }
+  .findings { grid-template-columns:minmax(0,.88fr) minmax(0,1.44fr) }
+}
+@media (max-width:850px) {
+  .case-pair,.findings { grid-template-columns:minmax(0,1fr); gap:20px }
+  .case-pair { margin-top:22px }
+  .rerun-chart { max-width:520px }
+  .read-order { margin-bottom:0 }
+  .case-pair section + section { border-top:1px solid var(--line); padding-top:24px }
+  .case-study,.findings { padding-block:30px }
+  .main-project .jump { margin-top:5px; column-gap:16px }
+  .case-readout { padding:13px 0; margin-bottom:13px }
+}
+@media (max-width:680px) {
+  .case-study h2,.findings h2 { font-size:clamp(23px,6vw,27px) }
+  .case-pair h3 { margin:7px 0 14px }
+  .main-project .pm-meta { gap:6px 8px }
+  .main-project .pm-meta a + a { margin-left:0 }
+  .paired-trial summary span { display:block; margin:3px 0 0 1.25em }
+}
+@media (max-width:400px) {
+  .main-project .jump { column-gap:12px }
+  .main-project .pm-meta { column-gap:6px }
+  .main-project .pm-meta,.main-project .pm-meta time { font-size:13px }
+  .main-project .actions { gap:10px }
+  .main-project .actions a { padding-inline:13px; gap:8px }
+  .case-readout small { font-size:13px }
+  .rerun-chart { font-size:14px }
+  .rerun-chart li { gap:8px }
+}
+@media print {
+  .case-study,.findings { padding-block:16px }
+  .case-pair { display:block }
+  .case-pair section,.findings { break-inside:avoid }
+  .case-pair section+section { margin-top:16px }
+  .paired-trial:not([open]) { display:none }
+}

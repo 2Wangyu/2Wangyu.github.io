@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f9faf7">
   <title>Pick Mastery 机械臂拼板的两条路线 · 余旺</title>
-  <meta name="description" content="Pick Mastery 拼板的两条路线。PPO 十篇记录仿真纠偏与算法适配，真机尚未部署。RUA 八篇记录旧件单件入槽、现场预检与新版装配程序，暂无整板真机验收记录。">
+  <meta name="description" content="同一块 18 件拼板，我用 PPO 训练手腕在槽口微调，用 RUA 做选件与抓放复核。以 14 号“身”为例，对照仿真十板、真机旧件记录和新版尚未验证的部分。">
   <link rel="canonical" href="https://2wangyu.github.io/pick-mastery.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Pick Mastery 机械臂拼板的两条路线">
-  <meta property="og:description" content="Pick Mastery 拼板的两条路线。PPO 十篇记录仿真纠偏与算法适配，真机尚未部署。RUA 八篇记录旧件单件入槽、现场预检与新版装配程序，暂无整板真机验收记录。">
+  <meta property="og:description" content="同一块 18 件拼板，我用 PPO 训练手腕在槽口微调，用 RUA 做选件与抓放复核。以 14 号“身”为例，对照仿真十板、真机旧件记录和新版尚未验证的部分。">
   <meta property="og:url" content="https://2wangyu.github.io/pick-mastery.html">
   <meta property="og:image" content="https://2wangyu.github.io/assets/pick-v1/overview.jpg">
   <meta property="og:image:alt" content="PPO 路线的 MuJoCo 拼板仿真画面">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
   <link rel="stylesheet" href="assets/css/pick-routes.css?v=ruareview1230">
+  <link rel="stylesheet" href="assets/css/pick-overview.css?v=routes1">
   <script defer src="assets/js/pick-routes.js?v=pickrua1"></script>
 </head>
 <body id="top">
@@ -31,13 +32,13 @@
     <div class="intro">
       <div class="pm-trail"><a href="index.html#work">机器人项目</a><span>/</span>CR5 机械臂与 P3 灵巧手</div>
       <h1>Pick Mastery <span>机械臂拼板的两条路线</span></h1>
-      <p>我想让机械臂带着灵巧手，把桌上散放的 18 个零件拼回板里。哪怕手腕到了槽口，只要字牌在指间转了一点，落下去时就可能压住槽沿。</p>
-      <p>我把入槽前最后一点偏差交给 <strong>PPO</strong> 在仿真里练。做 <strong>RUA</strong> 时，我把视线往前挪，从桌上选哪件开始，一路查到松手以后，字牌有没有留在自己的槽里。</p>
+      <p>我想让机械臂把桌上散着的 18 个零件拼回板里。14 号槽要放“身”。拿对了字，在手里转偏一点，落下去就可能压住槽沿。要是拿成了“心”，两块字牌外框一样大，照样放得进去。</p>
+      <p>位置偏了，调一调手腕还有机会。拿错了字，调得再准也没用。所以同一个任务，我做了两套方案。用 <strong>PPO 在仿真里学入槽纠偏</strong>，用 <strong>RUA 看图选件、复核抓放</strong>。两套方案各自运行。</p>
       <div class="actions">
         <a class="solid" href="pick-mastery-v1.html">PPO · 10 篇 <span>→</span></a>
         <a class="alt" href="pick-mastery-rua.html">RUA · 8 篇 <span>→</span></a>
       </div>
-      <div class="pm-meta">余旺<span>·</span><time datetime="2026-12-30">2026.12.30</time><span>·</span><a href="#story">先看实验进度 ↓</a></div>
+      <div class="pm-meta">余旺<span>·</span><time datetime="2026-12-30">2026.12.30</time><span>·</span><a href="#results">验证进度 ↓</a><a href="#shen">案例对照 ↓</a></div>
     </div>
     <figure class="board" data-scope="all" aria-label="按编号查看拼板范围">
   <div class="board-art" id="pieces">
@@ -53,60 +54,100 @@
     <button type="button" data-mode="legacy" aria-pressed="false" aria-controls="pieces scope-notes">旧件 2 例</button>
   </div>
   <div id="scope-notes" aria-live="polite" aria-atomic="true">
-    <p data-note="all">两枚大字母、十二枚小字母和四块汉字，合起来是 PPO 仿真逐板验收的 18 件。</p>
-    <p data-note="first">RUA 蓝黄等高件的首阶段只选大 M、大 R 和四块汉字。亮起的 6 件可以参与选件，入槽结果要另看验收记录。</p>
-    <p data-note="legacy">04 小 S 和 06 小 E 各有一次真机入槽记录。两件都用的是旧版零件，都不在新版首阶段的候选里。</p>
+    <p data-note="all">大字母 2 件、小字母 12 件、汉字 4 件。两条路线共用这套编号，PPO 在仿真里按 18 件整板验收。</p>
+    <p data-note="first">RUA 新版先从大 M、大 R 和四块汉字里挑。这 6 件是允许选择的范围，逐件入槽后还要验收。</p>
+    <p data-note="legacy">04 小 S 和 06 小 E 各有一次旧版真机入槽记录。切回首阶段可看到，两件都在新版候选范围之外。</p>
   </div>
 </figure>
   </header>
   <div id="story">
     <section class="sides" aria-labelledby="results">
-      <h2 id="results">两条路线的验证进度</h2>
+      <h2 id="results">两条路线的做法和验证进度</h2>
       <div class="parallel">
         <section id="ppo" aria-label="PPO 仿真结果">
-          <div class="section-tag">PPO <span>仿真与算法适配</span></div>
-          <h3><a href="pick-mastery-v1.html">让手里的零件对准槽口 <span>↗</span></a></h3>
-          <p>我在 MuJoCo 里先练抓稳一个大 M，再把 18 件放到同一张桌上。搬到槽口时，腕部相机在悬停和下降后各看一次。PPO 只修正平面位置和转角，路径、下降深度和松手由程序安排。</p>
+          <div class="section-tag">PPO <span>强化学习 · 入槽纠偏</span></div>
+          <h3><a href="pick-mastery-v1.html">在槽口给手腕两次调整机会 <span>↗</span></a></h3>
+          <p>我先用程序选件、挑抓法、规划路径。拿稳后，腕部相机在槽口上方看一次，下降后再看一次。只有观测有效、满足纠偏条件，才调用 PPO 算出左右、前后和转角的修正量。下探和松手仍由程序控制。</p>
           <div class="results-box">
             <p class="label">P3 联动模型 · 同一批十板仿真复测</p>
             <ol class="outcomes">
-              <li><b>10/10 板</b>退手后每板 18 件全部落稳</li>
-              <li><b>2/10 板</b>同时通过位姿和双相机严检</li>
+              <li><b>10/10 板</b><span>退手后每板 18 件全部落稳</span></li>
+              <li><b>2/10 板</b><span>同批通过位姿和双相机严检</span></li>
             </ol>
-            <p>沿用 V1 首测的十个布局。V1 严检通过 9 板，P3 只有第 5、8 板过了同一套严检。<strong>v1.1.0 算法适配层已完成，真机尚未部署。</strong></p>
+            <p>V1 首测有 9/10 板通过严检。沿用十个布局和原来的 PPO 权重，换成 P3 联动模型复测，只有第 5、8 板通过同一套严检。<strong>v1.1.0 算法适配层已完成，真机尚未部署。</strong></p>
           </div>
-          <div class="jump"><a href="pick-mastery-09-dynamics.html#criteria">十板判定表 ↗</a><a href="pick-mastery-10-adapter.html#deployment">适配范围 ↗</a></div>
+          <div class="jump"><a href="pick-mastery-04-feedback.html#control">策略动作 ↗</a><a href="pick-mastery-09-dynamics.html#criteria">十板判定表 ↗</a><a href="pick-mastery-10-adapter.html#deployment">适配范围 ↗</a></div>
         </section>
-        <section class="ochre" id="rua" aria-label="RUA 单件记录">
-          <div class="section-tag">RUA <span>视觉决策与装配</span></div>
-          <h3><a href="pick-mastery-rua.html">看图选件，放完再验收 <span>↗</span></a></h3>
-          <p>我给 Codex 画面和候选表，让它选件、挑抓法。程序量位置、算路径、控制机械臂。放下汉字后先读字，等手退开，再用新画面检查原位和入槽深度。</p>
+        <section class="ochre" id="rua" aria-label="RUA 现场记录和验证范围">
+          <div class="section-tag">RUA <span>视觉决策 · 装配复核</span></div>
+          <h3><a href="pick-mastery-rua.html">选对件，抓稳后再搬运 <span>↗</span></a></h3>
+          <p>我让 Codex 看图，从筛过的候选里挑零件和抓法。试提后先看字牌有没有跟手离桌。要是它在指间滑了，程序重算落点和路径，Codex 复核方案。机械臂的动作都由程序下发。松手后先读字，退手再查入槽深度和稳定性。</p>
           <div class="results-box">
-            <p class="label">旧版零件 · 工程说明中的真机单件记录</p>
+            <p class="label">旧版零件 · 单件真机入槽记录</p>
             <ol class="outcomes">
               <li><b>小 E</b>一次入槽，模板取自第三次试提</li>
               <li><b>小 S</b>一次入槽，模板取自第一次试提</li>
             </ol>
-            <p>试提序号标明抓法的来源，完整尝试总数未记载。三轮现场预检用时 6.98–7.81 秒，未计抓取。<strong>新版首阶段有 6 件候选，暂无整板真机验收记录。</strong></p>
+            <p>试提序号只标明抓法的来源。记录里没有总尝试次数，旧件的成功也不能归给后来的 Codex 流程。另有三轮现场预检，用时 <span class="units">6.98–7.81 秒</span>，不含抓取。<strong>新版首阶段有 6 件候选，暂无整板真机验收记录。</strong></p>
           </div>
           <div class="jump"><a href="rua-03-grasp.html#old">旧件抓法 ↗</a><a href="rua-07-queue.html#field-time">预检计时 ↗</a><a href="rua-08-verification.html#result">整板验收 ↗</a></div>
         </section>
       </div>
     </section>
-    <section class="crossread" id="shen">
-      <div>
-        <div class="section-tag">14 <span>同一块“身”</span></div>
-        <h2>从手指松开那一刻看起</h2>
-        <p>P3 第一板的仿真记录里，从开始松开“身”到手腕抬起，隔了 1,140 毫秒。我在这里查手指有没有来得及松开。到了 RUA，我还要把手撤回观察位，看看少了手指的支撑，字牌能不能留在槽里。</p>
+    <section class="case-study" id="shen" aria-labelledby="shen-title">
+      <h2 id="shen-title">回到 14 号“身”</h2>
+      <div class="case-pair">
+        <section aria-labelledby="pose-title">
+          <div class="section-tag">PPO <span>第 7 板 · 仿真记录</span></div>
+          <h3 id="pose-title">字牌落稳了，位置仍然超差</h3>
+          <div class="case-readout" aria-hidden="true">
+            <div><small>腕部终检</small><b>1.063 <em>mm</em></b></div>
+            <span>＞</span>
+            <div><small>平面误差限值</small><b>0.95 <em>mm</em></b></div>
+          </div>
+          <p>这一板第 17 个放的是“身”。我查了日志，悬停时和下降后各调用了一次 PPO。手退开后，它一直留在槽里，最后也触了底。腕部相机量到的平面误差却有 <span class="units">1.063 毫米</span>，超过 <span class="units">0.95 毫米</span> 的限值。这一件落稳了，腕部终检没过。</p>
+          <div class="jump"><a href="pick-mastery-09-dynamics.html#result">查看 P3 复测 ↗</a><a href="pick-mastery-10-adapter.html#timing">第 1 板松手时序 ↗</a></div>
+        </section>
+        <section class="ochre" aria-labelledby="read-title">
+          <div class="section-tag">RUA <span>读字复核 · 离线用例</span></div>
+          <h3 id="read-title">外框对得上，字却读错了</h3>
+          <div class="case-readout" aria-hidden="true">
+            <div><small>目标字牌</small><b>身</b></div>
+            <span>≠</span>
+            <div><small>模拟回答</small><b>心</b></div>
+          </div>
+          <p>目标是“身”。我故意在模拟回答里填了“心”，其余检查全填通过。程序必须拦住这份回答。哪怕字牌就在槽中心，也得回到刚拍的图里重新认字。这里我测的是程序遇到错字时的处理，现场识字率还得另测。</p>
+          <div class="jump"><a href="rua-04-lift.html#follow">试提 ↗</a><a href="rua-05-alignment.html#offset">纠偏 ↗</a><a href="rua-06-codex.html#example">验字 ↗</a><a href="rua-08-verification.html#frames">退手验收 ↗</a></div>
+        </section>
       </div>
-      <div class="pairs">
-        <a href="pick-mastery-10-adapter.html#timing"><small>PPO · 10</small><span>对着控制记录看“身”的松手时序</span><span>↗</span></a>
-        <a href="rua-04-lift.html#follow"><small>RUA · 04</small><span>看底边，确认它跟着手离了桌</span><span>↗</span></a>
-        <a href="rua-08-verification.html#frames"><small>RUA · 08</small><span>退手后，至少用三帧画面查入槽</span><span>↗</span></a>
+    </section>
+    <section class="findings" id="conclusion" aria-labelledby="takeaways">
+      <div>
+        <h2 id="takeaways">纠偏之外，顺序也很重要</h2>
+        <figure class="rerun-chart">
+          <figcaption>P3 仿真 · 同一套 PPO，整板落稳数</figcaption>
+          <ol>
+            <li><span>原松手开度</span><meter value="1" max="10" aria-hidden="true"></meter><b>1/10 板</b></li>
+            <li><span>字牌分段松手</span><meter value="5" max="10" aria-hidden="true"></meter><b>5/10 板</b></li>
+            <li><span>再给小 R 留位</span><meter value="10" max="10" aria-hidden="true"></meter><b>10/10 板</b></li>
+          </ol>
+        </figure>
+        <a class="read-order" href="pick-mastery-09-dynamics.html#order">看两个小 R 的放置顺序 ↗</a>
+      </div>
+      <div>
+        <p>放完字牌，拇指原地张开容易扫到旁边的字母。我让手指先张开一半，等手腕退出再全开。还有五板卡在最后一件小 R。把抓法叠到板框上才看清，拇指要借用隔壁字牌上方的空间。我改成左边的小 R 先于“心”，右边的小 R 先于“智”。同样十个布局，这次才全部落稳。</p>
+        <p>这三组仿真用的 PPO 权重没变。从 1 板到 10 板，我改的是程序里的松手动作和摆放顺序。到了 RUA，我把选下一件、判断能否继续交给看图的模型，位置偏了就由程序按测量值修正。</p>
+        <p><strong>两条路线目前各自验证。</strong>PPO 按仿真布局逐板计分，RUA 的真机入槽记录只到旧版单件，两边不能直接比较成功率。我还没有把 RUA 选件和 PPO 纠偏接起来做整板真机验收。</p>
+        <details class="paired-trial" id="paired">
+          <summary>我单独做过的纠偏对照 <span>早期 G 版 · 127 件</span></summary>
+          <p>早期的 180 件里，有 127 件能用同一抓法做配对仿真。常规条件下，三组都通过 126 件，旧程序没有触发纠偏。给各组加上相同的跟踪偏差（平移 2 毫米，转角 ±3°），关掉纠偏只通过 2 件，直接按测量值补偿和用 PPO 各通过 122 件。</p>
+          <p>在这组偏差下，纠偏有用。单看通过数，PPO 和直接补偿打平。两边共同通过 121 件，各自又多过了不同的 1 件。这里的直接补偿只按测量值反向调整，RUA 没参加这次实验。</p>
+          <a href="pick-mastery-04-feedback.html#comparison">读单件对照和常规条件下的结果 ↗</a>
+        </details>
       </div>
     </section>
     <aside class="limits">
-      <strong>阅读说明</strong><p>两条路线共用一套拼板编号。PPO 的视频和整板成绩来自仿真。RUA 依据 2026 年 12 月 28 日的工程说明和代码整理，配图为示意。旧件单次入槽和仿真整板通过的对象、环境都不同，不能直接比较成功率。</p>
+      <strong>记录来源</strong><p>PPO 取自 MuJoCo 仿真存档与算法适配记录。RUA 按 2026 年 12 月 28 日的代码和工程说明整理。旧版单件入槽有文字记录，未附原始录像和完整验收文件。</p>
     </aside>
   </div>
 </article>
