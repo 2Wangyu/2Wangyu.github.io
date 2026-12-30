@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f9faf7">
   <title>PPO Sim-to-Real 01 · 在 MuJoCo 里搭起拼装台，从抓稳一个大 M 开始 · 余旺</title>
-  <meta name="description" content="我把拼板、手和 18 件零件放进同一个场景，先用三秒悬停检查双指接触，再让整桌零件都能被碰动。">
+  <meta name="description" content="同一块大 M，同样的 100 对手指偏差。开关 PPO 都能悬停三秒，我又量了量零件最后偏出去多远。">
   <link rel="canonical" href="https://2wangyu.github.io/pick-mastery-01-scene.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="PPO Sim-to-Real 01 · 在 MuJoCo 里搭起拼装台，从抓稳一个大 M 开始">
-  <meta property="og:description" content="我把拼板、手和 18 件零件放进同一个场景，先用三秒悬停检查双指接触，再让整桌零件都能被碰动。">
+  <meta property="og:description" content="同一块大 M，同样的 100 对手指偏差。开关 PPO 都能悬停三秒，我又量了量零件最后偏出去多远。">
   <meta property="og:url" content="https://2wangyu.github.io/pick-mastery-01-scene.html">
   <meta property="og:image" content="https://2wangyu.github.io/assets/pick-v1/lift.jpg">
   <meta property="og:image:alt" content="早期仿真，拇指和食指把蓝色大 M 提到桌面上方">
@@ -17,8 +17,8 @@
   <link rel="next" href="pick-mastery-02-vision.html">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
-  <link rel="stylesheet" href="assets/css/pick-mastery.css?v=ppo1230d">
-  <script defer src="assets/js/pick-mastery.js?v=ppo1230d"></script>
+  <link rel="stylesheet" href="assets/css/pick-mastery.css?v=ppos1230a">
+  <script defer src="assets/js/pick-mastery.js?v=ppos1230a"></script>
 </head>
 <body id="top">
 <a class="skip" href="#story">跳到正文</a>
@@ -62,38 +62,38 @@
     <div class="story" id="story">
       <section id="scene">
         <h2>先把桌上能动的东西分清楚</h2>
-        <p>整套任务叫 Pick Mastery。桌上有一块白色拼板，两个大字母 M、R，十二个小字母拼成 MASTERY ROBOT，下面还有“身心智能”四块字牌。我的目标是让 CR5 机械臂从零位出发，带着 P3 右手自己找齐这 18 件，逐一放进槽里，检查完再回零。</p>
-        <p>我从已有的机械臂、灵巧手和零件模型搭起 MuJoCo 场景。这个仿真器负责算接触和运动。手指碰到字母以后，字母能被夹起，也能被推倒、滑走。板上的槽也得有侧壁和底面，落下去才会有卡边和触底的区别。</p>
-        <p>摆放时我把槽壁、槽底和板面放在同一个坐标系里。整块板向右挪 5 毫米，所有槽位跟着一起挪。任务里我习惯用毫米，写进仿真位置时要换成米，这 5 毫米写进去就是 0.005。桌上每个散件各有自己的位置和朝向。</p>
-        <p>最早的单件环境只让大 M 自由运动，另外 17 件固定，便于反复试同一个动作。到了整板执行时，我把 18 件都放开。手背蹭着旁边的 R，下一次再去夹它，位置就已经变了。</p>
+        <p>我想让 CR5 机械臂带着 P3 右手，从零位出发，把桌上的字拼进白板，最后再回零。板上一共 18 个槽。大 M、大 R 各占一个，MASTERY 和 ROBOT 拆成十二个小字母，下面还有“身、心、智、能”四块方牌。</p>
+        <p>我先把已有的机械臂、手和零件模型装进 MuJoCo。这是个物理仿真器，手指往里收，字母可能被夹起来，也可能被挤走。白板上的槽得有侧壁和底面，才能分清零件是卡在边上，还是已经落到底。</p>
+        <p>搭场景时我先做了件小事，把板面、槽壁和槽底都挂在同一块板上。板往右挪 5 毫米，18 个槽跟着一起走。位置写进仿真时用米，这 5 毫米就得写成 0.005。</p>
+        <p>第一轮我固定了另外 17 件，只放开大 M。后来跑整板才把 18 件全放开。手背蹭到旁边的 R，下一次再去夹它，它已经换了位置。</p>
       </section>
 
       <section id="grip">
         <h2>把一次抓取拆成能检查的动作</h2>
-        <p>零件高 38 毫米，早期整板版本里，我把抓取的参考点定在离桌面 32 毫米的位置。这就是后来记录里一直出现的 M32。真正碰到零件的位置还跟指腹形状、手腕方向有关。</p>
+        <p>零件高 38 毫米。后来做整板时，我把不同零件的抓取参考高度统一到离桌面 32 毫米。后面几篇里说的 M32 就是这套设定。真正碰到零件的地方还取决于指腹的形状和手腕的方向。</p>
         <figure class="photo">
       <a href="assets/pick-v1/early-check.jpg" aria-label="放大查看，早期 M32 仿真，蓝色大 M 悬在空拼板旁，后三根手指向外伸出"><img src="assets/pick-v1/early-check.jpg" alt="早期 M32 仿真，蓝色大 M 悬在空拼板旁，后三根手指向外伸出" width="960" height="540" loading="lazy"></a>
       <figcaption>单件抓取时，我只用拇指和食指。画面里剩下的三根手指，后来给整板规划添了不少麻烦。</figcaption>
     </figure>
-        <p>我先让控制器把手送到大 M 上方，下降、停稳，指尖从刚好碰到两侧再收紧一点，抬高 95 毫米。接下来三秒，MuJoCo 每隔 2 毫秒算一次。<strong>连续 1,500 步，两个指头都得碰着 M，零件高度都得在 85 毫米以上</strong>，全程还要避开不允许的接触。最后一帧抓着，中间脱手过，照样算失败。</p>
+        <p>我让手落到大 M 两侧，停稳，再收紧一点，抬高 95 毫米。接下来三秒，MuJoCo 每 2 毫秒算一步。连续 <strong>1,500 步</strong>，拇指和食指都得接触 M，零件高度得保持在 85 毫米及以上，全程不能有意外碰撞。哪怕只在中间松过一下，这一趟也算失败。</p>
       </section>
 
       <section id="first-policy">
         <h2>第一次给 PPO 的任务很小</h2>
-        <p>PPO 是近端策略优化，一种强化学习算法。我先写好动作和打分办法，策略在仿真里反复尝试。得分高的动作，下次遇到相似情况时更容易被选中。每次更新都限制变化幅度，尽量保留前面已经学会的部分。</p>
-        <p>这一次，手臂走的路线和抬升速度都固定。我把掌边相机里的蓝色区域和深度各压成 4 × 8 格，再加上动作进度、上次的修正和两路控制量，一共 69 个数。策略只调两根手指的闭合量，大约每 0.2 秒调一次。物体的真实高度和接触记录留给仿真器打分。</p>
-        <p>练了 4,600 步，我给两根手指的控制量加上小偏差。相同的 100 对偏差，先用原动作跑，再打开 PPO。</p>
+        <p>PPO 是近端策略优化，一种强化学习算法。我把抓取过程写成一个回合，让程序根据接触、高度和偏移打分。策略试过一批动作，再用分数更新下一批动作的选择。这里最方便的一件事，是我可以随时关掉策略，单看原来的动作能做到哪一步。</p>
+        <p>手臂的路线和抬升速度都固定。掌边相机里的蓝色区域和深度各压成 4 × 8 格，再加上动作进度、上次的两项修正和当前两路控制量，一共 69 个数。PPO 每隔约 0.2 秒给出两个修正量，只管拇指和食指收多紧。M 实际抬了多高、两指有没有碰着它，留给仿真器评分。</p>
+        <p>这里有两种步数。手悬停三秒，仿真器算了 1,500 步，PPO 只做约 15 次决定。我训练了 <strong>4,600 步</strong>，数的是策略的决定次数。测试时给两根手指的控制量各加一点偏差。同一对偏差先跑原动作，再开 PPO，总共比了 100 对。</p>
         <table><caption>固定位置的大 M · 单件悬停测试</caption><thead><tr><th scope="col">动作</th><th scope="col">悬停达标</th><th scope="col">结束时平均平面偏移</th></tr></thead><tbody>
         <tr><th scope="row">原动作</th><td>100/100</td><td>3.81 mm</td></tr>
         <tr><th scope="row">加入 PPO 微调</th><td>100/100</td><td>4.07 mm</td></tr>
         </tbody></table>
-        <p>两组都抓住了。再看 M 相对起点偏了多远，开了 PPO 那组平均还多偏了约四分之一毫米。这一轮我确认了抓取动作能跑通，没看到 PPO 在这项测试上带来提升。</p>
+        <p>两组都能稳稳捏住。逐对看末尾的位置，开了 PPO 有 11 次更接近起点，另 89 次偏得更远。平均多偏了约 0.26 毫米。在这个固定位置上，原动作就够用了。</p>
       </section>
 
       <section id="scatter">
         <h2>把大 M 挪开几毫米</h2>
         <p>我开始给零件加平移和旋转，连拼板也一起挪。最初一档只让单件在原位附近偏 2 毫米、转 3°，后来逐步放到各轴 15 毫米、转 15°，拼板也能平移 5 毫米。抽到重叠的摆法就整套重抽，免得排在后面的件总被迫给前面让位。</p>
-        <p>大 M 往旁边一挪，手还按原坐标往下落，调两根手指的松紧就晚了。我得在手伸出去以前先找到它。最初我只在手腕上装了一台模拟 D405，让它挪几个位置，分区去看这张桌子。</p>
+        <p>大 M 往旁边挪几毫米，手再沿原路线落下，调松紧已经晚了。我得在伸手之前先找准它。</p>
       </section>
       <div class="endnote">
         <p><strong>本篇记录</strong>　M32 单件训练与 100 对固定扰动测试。两组使用相同的手指偏差，影片展示一次抓取和悬停。</p>

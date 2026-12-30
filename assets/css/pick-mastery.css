@@ -398,3 +398,68 @@ footer.wrap { padding-block:14px }
   .phase header { position:static }
   .phase li { break-inside:avoid }
 }
+
+/* Two readings of the hand: snapshots of contact and timed controller phases. */
+.contact-trace,.release-trace {
+  padding:22px 24px;
+  background:#f0f3ed;
+  border-radius:14px;
+  --light-green:#73a395;
+}
+.contact-trace figcaption,.release-trace figcaption { margin:0; color:var(--soft); font-size:14px; line-height:1.65 }
+.contact-trace figcaption strong,.release-trace figcaption strong { display:block; font-size:18px; color:var(--ink); margin-bottom:3px }
+.contact-trace ol,.release-trace ol { list-style:none; padding:0; margin:18px 0 0; font-size:15px; line-height:1.6 }
+.contact-trace ol { display:grid; grid-template-columns:repeat(5,1fr) }
+.contact-trace li { display:grid; position:relative; justify-items:center; color:var(--pine) }
+.contact-trace li.miss { color:var(--copper) }
+.contact-trace li::before { content:""; position:absolute; inset:6px 0 auto; height:2px; background:#bdcdc4 }
+.contact-trace li:first-child::before { left:50% }
+.contact-trace li:last-child::before { right:50% }
+.contact-trace li::after { content:""; grid-row:1; width:14px; height:14px; border-radius:50%; margin:0 0 9px; background:currentColor; position:relative; box-shadow:0 0 0 4px #f0f3ed }
+.contact-trace .miss::after { border-radius:2px; transform:rotate(45deg) scale(.9) }
+.contact-trace li span,.release-trace li span { color:var(--ink) }
+.contact-trace time,.release-trace time { font-size:14px; color:var(--soft); letter-spacing:.01em }
+.contact-trace b { font-size:14px; font-weight:650; margin-top:4px }
+.board-audit tbody tr:hover { background:var(--wash) }
+.board-audit tr.kept { color:var(--pine) }
+.release-scale { display:grid; grid-template-columns:240fr 720fr 180fr 700fr 280fr; margin-top:20px; height:14px; overflow:hidden; border-radius:4px }
+.release-trace ol { margin-top:10px }
+.release-trace li { display:grid; align-items:baseline; column-gap:18px; grid-template-columns:max-content 1fr max-content; padding:8px 0 8px 22px; position:relative }
+.release-trace li + li { border-top:1px solid var(--line) }
+.release-trace li:last-child { padding-bottom:0 }
+.release-trace li::before { content:""; position:absolute; left:0; top:16px; width:10px; height:10px; border-radius:2px; background:var(--band) }
+.release-trace li b { font-weight:620; font-size:14px; white-space:nowrap }
+.release-scale span { background:var(--band) }
+.release-trace :is(li, .release-scale span):nth-child(1) { --band:var(--light-green) }
+.release-trace :is(li, .release-scale span):nth-child(2) { --band:var(--pine) }
+.release-trace :is(li, .release-scale span):nth-child(3) { --band:#c8a055 }
+.release-trace :is(li, .release-scale span):nth-child(4) { --band:var(--copper) }
+.release-trace :is(li, .release-scale span):nth-child(5) { --band:#45677d }
+@media (max-width:610px) {
+  .contact-trace,.release-trace { padding:17px 15px }
+  .contact-trace figcaption strong,.release-trace figcaption strong { font-size:17px }
+  .contact-trace ol { display:block; margin-top:12px }
+  .contact-trace li { grid-template-columns:12px 1fr 1fr 1.1fr; align-items:center; justify-items:start; gap:6px; padding:9px 0 }
+  .contact-trace li::before { inset:0 auto 0 5px; height:auto; width:2px }
+  .contact-trace li:first-child::before { left:5px; top:50% }
+  .contact-trace li:last-child::before { bottom:50% }
+  .contact-trace li::after { margin:0; width:12px; height:12px }
+  .contact-trace b { justify-self:end; margin:0 }
+  .contact-trace li span,.contact-trace time,.contact-trace b,.release-trace li,.release-trace time,.release-trace li b { font-size:clamp(12px,3.65vw,15px) }
+  .release-trace li { padding-left:15px; column-gap:9px }
+  .release-trace li::before { top:14px; width:8px; height:8px }
+  .picker .readout { min-height:82px }
+}
+@media (max-width:370px) {
+  .contact-trace,.release-trace { padding:14px 10px }
+  .contact-trace li { gap:4px; grid-template-columns:12px 1fr 1fr max-content }
+  .release-trace li { column-gap:6px }
+}
+@media print { .contact-trace,.release-trace { print-color-adjust:exact } }
+
+.keep-unit { white-space:nowrap }
+#piece-note { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; margin-top:5px; line-height:1.65; font-size:13px }
+#piece-note span:nth-child(2) { text-align:center }
+#piece-note span:last-child { text-align:right }
+#piece-note b { display:block; white-space:nowrap; font-size:14px; font-weight:600; color:var(--ink) }
+@media (max-width:355px) { #piece-note b { font-size:13px } }

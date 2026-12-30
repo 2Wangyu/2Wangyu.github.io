@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f9faf7">
   <title>PPO Sim-to-Real 07 · 十板仿真验收，把终检和落稳分开记 · 余旺</title>
-  <meta name="description" content="V1 首次严格验收通过 9/10 板。把原轨迹从退手查到回零，180 件都留在槽里。两份记录的分歧集中在一块“心”。">
+  <meta name="description" content="第六板的“心”比腕部相机的转角门槛多了 0.0134°。我沿原轨迹查到回零，保留首次验收，也单独记录退手后是否落稳。">
   <link rel="canonical" href="https://2wangyu.github.io/pick-mastery-07-evaluation.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="PPO Sim-to-Real 07 · 十板仿真验收，把终检和落稳分开记">
-  <meta property="og:description" content="V1 首次严格验收通过 9/10 板。把原轨迹从退手查到回零，180 件都留在槽里。两份记录的分歧集中在一块“心”。">
+  <meta property="og:description" content="第六板的“心”比腕部相机的转角门槛多了 0.0134°。我沿原轨迹查到回零，保留首次验收，也单独记录退手后是否落稳。">
   <meta property="og:url" content="https://2wangyu.github.io/pick-mastery-07-evaluation.html">
   <meta property="og:image" content="https://2wangyu.github.io/assets/pick-v1/seated.jpg">
   <meta property="og:image:alt" content="第六板回位前的外部仿真画面，18 件零件已拼入白板">
@@ -17,8 +17,8 @@
   <link rel="next" href="pick-mastery-08-retarget.html">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
-  <link rel="stylesheet" href="assets/css/pick-mastery.css?v=ppo1230d">
-  <script defer src="assets/js/pick-mastery.js?v=ppo1230d"></script>
+  <link rel="stylesheet" href="assets/css/pick-mastery.css?v=ppos1230a">
+  <script defer src="assets/js/pick-mastery.js?v=ppos1230a"></script>
 </head>
 <body id="top">
 <a class="skip" href="#story">跳到正文</a>
@@ -33,7 +33,7 @@
     <div class="intro">
       <div class="kicker"><a href="pick-mastery-v1.html">PPO Sim-to-Real</a><span>/</span>07 · 仿真验收</div>
       <h1>十板仿真验收<span>把终检和落稳分开记</span></h1>
-      <p>同一批十板，我在记录里留了两行成绩。按当时程序的全部要求，9 板通过。等我把原轨迹调回来，单独检查手撤走后零件在槽里的状态，10 板都放稳了。两行之间，没有补跑。</p>
+      <p>第六板最后一件“心”已经在槽里了，腕上的相机却判它没过。我把同一批轨迹从头查了一遍。按当时的整板要求，十板过了九板。单看手撤走后零件留在槽里的状态，十板都放稳了。中间没有补跑。</p>
       <div class="byline">余旺 <span>·</span> <time datetime="2026-12-30">2026.12.30</time><span>·</span><a href="pick-mastery-v1.html#part-07">系列目录 ↗</a></div>
     </div>
     <figure class="opener-image">
@@ -53,15 +53,15 @@
     <div class="story" id="story">
       <section id="conditions">
         <h2>在机械臂启动前划定范围</h2>
-        <p>单件对照做完，我带着组合策略，先后拿两批不限开局间距的新布局跑整板，两次都是 7/10。第一批有一块字牌松手后超差，还有两板的 A 没过腕部相机复核。我在抓取前加了一步，先筛字牌的姿态，也把 A 的预测角度放进检查项。</p>
-        <p>第二批有个 T 中转时没能确认抓稳，另两板分别拼到 14 件和 6 件时服务器重启。缺了结尾，这两板照样记作首次未通过。后来在原布局重测通过，也没回填。</p>
-        <p>12 月 29 日，我把蓝黄混排的版本固定下来。新一批要求开局任意两件外轮廓的最小距离都大于 10 毫米。18 件要量 153 对。按预先排好的随机顺序，1,252 个摆法里有 1,242 个没达到这个间距，没启动机械臂。我取最先符合的十个，各跑一次。</p>
+        <p>蓝黄混排之前，我跑过两批不限开局间距的新布局，首次都是 7/10。第一批，一块字牌松手后超差，还有两板的 A 没过腕部相机复核。我在抓取前加了两项检查，先筛字牌的姿态，也看 A 的预测角度。</p>
+        <p>第二批，一个 T 中转时没能确认抓稳，另两板分别拼到 14 件和 6 件时服务器重启。我把缺了结尾的两板都记为首次未通过。后来在原布局重测通过，首次成绩照旧。</p>
+        <p>12 月 29 日，我固定了蓝黄混排的 V1。开局加了一条要求，任意两件外轮廓之间的间隙都要严格大于 10 毫米。每个摆法要查 153 对。按预先排好的随机顺序，我从 1,252 个摆法里取最先符合条件的十个，各跑一次。另外 1,242 个在启动前就筛掉了。</p>
         <p>这么筛出来的十板，最近的一对相隔 10.038 毫米。紧挨着、叠在一起的摆法都不在这次范围里。和前两批相比，颜色、间距和布局都变了，颜色识别带来的影响要看<a href="pick-mastery-06-assembly.html#color">只改颜色的对照</a>。</p>
       </section>
 
       <section id="boards">
         <h2>先保留第一次跑出来的成绩</h2>
-        <p>原先的整板要求包括抓稳、避碰、邻件没有被意外挪动、轨迹和控制重放一致、双相机终检通过、机械臂回零。只要一个环节没过，整板就记未通过。表里最后一列是后来单独核对的落稳件数。</p>
+        <p>整板要抓稳、避碰，不能意外挪动邻件，轨迹与控制重放得一致，双相机终检和机械臂回零也都要过。任何一项没达标，整板就记未通过。表里“落稳”这一列是我后来另外查的。</p>
         <table class="boards">
           <caption>蓝黄混色 · 十板首次仿真</caption>
           <thead><tr><th scope="col">板次</th><th scope="col">蓝 / 黄</th><th scope="col">最小间距<br>mm</th><th scope="col">换抓<br>次数</th><th scope="col">原严检</th><th scope="col">事后复核<br>落稳件数</th></tr></thead>
@@ -79,21 +79,21 @@
           </tbody>
           <tfoot><tr><th scope="row">合计</th><td>68 / 112</td><td>—</td><td>22</td><td>9/10</td><td>180/180</td></tr></tfoot>
         </table>
-        <p>蓝色 68 件，黄色 112 件。十板中转再抓了 22 次，没有一次专门对散件做分离。这跟开始就留了间隙有关。</p>
+        <p>十板里一共 68 件蓝、112 件黄。中转再抓有 22 次，专门推开散件的分离动作一次也没用到。<a href="pick-mastery-03-planning.html#separate">第 3 篇</a>里那对只隔 6.793 毫米的大 M 和 A，按这次的开局条件会直接筛掉。</p>
       </section>
 
       <section id="verdict">
         <h2>分歧出在最后一块“心”</h2>
-        <p>整板时钟走到 03:58.776，手指放开“心”。全局相机检查通过。D405 逐组复核时，180 件里有 179 件通过，最后挡住第六板的就是它。</p>
+        <p><a href="pick-mastery-06-assembly.html#correction">第六板最后一次纠偏</a>之后，手已经松开，整板的全局相机检查也过了。到 <strong>04:24.884</strong>，D405 在最后一个复核位置又拍了一张，四块字牌都在画面里。十板腕部终检共过了 179 件，剩下的那件就是“心”。</p>
         <div class="ruling">
           <div><span>腕部估计偏航</span><strong>−1.3634°</strong></div>
           <div><span>偏航绝对值要求</span><strong>小于 1.35°</strong></div>
         </div>
-        <p>把负号去掉，1.3634° 比 1.35° 多了 0.0134°。这是<strong>超出门槛的量</strong>。从仿真里读出来的最终姿态偏差约为 1.254°，两种测量本身也有差别。前面训练时的 1.1° 是给单件打分的要求，这里的 1.35° 是腕部相机的复核线。</p>
+        <p>程序看的是绝对值，1.3634° 比 1.35° 多了 <strong>0.0134°</strong>。这点差距就让第六板没过，V1 首次严格验收是 <strong>9/10 板</strong>。</p>
         <details class="notes calibration">
           <summary>再往前查一步，校正前的“心”其实在线内</summary>
           <div>
-            <p>整板 04:24.884，D405 在最后一个复核位置拍了四块字牌。原始估计里“心”偏了 −1.3413°。每个槽位都有一项事先用标准摆位测好的固定偏差，“心”这格要减去 0.0221°，所以进入判定的是 −1.3634°。</p>
+            <p>D405 直接估出来是 −1.3413°。每个槽位都有一项事先用标准摆位测好的固定偏差，“心”这格要再减 0.0221°，进入判定的就是 −1.3634°。</p>
         <p>固定终检门槛，把校正前后的读数分别代进去，十板恰好有两件换了判定。</p>
             <table>
               <caption>事后对照 · 平面误差 &lt; 0.95 mm，偏航绝对值 &lt; 1.35°</caption>
@@ -103,22 +103,23 @@
                 <tr><th scope="row">第六板“心”的偏航</th><td>−1.3413°</td><td class="rust">−1.3634°</td></tr>
               </tbody>
             </table>
-            <p>拿掉校正，看起来可以救回“心”，却会丢掉第二板的 R。两边各过 179 件，没过的那一件换了。验收时用的是事先固定的校正值，我把那次的判定原样留下来。</p>
+            <p>去掉校正，“心”能过，第二板的 R 却过不了。两边各过 179 件，失败的换了一件。验收时用的是事先定好的校正值。</p>
           </div>
         </details>
-        <p>原来固定下来的规则包括这项校正。第六板按原规则保留未通过，V1 首次严格验收最终是 <strong>9/10 板</strong>。<a href="pick-mastery-06-assembly.html#correction">这块“心”的两次纠偏和松手画面</a>也一并留着。</p>
+        <p>我还从仿真器里读了一次，零件实际的最终转角误差约 1.254°。这个数和相机估计有出入。<a href="pick-mastery-05-training.html#training">第 5 篇</a>的 1.1° 用来给训练中的单件打分，这次腕部终检用的是上面的 1.35°。</p>
       </section>
 
       <section id="seating">
-        <h2>把手撤走后的每一帧单独过一遍</h2>
-        <p>腕部相机拒绝了这次放置。为了看清零件在槽里的实际状态，我重新读了十板仿真存下的位姿和接触记录，从每件退手完成一直查到回零。</p>
+        <h2>手撤走以后，每隔 24 毫秒查一次</h2>
+        <p>我想知道“心”有没有被槽边架住，就调出仿真存下的位姿和接触记录，从每件退手完成一直看到回零。我给“落稳”定了三个条件。</p>
         <ol class="criteria">
-        <li><strong>留在对应槽内。</strong>每隔 24 毫秒检查一次，轮廓要在槽口内，字母中间的孔也要扣掉，底面最浅处得低于槽沿。</li>
+        <li><strong>留在对应槽内。</strong>每个采样点上，轮廓都要在槽口内，字母中间的孔也要扣掉，底面最浅处得低于槽沿。</li>
         <li><strong>落到底。</strong>最终碰到槽底，底面原点与槽底的高度差绝对值小于 0.15 毫米。</li>
         <li><strong>停稳。</strong>最后至少半秒，按相邻帧算出的最大平移速度小于每秒 1 毫米。</li>
         </ol>
-        <p>单看这块“心”，从退手到回零有 1,365 帧。它一直在槽里，最终中心偏了 0.162 毫米，离最近的侧壁还有 1.645 毫米。十板合起来，逐件检查了 1,214,955 个采样点，<strong>180/180 件都落稳了，按这项事后复核是 10/10 板。</strong></p>
-        <p>这次查的是同一批仿真轨迹。换到真机，程序拿不到每个零件的真实姿态，仍得靠相机做终检。我往真机适配时还碰到一个更早的问题，手里的 P3 按台架标定弯起来，指尖走的路线已经和仿真里不同了。</p>
+        <p>退手到回零，“心”有 1,365 个采样点。它一直在槽里，最终中心偏了 0.162 毫米，离最近的侧壁还有 1.645 毫米。</p>
+        <p>同一帧里可能有十几件已经放好，我按件分别查。十板共有 125,579 帧轨迹，累计查了 1,214,955 个“零件 × 采样时刻”。<strong>180/180 件都落稳了，按这项事后复核是 10/10 板。</strong></p>
+        <p>这次能把“心”量到这个精度，靠的是仿真器保存的真实位姿。真机上拿不到这行数据。准备把动作搬到手里的 P3 时，我先碰到另一件事，同样一组角度，两根手指弯出来的位置对不上。</p>
       </section>
       <div class="endnote">
         <p><strong>本篇记录</strong>　V1 十个新布局各自的第一次仿真。两种判定使用同一批轨迹，落稳复核属于事后分析。</p>

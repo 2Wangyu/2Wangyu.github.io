@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f9faf7">
   <title>PPO Sim-to-Real 02 · 从分区扫描到双相机定位，让机械臂自己找零件 · 余旺</title>
-  <meta name="description" content="把 A 和 S 调换位置，固定顺序就靠不住了。我让 Gemini 2 看全桌，D405 移到近处，补上指尖挡住的细节。">
+  <meta name="description" content="我把同一批 216 件零件远看、近看各量了一遍。近拍让定位更准了，可最后两件明明都找到了，机械臂还是停了。">
   <link rel="canonical" href="https://2wangyu.github.io/pick-mastery-02-vision.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="PPO Sim-to-Real 02 · 从分区扫描到双相机定位，让机械臂自己找零件">
-  <meta property="og:description" content="把 A 和 S 调换位置，固定顺序就靠不住了。我让 Gemini 2 看全桌，D405 移到近处，补上指尖挡住的细节。">
+  <meta property="og:description" content="我把同一批 216 件零件远看、近看各量了一遍。近拍让定位更准了，可最后两件明明都找到了，机械臂还是停了。">
   <meta property="og:url" content="https://2wangyu.github.io/pick-mastery-02-vision.html">
   <meta property="og:image" content="https://2wangyu.github.io/assets/pick-v1/inspection.jpg">
   <meta property="og:image:alt" content="早期模拟腕部相机画面，手指挡住白色拼板的一角，蓝色字母排在桌上">
@@ -17,8 +17,8 @@
   <link rel="next" href="pick-mastery-03-planning.html">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
-  <link rel="stylesheet" href="assets/css/pick-mastery.css?v=ppo1230d">
-  <script defer src="assets/js/pick-mastery.js?v=ppo1230d"></script>
+  <link rel="stylesheet" href="assets/css/pick-mastery.css?v=ppos1230a">
+  <script defer src="assets/js/pick-mastery.js?v=ppos1230a"></script>
 </head>
 <body id="top">
 <a class="skip" href="#story">跳到正文</a>
@@ -33,7 +33,7 @@
     <div class="intro">
       <div class="kicker"><a href="pick-mastery-v1.html">PPO Sim-to-Real</a><span>/</span>02 · 视觉定位</div>
       <h1>从分区扫描到双相机定位<span>让机械臂自己找零件</span></h1>
-      <p>最初那排蓝色字母摆得很规矩。相机只要去 A 原来待的地方找，就能看见一个 A。我把 A 和 S 调了个位置，这个方便的前提就没了。</p>
+      <p>我在仿真里把 A 和 S 对调，又把“身”和“心”换了个位置。手腕照旧朝 A 的位置看，画面里躺着一个 S。原先按位置套轮廓的办法行不通了。</p>
       <div class="byline">余旺 <span>·</span> <time datetime="2026-12-30">2026.12.30</time><span>·</span><a href="pick-mastery-v1.html#part-02">系列目录 ↗</a></div>
     </div>
     <figure class="opener-image">
@@ -52,7 +52,7 @@
     <div class="story" id="story">
       <section id="scan">
         <h2>先用一台 D405 扫过桌面</h2>
-        <p>我最开始只用腕部 D405 的一个视角。它同时给我彩色图和深度图，合起来叫 RGB-D。彩色图里能看到字的形状，深度图告诉我画面上的点离相机有多远。</p>
+        <p>最早我只用了腕上一台模拟 D405 的左侧光学视角。每次停下来拍照，能拿到一张彩色图和一张深度图，合起来叫 RGB-D。彩色图里能看字形，深度图里能量出这些点离相机有多远。</p>
         <p>第一版规定了五个观察位置。先看板，再看大字母、两组小字母和四块字牌。桌面和零件的高度已知，我先从深度里找出接近零件顶面的点，再拿模型的轮廓往上对。平移一点、转一点，让边沿尽量重合，就能估计它比原来挪了多少。</p>
         <figure class="photo">
       <a href="assets/pick-v1/scan.jpg" aria-label="放大查看，D405 的早期分区画面，四块蓝色方牌在远侧，几根手指遮住了小字母"><img src="assets/pick-v1/scan.jpg" alt="D405 的早期分区画面，四块蓝色方牌在远侧，几根手指遮住了小字母" width="960" height="540" loading="lazy"></a>
@@ -64,15 +64,15 @@
       <section id="texture">
         <h2>换了桌面，先把失败分开记</h2>
         <p>我在仿真里换上木纹和拼色桌面，同一批还改了光照、摩擦、相机偏差和深度噪声。每次静止观察都从同一个视角生成三帧，随机挡掉一小块画面，后两帧只补第一帧没看清的像素。</p>
-        <p>100 板跑下来，木纹组完成 45/50，拼色组完成 39/50。两组抽到的布局也不同，我又把 16 板的失败原因挨个拎了出来。</p>
+        <p>这批 M32 仿真有 100 板。木纹桌完成 45/50，拼色桌完成 39/50。两组用的布局也不同，光看相差的六板，很难说有多少是桌面纹理造成的。我先翻了 16 板的失败记录。</p>
         <ul class="usage"><li><strong>2 板</strong><span>轮廓没对准，位姿估计不够可靠。</span></li><li><strong>4 板</strong><span>知道零件的位置，找不到能执行的抓姿。</span></li><li><strong>10 板</strong><span>抓取进行下去了，最后没按要求入槽。</span></li></ul>
-        <p>这次之后，定位、抓取和放置各自留了一份记录。再遇到一个歪掉的字母，我能往前查到它在桌面上第一次被认出来的位置。</p>
+        <p>我本来在排查相机，翻完才发现，最常见的记录是零件已经抓起来，最后却没放好。后来我把开局认件、找到抓法和整板完成分开记。</p>
       </section>
 
       <section id="vision">
         <h2>把手抬高看一次，再凑近看</h2>
-        <p>后来我把零件打散，允许换位、旋转。原来的五块区域里再也装不下固定的零件清单。我在同一只手腕上用了两台相机，机械臂先从零位抬到能看清全桌的位置。</p>
-        <p>下面两张图来自后来蓝黄混排的 V1 第六板。第一张刚开始巡检，第二张已经放完 18 件，隔了几分钟。</p>
+        <p>我开始允许零件换位和旋转，五个固定观察位置就不够用了。到了双相机的 G 版，我在同一只手腕上装了两台模拟相机，先把手抬到能看清全桌的位置。</p>
+        <p>下面用后来蓝黄混排的 V1 第六板看两个机位。第一张是开局巡检，第二张是整板复核，两张图相隔了几分钟。</p>
         <div class="views">
           <figure>
             <a href="assets/pick-v1/heart-global.jpg" aria-label="放大 Gemini 2 开局画面"><img src="assets/pick-v1/heart-global.jpg" alt="仿真开局，绿色桌面上有白色空拼板、三件蓝色和十五件黄色零件" width="1280" height="720" loading="lazy"></a>
@@ -85,10 +85,15 @@
         </div>
         <p>Gemini 2 先取全景和两次深度观测。YOLO 把零件轮廓分出来，再分辨字母和汉字。四块方牌外形很像，光靠正方形的边缘分不清“身”和“心”，还得看顶面的字。最后我用这套拼板的 18 件清单和三维模型核对。桌上两个 O 可以互换，板上的两个 O 槽却各有自己的位置。</p>
         <p>有了粗略位置，程序再给 D405 选近看的地方。一个视角能看清几件、会被手掌挡掉几件、移动多远，都算进去。漏掉的单独补拍，两个 O 还可以换角度再看。最后复查整板时，D405 另走五个位置，逐组看已经放进去的零件。</p>
-        <p>我后来专门复测了字母换位、汉字换位和旋转。四组固定用例都通过了。再换十二个新布局，开局十二次都找齐了零件，最后整板通过九次。余下三次里，有一次大 M 和 A 还在桌上，手已经没地方下了。</p>
+        <p>前面那类换位和旋转，我留了四组固定用例，G 版都跑通了。接着换上 12 个新布局，开局找齐了 216 件。我把同一件在远看、近看之后的位置分别和仿真真值比了一遍。</p>
+        <div class="ruling" aria-label="同一批 216 件，初始定位平面误差的第 95 百分位">
+          <div><span>全桌定位 · 平面误差 P95</span><strong>0.590 mm</strong></div>
+          <div><span>近拍后 · 平面误差 P95</span><strong>0.169 mm</strong></div>
+        </div>
+        <p>把误差从小到大排，排到 95% 的位置，近拍后的数已经降到 0.169 毫米。可定位再准，手也得有地方下。最明显的一次出在一对挨得很近的大 M 和 A 上。</p>
       </section>
       <div class="endnote">
-        <p><strong>本篇记录</strong>　M32 分区扫描、纹理遮挡测试与 G 版新布局记录。双相机示例图来自后来的 V1 第六板。</p>
+        <p><strong>本篇记录</strong>　M32 的 100 板纹理测试、G 版 12 个新布局的初始定位。配图来自 V1，整板成败留到<a href="pick-mastery-03-planning.html#separate">第 3 篇</a>再看。</p>
       </div>
       <nav class="turn-page" aria-label="系列篇目">
         <a rel="prev" href="pick-mastery-01-scene.html"><span>← 上一篇 · 01</span>在 MuJoCo 里搭起拼装台</a>

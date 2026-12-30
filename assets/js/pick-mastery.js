@@ -62,7 +62,7 @@
     const cues = [...controls.querySelectorAll("button[data-seek]")];
     const chapters = !controls.classList.contains("controls");
     const name = controls.querySelector("#piece-name");
-    const note = controls.querySelector("#piece-note");
+    const fields = controls.querySelectorAll("#piece-note [data-field]");
     const source = video.src;
     const status = document.createElement("p");
     status.className = "status";
@@ -120,7 +120,10 @@
       active.setAttribute("aria-current", "true");
       if (name) {
         name.textContent = active.getAttribute("aria-label");
-        note.textContent = "整板 " + active.dataset.at + " 松手，之前已入槽 " + active.dataset.depth + " mm。";
+        for (const field of fields) {
+          const key = field.dataset.field;
+          field.textContent = active.dataset[key] + (key === "depth" ? " mm" : "");
+        }
       }
     }
 

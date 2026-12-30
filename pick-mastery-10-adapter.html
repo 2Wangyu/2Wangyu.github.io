@@ -5,20 +5,20 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f9faf7">
   <title>PPO Sim-to-Real 10 · v1.1.0 的算法适配层，角度取整与控制时序 · 余旺</title>
-  <meta name="description" content="我用十板仿真的 180 次松手记录复算角度取整的影响，再对齐仿真步长、状态存档和手臂服务的三个周期。v1.1.0 算法适配层已完成，真机尚未部署。">
+  <meta name="description" content="拿 P3 十板仿真的目标角度做取整复算，再沿着“身”字牌核对卸力、张指和抬腕的时刻。v1.1.0 算法适配层已完成，真机尚未部署。">
   <link rel="canonical" href="https://2wangyu.github.io/pick-mastery-10-adapter.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="PPO Sim-to-Real 10 · v1.1.0 的算法适配层，角度取整与控制时序">
-  <meta property="og:description" content="我用十板仿真的 180 次松手记录复算角度取整的影响，再对齐仿真步长、状态存档和手臂服务的三个周期。v1.1.0 算法适配层已完成，真机尚未部署。">
+  <meta property="og:description" content="拿 P3 十板仿真的目标角度做取整复算，再沿着“身”字牌核对卸力、张指和抬腕的时刻。v1.1.0 算法适配层已完成，真机尚未部署。">
   <meta property="og:url" content="https://2wangyu.github.io/pick-mastery-10-adapter.html">
   <meta property="og:image" content="https://2wangyu.github.io/assets/pick-v1/pinch.jpg">
   <meta property="og:image:alt" content="MuJoCo 仿真中，P3 右手捏起一块蓝色零件">
   <link rel="prev" href="pick-mastery-09-dynamics.html">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
-  <link rel="stylesheet" href="assets/css/pick-mastery.css?v=ppo10b">
+  <link rel="stylesheet" href="assets/css/pick-mastery.css?v=ppos1230a">
   <link rel="stylesheet" href="assets/css/ppo-adapter.css?v=ppo10a">
-  <script defer src="assets/js/pick-mastery.js?v=ppo1230d"></script>
+  <script defer src="assets/js/pick-mastery.js?v=ppos1230a"></script>
 </head>
 <body id="top">
 <a class="skip" href="#story">跳到正文</a>
@@ -33,8 +33,8 @@
     <div class="intro">
       <div class="kicker"><a href="pick-mastery-v1.html">PPO Sim-to-Real</a><span>/</span>10 · CR5 与 P3</div>
       <h1>v1.1.0 的算法适配层<span>角度取整与控制时序</span></h1>
-      <p>第一板第 11 件是块黄色的“身”字牌。我把仿真回放停在松手前一帧，只把手指目标角度的小数去掉，再算一遍。模型里，拇指和食指的两个指腹标记点比原来远了 <strong>1.09 毫米</strong>。</p>
-      <p>我又拿同一板的第一件大 M 试了一遍。这次只差 0.44 毫米。</p>
+      <p>第一板第 11 件是块黄色的“身”字牌。我从 P3 仿真里取出松手前的目标角度，把小数截掉，再用空载模型算一遍。拇指和食指的两个指腹标记点比原来远了 <strong>1.09 毫米</strong>。</p>
+      <p>同一板，换成第一件大 M，只多了 0.44 毫米。要把动作交给设备，角度保留到哪一位、手腕何时开始抬，都会影响原来那次配合。</p>
       <div class="byline">余旺 <span>·</span> <time datetime="2026-12-30">2026.12.30</time><span>·</span><a href="pick-mastery-v1.html#part-10">系列目录 ↗</a></div>
     </div>
     <figure class="gap-plot">
@@ -54,7 +54,7 @@
   </header>
   <div class="reading">
     <nav class="outline" id="contents" aria-label="本篇目录">
-      <a href="#adapter"><span>01</span> 从策略到手指</a>
+      <a href="#adapter"><span>01</span> 三组角度</a>
       <a href="#rounding"><span>02</span> 角度取整</a>
       <a href="#timing"><span>03</span> 控制时序</a>
       <a href="#deployment"><span>04</span> 部署进度</a>
@@ -63,25 +63,41 @@
     <a class="chapter-return" href="#contents" hidden><span></span>本篇目录 ↑</a>
     <div class="story" id="story">
       <section id="adapter">
-        <h2>从 PPO 给的三个数，到一只手的动作</h2>
-        <p><a href="pick-mastery-09-dynamics.html#result">上一轮十板仿真</a>里，180 件都放稳了。准备对接硬件时，我单独挑出“身”这一步，沿着记录往回找。光是手指，就有目标角度、仿真控制量和受力后实际弯到的角度，三组数各不相同。</p>
-        <p>v1.1.0 沿用了 V1 的 PPO 权重。Gemini 2 先看全桌，定位散放的零件。夹起零件移到槽口上方，腕上的 D405 看一次，下降后再看一次。需要纠偏时，策略只给三个数，沿 X、Y 各挪多少，绕竖直方向再转多少。手腕走哪条路、手指在何时松开，都由规划器安排。</p>
-        <p>我把<strong>算法适配层接在规划器后面</strong>。同一个夹持动作，换成 P3 右手的联动关系，指腹会挪位置。我用<a href="pick-mastery-08-retarget.html#channels">第 8 篇的标定曲线</a>，从目标手势反算出 P3 的九通道候选角度。六个通道参与动作，另三个保留为零。我用刚好接触零件时的手势算一次 CR5 的腕部平移补偿，把两指的夹持位置移回来，手腕朝向不动。之后夹紧和松开都沿用这个参照。</p>
-        <p>还有一份容易拿错的数据。MuJoCo 为了让关节跟上目标，每一步都会加伺服补偿。我把这部分留在仿真里。接下来核对的是手腕目标位姿和手指候选角度，两者都还没发给真机。</p>
+        <h2>我先把三组容易拿混的数分开</h2>
+        <p>翻到“身”松手前那一步，我找到了三组跟手指有关的数。要查设备接口丢了多少精度，得先选对其中一组。</p>
+        <ul class="usage" aria-label="手指的三组记录">
+          <li><strong>目标</strong><span>我把算法适配层接在规划器后面。按<a href="pick-mastery-08-retarget.html#channels">第 8 篇的标定关系</a>换算后，每一步都有一组 P3 九通道候选角度，和补偿后的 CR5 手腕目标配对。取整就用这组角度。</span></li>
+          <li><strong>控制量</strong><span>仿真器为了让关节跟上目标，还加了伺服补偿。这部分留在 MuJoCo 里。</span></li>
+          <li><strong>状态</strong><span>手指受力后实际弯到的位置。仿真每 24 毫秒留一份，用来看指尖最后到了哪里。</span></li>
+        </ul>
+        <p>我从<a href="pick-mastery-09-dynamics.html#result">上一回改完顺序的十板仿真</a>里提取目标，手腕位姿保持原样，只动手指角度的小数位。</p>
       </section>
       <section id="rounding">
         <h2>每个通道丢掉的小数都不到一度</h2>
-        <p>我翻了手边已有的两套 P 系列程序，一套走服务接口，一套直接写串口。两边在发送前都会把角度转成整数。举个例子，12.9° 会变成 12°，小数直接截掉，和四舍五入差了整整一度。</p>
-        <p>还有个麻烦。同样是拇指左右摆，项目把它记在第一通道，通用驱动却放在第二个位置。我把这处差异留到现场对照实物回读，离线计算先沿用项目里的通道顺序和零位，只改角度取整这一项。</p>
-        <p>十块板，每板 18 件。我从每件在槽口开始张指的前一帧取出九个角度。原值算一次，向零截断后再算一次。两次都用同一套标定曲线还原手指姿态，量拇指和食指指腹上两个固定标记点之间的直线距离。</p>
-        <p>这 180 次的间距都变大了，增量的中位数是 <strong>+0.791 毫米</strong>。变化超过 1 毫米的共 40 次，全是每板的“身、心、智、能”。我把结果按间距变化分成了<a href="#gap-title">开头的四组</a>。同类零件重复使用同一套夹持目标，所以十板数据里有不少相同的值。</p>
-        <p>这只是空载模型里两个标记点的距离。夹着字牌时，手指还受接触和联动的影响。字牌会滑多少、夹持力还剩多少，都得等实物回读和现场观察。所以我没把 1.09 毫米写进夹紧补偿。光看大 M，差值就只有它的四成。</p>
+        <p>我翻了手边两套 P 系列程序，一套走服务接口，一套直接写串口。两边在发送前都会把角度转成整数，做法是<strong>向零截断</strong>。比如 12.9° 变成 12°，和四舍五入差了整整一度。</p>
+        <p>我还查到一处通道顺序的差异。拇指左右摆，项目放在第一通道，通用驱动放在第二个位置。实物回读之前，我先沿用项目里的顺序和零位，把这项差异留到现场核对。</p>
+        <p>每件零件我只取一个时刻，就在槽口开始张指之前的最后一个控制步。原值算一遍，截断后再算一遍。<a href="pick-mastery-08-retarget.html#channels">第 8 篇</a>对齐的是夹持方向上两块表面的投影，这里量的是指腹上两个固定标记点之间的直线距离。两个量的定义不同。</p>
+        <p>10 板 180 次，标记点间距全都变大了，中位增量是 <strong>+0.791 毫米</strong>。超过 1 毫米的正好 40 次，全是“身、心、智、能”。同类零件会重复用同一套夹持目标，所以<a href="#gap-title">开头的图里</a>只有四组数。</p>
+        <p>我没照着“身”多出的 1.09 毫米给手指加一道补偿。大 M 的差值只有它的四成，空载的间距变化也推不出夹住字牌后还剩多少夹持力、会不会滑。我把这组差值留作上机时的核对项。</p>
       </section>
       <section id="timing">
-        <h2>“身”在槽口张指，用了 960 毫秒</h2>
-        <p>从刚才那一帧继续往后看。大 M 在槽口张指用了 300 个仿真步，“身”用了 480 步。仿真每步 2 毫秒，分别是 600 和 960 毫秒。</p>
-        <p>“身”花的时间更长，手却只张到一半。我在<a href="pick-mastery-09-dynamics.html#opening">第 9 篇</a>把松手拆成了两段。为了避开旁边的字母，先卸掉夹紧时的预紧，手势从接触位到全开位只走一半。手往上退 95 毫米，离开槽口后才完全张开。这 960 毫秒只算第一段。我数了十板的记录。40 块方形字牌的第一段张指都用了 480 步，其余 140 件张指都用了 300 步。</p>
-        <p>我想看松手和抬腕之间隔了多久。翻开记录，得先弄清三个时间间隔。</p>
+        <h2>张指用了 <span class="keep-unit">960 毫秒</span>，手腕还没抬</h2>
+        <p>把第一板的控制记录拉到 <strong>02:25.300</strong>，这一步开始松开“身”。从这里往后数，过了 <strong>1,140 毫秒</strong>，手腕才开始往上走。</p>
+        <figure class="release-trace">
+          <figcaption><strong>第一板第 11 件 · “身”的一次松手</strong>按仿真控制记录计时。左侧是各段开始时刻，色条按时长绘制。</figcaption>
+          <div class="release-scale" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          <ol>
+            <li><time datetime="PT145.300S">02:25.300</time><span>卸掉夹紧时的预紧</span><b>240 ms</b></li>
+            <li><time datetime="PT145.540S">02:25.540</time><span>从接触位张到一半</span><b>720 ms</b></li>
+            <li><time datetime="PT146.260S">02:26.260</time><span>保持手势，原地等</span><b>180 ms</b></li>
+            <li><time datetime="PT146.440S">02:26.440</time><span>手腕上抬 95 毫米</span><b>700 ms</b></li>
+            <li><time datetime="PT147.140S">02:27.140</time><span>离开槽口，完全张开</span><b>280 ms</b></li>
+          </ol>
+        </figure>
+        <p><a href="pick-mastery-04-feedback.html#release">第 4 篇</a>比较的 0.24 秒，正是最前面卸力的 240 毫秒。40 块方牌在槽口共用 240 + 720 = 960 毫秒，按 2 毫秒一步是 480 步。其余 140 个字母用 240 + 360 = 600 毫秒，共 300 步。</p>
+        <p><a href="pick-mastery-09-dynamics.html#opening">第 9 篇的“张到一半”</a>说的是手势，时间并没有减半。方牌在槽口张开后还要等 180 毫秒，才到表里的抬腕时刻。等手离开槽口，最后 280 毫秒才把手指完全打开。</p>
+        <h3>把控制步、状态存档和发送周期放在一起</h3>
+        <p>接到设备接口之前，我把三种时间间隔单独画了出来。假设都从零算起，头 120 毫秒里只有起点和终点能对齐。</p>
         <figure class="clock-plot">
           <figcaption id="clock-title"><strong>把三个周期放到同一条时间轴上</strong>假设同时从零开始。棕线表示发送时刻，蓝色标出此时已有的最后一份存档。</figcaption>
           <fieldset aria-labelledby="clock-title">
@@ -102,20 +118,19 @@
             <div class="clock-result" id="at-120">第 60 个仿真步结束。存档与发送都落在 <b>120 ms</b>，相差 <b>0 ms</b>。</div>
           </fieldset>
         </figure>
-        <p>我每 <strong>2 毫秒</strong>存一步仿真控制量，每 <strong>24 毫秒</strong>另存一次受力后的关节角和零件位置。<strong>30 毫秒</strong>是手边另一套 CR5 轨迹服务的发送周期。这是那份软件里的设置，真机的响应和 P3 的收发周期都没测过。</p>
-        <p>比如走到 90 毫秒，手臂服务正好过了三个周期。往前翻，最后一份存档还在 72 毫秒。两者差的 18 毫秒是按这个例子算出来的时间差，拿它当成机械臂的延迟就错了。</p>
-        <p>回到“身”的 960 毫秒。这段时间能容下 480 个仿真步、40 个存档周期，或 32 个手臂服务周期。每隔 15 步抽一个点，刚好凑出 30 毫秒。可即使目标按时发出，我也得拿到手腕和手指各自的回读，才能确认手松开时，手腕究竟到了哪里。</p>
+        <p>仿真每 <strong>2 毫秒</strong>有一步控制量，每 <strong>24 毫秒</strong>保存一次状态。图里的 <strong>30 毫秒</strong>来自手边另一套 CR5 轨迹服务，是软件设置。真机的响应和 P3 的收发周期都没测过。</p>
+        <p>点到 90 毫秒，服务已经走过三个周期，能查到的最近一份状态还在 72 毫秒。差的 18 毫秒是示例中两个时间戳的间隔。机械臂收到指令后多久动作，得另外测。</p>
+        <p>回到“身”开始抬腕的 1,140 毫秒。按上图的假设，正好过了 38 个发送周期，最近的存档在 1,128 毫秒，隔了 12 毫秒。我需要手腕和手指各自带时间戳的回读，才能知道实物有没有按这个顺序动。</p>
       </section>
       <section id="deployment">
-        <h2>v1.1.0 写到这里，下一步是现场验证</h2>
-        <p><strong>算法适配层已完成，真机尚未部署。</strong>我把转换后的手势和腕部补偿接回仿真，在原来的十个布局上从头跑完。按退手后全部落稳计，通过了 10/10 板。再按原来的位姿要求和腕部相机终检来判，只有 2/10 板通过。</p>
-        <p>这两项成绩都来自保留小数的仿真。取整的影响，我只在每件松手前的那一帧做了静态复算，没有用整数角度重跑整板，也还没有真机成功率。</p>
-        <p>v1.1.0 的硬件接口只做离线校验。给它一份已经采好的记录，就能检查图像、深度、手腕位姿和九通道读数的格式，核对曝光和机器人状态的时间差。这个接口不连接设备，也不下发动作。</p>
-        <p>下一步还得按最终装配标定两台相机，接入驱动，核对拇指通道和零位，拿到手腕和手指的同步回读。现场保护和联调完成后，我想先回到第一篇的大 M，记下真机从夹住它、搬到槽口到松开退手的全过程。</p>
-        <p class="coming"><strong>待更新 · 真机部署</strong> 我会把实测的指腹位置、手指响应和退手后的落点单独记下来。</p>
+        <h2>v1.1.0 的进度和上机前的准备</h2>
+        <p><strong>算法适配层已完成，真机尚未部署。</strong>第 9 篇的落稳 10/10 板、原严检 2/10 板，都来自保留小数的仿真。这次做了 180 个时刻的静态复算，没有用整数角度重跑整板，也没有真机成功率。</p>
+        <p>v1.1.0 的硬件接口只做离线校验。给它一份采好的记录，可以检查图像、深度、手腕位姿和九通道读数的格式，核对曝光和机器人状态的时间差。这个接口不连设备，也不下发动作。</p>
+        <p>等最终装配定下来，我要重标两台相机，核对拇指通道和零位，接好驱动和同步回读。做完现场保护和联调，我想先回到<a href="pick-mastery-01-scene.html">第一篇的大 M</a>，把真机夹住它、送到槽口、松手和撤开的过程完整记下来。</p>
+        <p class="coming"><strong>待更新 · 真机部署</strong> 实测指腹位置、手腕与手指的响应、退手后的落点。</p>
       </section>
       <div class="endnote">
-        <p><strong>本篇记录</strong>　原十板仿真的 180 个松手前手势及对应张指片段。间距先求差，再分别四舍五入显示。时间轴只演示三个周期的关系。</p>
+        <p><strong>本篇记录</strong>　P3 最后一组仿真的 180 组张指前目标角度与控制时序。图中先用原始间距求差，再分别四舍五入显示，三个周期的对照假设同一时刻起算。</p>
       </div>
       <nav class="turn-page" aria-label="系列篇目">
         <a rel="prev" href="pick-mastery-09-dynamics.html"><span>← 上一篇 · 09</span>P3 联动模型下的十板复测</a>

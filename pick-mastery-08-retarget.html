@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f9faf7">
   <title>PPO Sim-to-Real 08 · 把手势映射到 P3 右手，沿旧轨迹逐帧检查 · 余旺</title>
-  <meta name="description" content="按台架标定换算后，拇指弯到了旧模型够不到的位置。我沿原轨迹逐帧检查，保住了指尖接触，也找到了新的碰撞。">
+  <meta name="description" content="沿 V1 原轨迹换上 P3 手势，松手前的 180 帧都能碰到零件。往前倒三秒，第六板的“心”却只剩食指贴着。">
   <link rel="canonical" href="https://2wangyu.github.io/pick-mastery-08-retarget.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="PPO Sim-to-Real 08 · 把手势映射到 P3 右手，沿旧轨迹逐帧检查">
-  <meta property="og:description" content="按台架标定换算后，拇指弯到了旧模型够不到的位置。我沿原轨迹逐帧检查，保住了指尖接触，也找到了新的碰撞。">
+  <meta property="og:description" content="沿 V1 原轨迹换上 P3 手势，松手前的 180 帧都能碰到零件。往前倒三秒，第六板的“心”却只剩食指贴着。">
   <meta property="og:url" content="https://2wangyu.github.io/pick-mastery-08-retarget.html">
   <meta property="og:image" content="https://2wangyu.github.io/assets/pick-v1/wrist.png">
   <meta property="og:image:alt" content="仿真装配示意，CR5 腕部的 Gemini 2 和 D405 随 P3 右手一起移动">
@@ -17,8 +17,8 @@
   <link rel="next" href="pick-mastery-09-dynamics.html">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
-  <link rel="stylesheet" href="assets/css/pick-mastery.css?v=ppo10b">
-  <script defer src="assets/js/pick-mastery.js?v=ppo1230d"></script>
+  <link rel="stylesheet" href="assets/css/pick-mastery.css?v=ppos1230a">
+  <script defer src="assets/js/pick-mastery.js?v=ppos1230a"></script>
 </head>
 <body id="top">
 <a class="skip" href="#story">跳到正文</a>
@@ -31,9 +31,9 @@
 <article class="episode">
   <header class="opening" id="replay">
     <div class="intro">
-      <div class="kicker"><a href="pick-mastery-v1.html">PPO Sim-to-Real</a><span>/</span>08 · 真机适配</div>
+      <div class="kicker"><a href="pick-mastery-v1.html">PPO Sim-to-Real</a><span>/</span>08 · 静态复核</div>
       <h1>把手势映射到 P3 右手<span>沿旧轨迹逐帧检查</span></h1>
-      <p>我拿旧台架上的一组 P3 右手读数往回算，拇指末节弯了约 27.3°。再打开 V1 的仿真手，这个关节最多只能弯到约 9°。如果按旧限位把多出来的角度截掉，模型里拇指外侧的位置就对不上了。</p>
+      <p>我拿台架上记下的一组 P3 右手读数往回算，拇指末节弯了约 27.3°。打开 V1 的仿真手，同一节最多只能弯到约 9°。按旧限位把多出来的角度截掉，模型里拇指外侧的位置就对不上了。</p>
       <div class="byline">余旺 <span>·</span> <time datetime="2026-12-30">2026.12.30</time><span>·</span><a href="pick-mastery-v1.html#part-08">系列目录 ↗</a></div>
     </div>
     <figure class="opener-image">
@@ -45,39 +45,60 @@
     <nav class="outline" id="contents" aria-label="本篇目录">
       <a href="#mount"><span>01</span> 腕部装配</a>
       <a href="#channels"><span>02</span> 手势转换</a>
-      <a href="#static"><span>03</span> 旧轨迹复核</a>
+      <a href="#static"><span>03</span> 十板静态复核</a>
+      <a href="#heart-trace"><span>04</span> “心”的五帧</a>
       <a class="up" href="pick-mastery-v1.html#part-08">全部篇目 ↗</a>
     </nav>
     <a class="chapter-return" href="#contents" hidden><span></span>本篇目录 ↑</a>
     <div class="story" id="story">
       <section id="mount">
         <h2>先把两台相机、掌根和法兰对上</h2>
-        <p>我之前写过<a href="hand-sim2real.html#thumb">灵巧手的标定和关节换算</a>。这次我要把那套换算接到整板拼装里。拼板用 CR5 和 P3 右手，手腕上还带着两台相机。手的位置一变，下一张图的拍摄位置也跟着变。</p>
-        <p>我选机械臂末端的 Tool0 作为共同参照。沿法兰往手指方向，在模型里先经过 Gemini 2 安装板，再经过 D405 安装板，最后才到手掌。旧仿真已经算过第二块板的厚度。把它再加一次，后面的掌根和指尖就会整体多挪一段。</p>
-        <p>原装配有一组 Gemini 2 的手眼标定。我拿当时没参与求解的 5 组点看，位置均方根误差是 0.773 毫米。这个数对应原装配。最终装好两台相机后，我还要复核 Gemini 2 到 Tool0 的关系，单独标定 D405，再把两台相机看到的同一个点换回机械臂底座坐标。</p>
+        <p>我以前做过<a href="hand-sim2real.html#thumb">灵巧手标定和关节换算</a>。那时我关心的是一根手指弯下去，指尖落在哪里。这次 CR5 末端还装了两台相机，手腕挪一点，两台相机也一起挪。</p>
+        <p>我先把机械臂末端的 Tool0 当作共同原点。从法兰往外，先是 Gemini 2 的安装板，再是 D405 的安装板，最后才到掌根。两块板在模型里各厚 3 毫米。对着装配关系从头算了一遍，我发现第二块板的厚度已经算进旧模型了。再加一次，指尖就会凭空多走 3 毫米。</p>
+        <p>旧装配的 Gemini 2 留了 5 组没参与标定的点。拿这 5 组复核，相机坐标换回机械臂坐标，位置误差的均方根是 0.773 毫米。这只能说明当时那台相机的情况。两台相机最终装好以后还要重新量。</p>
       </section>
 
       <section id="channels">
         <h2>从夹持面的位置反推手势</h2>
-        <p>放置 PPO 最后只给三个数，平面上挪多少、转多少。规划器据此生成手腕位姿和手指姿态。<a href="pick-mastery-10-adapter.html#adapter">算法适配层</a>接在规划器后面，拿目标姿态去反算 P3 的九通道候选值。仿真器为了跟踪目标额外加上的伺服补偿，留在仿真里。</p>
-        <p>这只手的九个通道里有六个参与这套动作，另外三个保留为零。拇指的摆动和弯曲会一起影响近端和末端。我把旧台架曲线正算一遍，能从一组候选值还原出 11 个参考关节角。拇指两节的关系和原模型对不上，硬追每一个角度会把指腹带偏。</p>
-        <p>我改为看真正夹住零件的两块面。沿着夹持方向，分别取拇指和食指末节模型最外侧的投影，先保住两侧间距，再看这对夹持面整体离原位置多远。第一种解法把手腕固定，第二种允许手腕跟着平移，朝向保持不变。</p>
+        <p>我先从 V1 里抽出夹住零件时的手势，试着让 P3 摆出来。P3 有九个控制通道，拼板用了其中六个，另外三个保持为零。沿着台架标定曲线算一遍，可以从这组指令得到 11 个参考关节角。</p>
+        <p>麻烦出在反过来算。拇指的近端和末端连着动，旧模型里的一组关节角，换到 P3 上未必有一组指令能照原样摆出来。我改为先对齐夹零件的两个面。</p>
+        <p>沿着夹紧的方向看，分别找到拇指和食指末节表面最靠近零件的地方。我先保住两面之间的间距，再把它们的中点往原位置靠。第一种做法固定手腕，只改手指。第二种在抓放时逐帧算腕部平移，手腕朝向不动，巡检和回零仍走原路线。</p>
       </section>
 
       <section id="static">
-        <h2>手指接触保住了，邻件又碰多了</h2>
-        <p>我沿用 V1 十板的原轨迹，每隔 24 毫秒换上转换后的手姿，整批共有 125,579 帧。两种方法每帧都能解出候选值。接着把手和旧记录里的零件放在一起，逐帧查两根手指与目标的接触和手部对邻件的干涉。</p>
-        <table class="static-check"><caption>原轨迹静态复核 · 180 次最终放置，22 次中转</caption><thead><tr><th scope="col">检查项</th><th scope="col">只改手指</th><th scope="col">加腕部平移</th></tr></thead><tbody>
+        <h2>松手前的七次漏接触补上了</h2>
+        <p>我调出<a href="pick-mastery-07-evaluation.html#seating">上一回的十板轨迹</a>，每 24 毫秒存一帧，共 125,579 帧。换算手势时只给程序看机器人姿态。算完之后，再把新姿态和旧记录里同一时刻的零件摆在一起，查接触和干涉。零件的位置始终取自旧记录。</p>
+        <p>十板有 180 次最终放置，每次看夹紧、提起悬停、搬到槽口、下降、插入这五帧。22 次中转各看三帧。合起来是 202 段抓取、966 个关键帧。</p>
+        <table class="static-check"><caption>同一批旧轨迹 · 两种手势换算方法</caption><thead><tr><th scope="col">检查项</th><th scope="col">只改手指</th><th scope="col">加腕部平移</th></tr></thead><tbody>
         <tr><th scope="row">松手前双指接触</th><td>173/180</td><td class="positive">180/180</td></tr>
+        <tr><th scope="row">五帧都接触</th><td>167/180</td><td>174/180</td></tr>
         <tr><th scope="row">关键帧双指接触</th><td>931/966</td><td>959/966</td></tr>
-        <tr><th scope="row">误碰邻件的抓取段</th><td>12/202</td><td class="rust">16/202</td></tr>
-        <tr><th scope="row">出现误碰的帧数</th><td>277</td><td>424</td></tr>
+        <tr><th scope="row">和邻件干涉的段数</th><td>12/202</td><td class="rust">16/202</td></tr>
+        <tr><th scope="row">出现干涉的帧数</th><td>277</td><td>424</td></tr>
         </tbody></table>
-        <p>允许手腕平移，松手前少掉的 7 次双指接触都补上了，误碰却多了 4 段。手腕一挪，另外几根手指和拇指外侧也挪了。只盯住指尖上的两个点，整只手绕不过去的部分就被漏掉了。</p>
-        <p>这次检查到某一帧发生碰撞，下一帧的零件还会出现在旧记录里的位置。要让碰撞真的改变接下来的动作，我得把这套联动关系放进物理仿真，从开局重新观察和规划。</p>
+        <p>允许手腕平移后，松手前的 180 帧里，每帧都有两根手指碰着零件。可我把检查范围放到整条轨迹，跟邻件干涉的帧数从 277 增到了 424。</p>
+        <p>我又按板号和帧号去掉重复记录。手腕固定时，277 帧都出在手部。允许平移以后，<strong>手部降到 165 帧，另有 259 帧出在 CR5 的第四连杆</strong>。我原来只盯着拇指，漏看了手腕挪动时整条胳膊的变化。</p>
+        </section>
+
+        <section id="heart-trace">
+          <h2>把第六板的“心”往前倒三秒</h2>
+          <p>我把第六板最后一件单独拎出来。只看松手前，两种方法都能让两指碰着“心”。把五个关键帧排开，差别出现在第二帧。</p>
+          <figure class="contact-trace">
+            <figcaption><strong>第六板 · 第 18 件“心”</strong>允许手腕平移，下方时间取自 V1 每 24 毫秒保存的姿态</figcaption>
+            <ol>
+              <li><span>夹紧</span><time datetime="PT234.072S">03:54.072</time><b>双指接触</b></li>
+              <li class="miss"><span>提起悬停</span><time datetime="PT235.344S">03:55.344</time><b>仅食指接触</b></li>
+              <li><span>搬到槽口</span><time datetime="PT237.312S">03:57.312</time><b>双指接触</b></li>
+              <li><span>下降</span><time datetime="PT238.176S">03:58.176</time><b>双指接触</b></li>
+              <li><span>插入后</span><time datetime="PT238.776S">03:58.776</time><b>双指接触</b></li>
+            </ol>
+          </figure>
+          <p>03:55.344，固定手腕时两指都贴着字牌。让手腕跟着挪，拇指和字牌之间却空了约 <strong>0.189 毫米</strong>，只剩食指碰着。到插入后的最后一帧，两指又都贴上了。</p>
+          <p>这里的时刻和<a href="pick-mastery-06-assembly.html#correction">第 6 篇那两张近景图</a>差了一点。我取的是搬到槽口、下降结束时各自最后一帧姿态。D405 分别在 16 毫秒和 12 毫秒后拍照。</p>
+          <p>这五帧没法告诉我字牌中间会不会掉。后一帧的位置早就存在 V1 里了，上一帧碰到什么都不会改变它。接下来得让手和字牌一起动，从零位重新抓一次。</p>
       </section>
       <div class="endnote">
-        <p><strong>本篇记录</strong>　P3 右手台架曲线、原装配的手眼复核汇总与十板静态转换检查。图示采用仿真尺寸。</p>
+        <p><strong>本篇记录</strong>　P3 右手台架曲线、旧装配手眼复核与 V1 十板静态检查。表中统计的是几何接触和干涉。重新执行后的成绩见<a href="pick-mastery-09-dynamics.html#result">第 9 篇</a>。</p>
       </div>
       <nav class="turn-page" aria-label="系列篇目">
         <a rel="prev" href="pick-mastery-07-evaluation.html"><span>← 上一篇 · 07</span>十板仿真验收</a>

@@ -16,8 +16,8 @@
   <link rel="next" href="pick-mastery-01-scene.html">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
-  <link rel="stylesheet" href="assets/css/pick-mastery.css?v=ppo1230d">
-  <script defer src="assets/js/pick-mastery.js?v=ppo1230d"></script>
+  <link rel="stylesheet" href="assets/css/pick-mastery.css?v=ppos1230a">
+  <script defer src="assets/js/pick-mastery.js?v=ppos1230a"></script>
 </head>
 <body id="top">
 <a class="skip" href="#story">跳到正文</a>
@@ -55,11 +55,11 @@
     <div class="intro">
       <div class="kicker"><a href="blog.html">BLOG</a><span>/</span>Pick Mastery <span>·</span> 连载中</div>
       <h1>PPO Sim-to-Real <span>从零搭建机械臂拼装系统</span></h1>
-      <p>我想让 CR5 带着 P3 右手，从零位出发，自己找齐桌上的 18 件零件，拼进白板，检查完再回零。</p>
-      <p>最早我只让它抓起一个 M。后来加上双相机、抓取规划和 PPO 纠偏，才把整板串起来。写到 v1.1.0，我又对照松手前的记录，查了角度取整和控制时序。</p>
+      <p>我的目标是让 CR5 带着 P3 右手从零位出发，找齐桌上散放的 18 件零件，拼进白板，检查完再回零。</p>
+      <p>最初，桌上能被手碰动的只有大 M。这十篇就从那三秒悬停写起，沿着双相机定位、抓取规划和 PPO 纠偏走到整板，最后把动作换算到 P3 右手，核对角度和时序。</p>
       <div class="entry-actions"><a class="start" href="pick-mastery-01-scene.html">从第 01 篇开始 →</a><a href="pick-mastery-10-adapter.html">最新 · 第 10 篇 ↗</a></div>
       <div class="byline">余旺<span>·</span><time datetime="2026-12-30">2026.12.30</time></div>
-      <p class="progress-note"><strong>算法适配层已完成</strong><span>·</span>真机尚未部署</p>
+      <p class="progress-note"><strong>v1.1.0 算法适配层已完成</strong><span>·</span>真机尚未部署</p>
     </div>
     <figure class="film lead-film">
       <div class="screen">
@@ -79,78 +79,78 @@
   <div id="story">
     <nav id="contents" aria-label="系列目录">
       <strong>系列目录 <small>已写 10 篇</small></strong>
-      <div><a href="#phase-1">仿真搭建</a><a href="#phase-2">PPO 与验收</a><a href="#phase-3">真机适配</a><a href="#next">部署计划</a></div>
+      <div><a href="#phase-1">仿真搭建</a><a href="#phase-2">PPO 与验收</a><a href="#phase-3">P3 适配</a><a href="#next">部署计划</a></div>
     </nav>
     <section class="phase" id="phase-1" aria-labelledby="stage-1">
-      <header><span>01 — 03</span><h2 id="stage-1">搭起仿真</h2><p>从手指第一次碰到大 M 开始，让机械臂学会看桌面、选抓法、绕开邻件。</p></header>
+      <header><span>01 — 03</span><h2 id="stage-1">搭起仿真</h2><p>先抓稳一件，再让零件换位、旋转、挤在一起。遇到手伸不进去的地方，我才开始改抓法和顺序。</p></header>
       <ol start="1">
         <li id="part-01"><a href="pick-mastery-01-scene.html">
           <span class="entry-no">01</span>
-          <span class="entry-text"><strong><span class="topic">在 MuJoCo 里搭起拼装台，</span><span class="topic">从抓稳一个大 M 开始</span></strong><span>我把拼板、手和 18 件零件放进同一个场景，先用三秒悬停检查双指接触，再让整桌零件都能被碰动。</span></span>
+          <span class="entry-text"><strong><span class="topic">在 MuJoCo 里搭起拼装台，</span><span class="topic">从抓稳一个大 M 开始</span></strong><span>我把机械臂、手和 18 件零件放到一张仿真桌上。先让大 M 悬停三秒，再逐对看开关 PPO 时它偏出去多远。</span></span>
           <img src="assets/pick-v1/lift.jpg" width="134" height="88" alt="" loading="lazy">
           <span class="entry-arrow" aria-hidden="true">↗</span>
         </a></li>
         <li id="part-02"><a href="pick-mastery-02-vision.html">
           <span class="entry-no">02</span>
-          <span class="entry-text"><strong><span class="topic">从分区扫描到双相机定位，</span><span class="topic">让机械臂自己找零件</span></strong><span>把 A 和 S 调换位置，固定顺序就靠不住了。我让 Gemini 2 看全桌，D405 移到近处，补上指尖挡住的细节。</span></span>
+          <span class="entry-text"><strong><span class="topic">从分区扫描到双相机定位，</span><span class="topic">让机械臂自己找零件</span></strong><span>把 A 和 S 对调，按位置认字就失灵了。我用两台相机一远一近，给 216 件零件各量了两次位置。</span></span>
           <img src="assets/pick-v1/inspection.jpg" width="134" height="88" alt="" loading="lazy">
           <span class="entry-arrow" aria-hidden="true">↗</span>
         </a></li>
         <li id="part-03"><a href="pick-mastery-03-planning.html">
           <span class="entry-no">03</span>
-          <span class="entry-text"><strong><span class="topic">给抓取留出一条退路，</span><span class="topic">从抓姿预检到中转换抓</span></strong><span>拼到第 16 件，大 M 和 A 都没路可走。我把手掌和另外三根手指算进去，试了换抓和分离两种处理办法。</span></span>
+          <span class="entry-text"><strong><span class="topic">给抓取留出一条退路，</span><span class="topic">从抓姿预检到中转换抓</span></strong><span>最后只剩大 M 和 A，轮廓相隔 6.793 毫米。两件都找到了，手却伸不进去。</span></span>
           <img src="assets/pick-v1/neighbors.jpg" width="134" height="88" alt="" loading="lazy">
           <span class="entry-arrow" aria-hidden="true">↗</span>
         </a></li>
       </ol>
     </section>
     <section class="phase" id="phase-2" aria-labelledby="stage-2">
-      <header><span>04 — 07</span><h2 id="stage-2">训练与整板验收</h2><p>把 PPO 放到入槽前的两次纠偏里，再把单件训练接回 18 件的完整流程。</p></header>
+      <header><span>04 — 07</span><h2 id="stage-2">训练与整板验收</h2><p>把放置拆成两次纠偏。在单件上选好策略，接回蓝黄混排的 V1，换十个新布局做整板验收。</p></header>
       <ol start="4">
         <li id="part-04"><a href="pick-mastery-04-feedback.html">
           <span class="entry-no">04</span>
-          <span class="entry-text"><strong><span class="topic">用 PPO 做两次纠偏，</span><span class="topic">把位置和转角分开看</span></strong><span>小 M 到松手前就偏了，A 却在松手时转了一下。我拆开这两段误差，分别试了关掉纠偏、直接补偿和 PPO。</span></span>
+          <span class="entry-text"><strong><span class="topic">用 PPO 做两次纠偏，</span><span class="topic">把位置和转角分开看</span></strong><span>小 M 松手前就偏了，A 在松手时转了一下。我拆开误差，又翻了 127 件对照里的策略调用记录。</span></span>
           <img src="assets/pick-v1/pinch.jpg" width="134" height="88" alt="" loading="lazy">
           <span class="entry-arrow" aria-hidden="true">↗</span>
         </a></li>
         <li id="part-05"><a href="pick-mastery-05-training.html">
           <span class="entry-no">05</span>
-          <span class="entry-text"><strong><span class="topic">在 MuJoCo 里续训 PPO，</span><span class="topic">只更新 96 个权重</span></strong><span>接触仿真练到 26,624 步后，再练 8,192 步反而丢了一项。我退回原来的模型，只让 96 个权重接着学。</span></span>
+          <span class="entry-text"><strong><span class="topic">在 MuJoCo 里续训 PPO，</span><span class="topic">最后一段只更新 96 个权重</span></strong><span>多练 8,192 步，“身”放得更居中，转角却超了线。我退回原来的模型，把小偏差和大偏差分开处理。</span></span>
           <img src="assets/pick-v1/inserts.jpg" width="134" height="88" alt="" loading="lazy">
           <span class="entry-arrow" aria-hidden="true">↗</span>
         </a></li>
         <li id="part-06"><a href="pick-mastery-06-assembly.html">
           <span class="entry-no">06</span>
-          <span class="entry-text"><strong><span class="topic">从全蓝到蓝黄混排，</span><span class="topic">跟完一整板的 18 次放置</span></strong><span>黄件就在手里，近景识别却连续落空。修好颜色筛选后，我顺着一板回放，把两次观测对上两次纠偏。</span></span>
+          <span class="entry-text"><strong><span class="topic">从全蓝到蓝黄混排，</span><span class="topic">跟完一整板的 18 次放置</span></strong><span>黄件明明捏在手里，相机却没给读数。我先修颜色筛选，再跟着第六板最后一块“心”看两次纠偏。</span></span>
           <img src="assets/pick-v1/heart.jpg" width="134" height="88" alt="" loading="lazy">
           <span class="entry-arrow" aria-hidden="true">↗</span>
         </a></li>
         <li id="part-07"><a href="pick-mastery-07-evaluation.html">
           <span class="entry-no">07</span>
-          <span class="entry-text"><strong><span class="topic">十板仿真验收，</span><span class="topic">把终检和落稳分开记</span></strong><span>V1 首次严格验收通过 9/10 板。把原轨迹从退手查到回零，180 件都留在槽里。两份记录的分歧集中在一块“心”。</span></span>
+          <span class="entry-text"><strong><span class="topic">十板仿真验收，</span><span class="topic">把终检和落稳分开记</span></strong><span>“心”比腕部终检的门槛多了 0.0134°。我保留首次成绩，又调出原轨迹，查手撤走后它有没有落到底。</span></span>
           <img src="assets/pick-v1/seated.jpg" width="134" height="88" alt="" loading="lazy">
           <span class="entry-arrow" aria-hidden="true">↗</span>
         </a></li>
       </ol>
     </section>
     <section class="phase" id="phase-3" aria-labelledby="stage-3">
-      <header><span>08 — 10</span><h2 id="stage-3">真机适配</h2><p>把手势换算到 P3 右手，在原来的十个布局里复测，再对照已有接口检查角度和时序。</p></header>
+      <header><span>08 — 10</span><h2 id="stage-3">P3 算法适配</h2><p>先沿旧轨迹查接触，再从相同布局重跑物理仿真。最后只取松手前的目标角度复算取整误差。</p></header>
       <ol start="8">
         <li id="part-08"><a href="pick-mastery-08-retarget.html">
           <span class="entry-no">08</span>
-          <span class="entry-text"><strong><span class="topic">把手势映射到 P3 右手，</span><span class="topic">沿旧轨迹逐帧检查</span></strong><span>按台架标定换算后，拇指弯到了旧模型够不到的位置。我沿原轨迹逐帧检查，保住了指尖接触，也找到了新的碰撞。</span></span>
+          <span class="entry-text"><strong><span class="topic">把手势映射到 P3 右手，</span><span class="topic">沿旧轨迹逐帧检查</span></strong><span>我在 V1 原轨迹上逐帧换手势。松手前两指都还碰着“心”，往前倒三秒，拇指却悬空了。</span></span>
           <img src="assets/pick-v1/wrist.png" width="134" height="88" alt="" loading="lazy">
           <span class="entry-arrow" aria-hidden="true">↗</span>
         </a></li>
         <li id="part-09"><a href="pick-mastery-09-dynamics.html">
           <span class="entry-no">09</span>
-          <span class="entry-text"><strong><span class="topic">P3 联动模型下的十板复测，</span><span class="topic">先放小 R，再放字牌</span></strong><span>五块板都停在第 17 件，剩下的恰好都是右侧小 R。我保留 PPO 权重，改了松手动作和两个局部顺序。</span></span>
+          <span class="entry-text"><strong><span class="topic">P3 联动模型下的十板复测，</span><span class="topic">给两个小 R 各留一个空位</span></strong><span>五板都差右侧小 R。我把字牌的松手动作拆开，再调整两对零件的先后顺序。附改序前后的同板回放。</span></span>
           <img src="assets/pick-v1/ordered.jpg" width="134" height="88" alt="" loading="lazy">
           <span class="entry-arrow" aria-hidden="true">↗</span>
         </a></li>
         <li id="part-10"><a href="pick-mastery-10-adapter.html">
           <span class="entry-no">10</span>
-          <span class="entry-text"><strong><span class="topic">v1.1.0 的算法适配层，</span><span class="topic">角度取整与控制时序</span></strong><span>我把松手前的目标角度截成整数。夹大 M 时，两个指腹标记点的间距多了 0.44 毫米，夹“身”时多了 1.09 毫米。接着再看张指的 960 毫秒。</span></span>
+          <span class="entry-text"><strong><span class="topic">v1.1.0 的算法适配层，</span><span class="topic">角度取整与控制时序</span></strong><span>手指目标角度截成整数，夹“身”的指腹标记点间距多了 1.09 毫米。我又从卸力开始，数到手腕抬起。</span></span>
           <img src="assets/pick-v1/pinch.jpg" width="134" height="88" alt="" loading="lazy">
           <span class="entry-arrow" aria-hidden="true">↗</span>
         </a></li>
@@ -158,7 +158,7 @@
     </section>
     <section class="outlook" id="next">
       <div><span>下一阶段 · 待更新</span><h2>真机部署</h2></div>
-      <div><p>v1.1.0 算法适配层已完成，真机尚未部署。前十篇的拼板画面都来自仿真。下一步我会在现场核对双相机标定、手指回读和手腕动作的时序，再从第一块大 M 开始记录上机过程。</p>
+      <div><p>v1.1.0 算法适配层已完成，真机尚未部署。十篇里的拼板画面都来自仿真。下一步我会在现场复核双相机标定、手指回读和手腕时序，再从第一块大 M 开始记录。</p>
       <a href="pick-mastery-09-dynamics.html#result">查看适配后的十板仿真记录 →</a></div>
     </section>
     <nav class="watch" aria-label="按内容跳转">
@@ -167,7 +167,9 @@
       <a href="pick-mastery-05-training.html#blend">策略混合演示 ↗</a>
       <a href="pick-mastery-06-assembly.html#pieces">18 件逐件点播 ↗</a>
       <a href="pick-mastery-07-evaluation.html#verdict">第六板的判定 ↗</a>
+      <a href="pick-mastery-08-retarget.html#heart-trace">“心”的五帧接触 ↗</a>
       <a href="pick-mastery-09-dynamics.html#opening">改序前的回放 ↗</a>
+      <a href="pick-mastery-10-adapter.html#timing">“身”的松手时序 ↗</a>
     </nav>
   </div>
 </article>

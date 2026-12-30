@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f9faf7">
   <title>PPO Sim-to-Real 04 · 用 PPO 做两次纠偏，把位置和转角分开看 · 余旺</title>
-  <meta name="description" content="小 M 到松手前就偏了，A 却在松手时转了一下。我拆开这两段误差，分别试了关掉纠偏、直接补偿和 PPO。">
+  <meta name="description" content="小 M 在松手前就偏了，A 在松手时转了一下。我把两段误差拆开，又查了 127 件对照里真正发出去的修正。">
   <link rel="canonical" href="https://2wangyu.github.io/pick-mastery-04-feedback.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="PPO Sim-to-Real 04 · 用 PPO 做两次纠偏，把位置和转角分开看">
-  <meta property="og:description" content="小 M 到松手前就偏了，A 却在松手时转了一下。我拆开这两段误差，分别试了关掉纠偏、直接补偿和 PPO。">
+  <meta property="og:description" content="小 M 在松手前就偏了，A 在松手时转了一下。我把两段误差拆开，又查了 127 件对照里真正发出去的修正。">
   <meta property="og:url" content="https://2wangyu.github.io/pick-mastery-04-feedback.html">
   <meta property="og:image" content="https://2wangyu.github.io/assets/pick-v1/pinch.jpg">
   <meta property="og:image:alt" content="入槽特写，手指把蓝色字母送到白色槽口上方">
@@ -17,8 +17,8 @@
   <link rel="next" href="pick-mastery-05-training.html">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
-  <link rel="stylesheet" href="assets/css/pick-mastery.css?v=ppo1230d">
-  <script defer src="assets/js/pick-mastery.js?v=ppo1230d"></script>
+  <link rel="stylesheet" href="assets/css/pick-mastery.css?v=ppos1230a">
+  <script defer src="assets/js/pick-mastery.js?v=ppos1230a"></script>
 </head>
 <body id="top">
 <a class="skip" href="#story">跳到正文</a>
@@ -60,30 +60,30 @@
           <div><h3>A <span>一松手，角度变了</span></h3>
             <p>入槽 8.60 毫米。横向误差倒是从 0.868 缩到了 0.219 毫米，转角误差却从 <strong>1.05° 增到 1.73°</strong>。只看中心点，我会以为它放得更好了。</p></div>
         </div>
-        <p>我把 8 块旧板上 144 次放置都拆开看。头 0.24 秒，手指刚开始张开，零件平均横移了 0.741 毫米。等手完全撤开，再到最后一帧，横向位移最大也只有 0.000751 毫米。小 M 在张指前就偏了，A 的转角却是在头 0.24 秒里变大的。</p>
-        <p>我又在同一个策略分支上，把 36 个单件案例各跑了三遍。三遍只改第一次张指的时长。</p>
+        <p>我把 8 块旧板上 144 次放置都拆开看。头 0.24 秒，两指先卸掉夹紧时多加的那点力，零件平均横移了 0.741 毫米。等手完全撤开，再到最后一帧，横移最大也只有 0.000751 毫米。这里量的是一段时间里零件动了多远，落点离槽中心多远要另算。</p>
+        <p>后来我拿 <a href="pick-mastery-05-training.html#lineage">34,816 步那条训练分支</a>做过一次对照。36 个单件案例各跑三遍，每一遍只改开头这段卸力时间。卸完力，手指还要继续张开。</p>
         <table>
-          <caption>同一批单件仿真 · 34,816 步分支</caption>
-          <thead><tr><th scope="col">张指用时</th><th scope="col">通过数</th><th scope="col">张指时平均<br>横移 / mm</th><th scope="col">最终最大<br>平面误差 / mm</th></tr></thead>
+          <caption>36 个单件案例 × 3 种卸力时间 · 共 108 次放置</caption>
+          <thead><tr><th scope="col">卸力时间</th><th scope="col">通过数</th><th scope="col">卸力时平均<br>横移 / mm</th><th scope="col">最终最大<br>平面误差 / mm</th></tr></thead>
           <tbody>
             <tr><th scope="row">0.16 秒</th><td>35/36</td><td>0.730</td><td>1.030</td></tr>
             <tr class="kept"><th scope="row">0.24 秒</th><td>35/36</td><td>0.846</td><td>0.942</td></tr>
             <tr><th scope="row">0.36 秒</th><td>31/36</td><td>0.966</td><td>0.997</td></tr>
           </tbody>
         </table>
-        <p>慢下来少过了 4 件。快一点，平均横移小了，最差那件却偏得更远。我保留 0.24 秒，把注意力往前挪到手还捏着零件的那一刻。</p>
+        <p>比起 0.24 秒，慢一点少过了 4 件。快一点，平均横移小了，最差那件却偏得更远。我保留了 0.24 秒，回去查松手之前的动作。<a href="pick-mastery-10-adapter.html#timing">第 10 篇</a>里，我用一块“身”字牌把从卸力到退手的时间逐段标了出来。</p>
       </section>
 
       <section id="trigger">
         <h2>相机量到了偏差，修正量一直为零</h2>
         <p>那块小 M 所在的板，第一件放的是小 R，落定时横向偏了约 0.95 毫米。回头看它在槽口上方的两次动作，X、Y 和转角，六个数全是零。</p>
         <p>旧程序在策略前设了个开关。两次观测换算到接触位置，平面偏差只有 0.244 和 0.186 毫米，都没到 1.08 毫米的触发线。角度也没到 1.38°，另一个补偿条件同样没满足。两次反馈都有记录，策略一次都没被调用。</p>
-        <p>后来我把判断拆开。相机先确认这次观测值得信任，有效才交给策略。控制器再限制每步能动的幅度。这样我能从记录里分清一次零修正究竟来自观测被拦下，还是策略算出来的动作很小。</p>
+        <p>所以我后来在日志里把三件事分开记。观测是否有效、策略调用次数和手腕最终的修正量。光看最后的零，分不清是前面就停了，还是策略算出来的动作很小。</p>
       </section>
 
       <section id="control">
         <h2>留给 PPO 的只有平面上的三个数</h2>
-        <p>这条策略从手里已经拿稳一件开始。第一步，在槽口上方悬停，D405 看一次。第二步，下降后再看一次。两次都只改 X、Y 和绕竖直轴的转角。插入深度、张指时机和手臂路径，仍由控制器决定。</p>
+        <p>放置策略从手里已经拿稳一件开始。到槽口上方悬停时，腕上的 D405 看一次，下降后再看一次。每次观测有效，PPO 才有机会改 X、Y 和绕竖直轴的转角。插入深度、张指时机和手臂路径，仍由控制器决定。</p>
         <table class="delta"><caption>V1 的纠偏限幅 · X、Y 各自限幅</caption><thead><tr><th scope="col">阶段</th><th scope="col">每轴平移</th><th scope="col">平面转角</th></tr></thead><tbody>
         <tr><th scope="row">悬停时单步</th><td>2.25 mm</td><td>3.40°</td></tr>
         <tr><th scope="row">下降后单步</th><td>0.90 mm</td><td>1.45°</td></tr>
@@ -92,21 +92,22 @@
       </section>
 
       <section id="comparison">
-        <h2>给直接补偿也留一组</h2>
-        <p>最简单的做法是量到往右偏，就向左补。我在早期版本上把它和 PPO 放到一起测。180 件里有 127 件可以复用同一抓法，我让三组从相同的抓取条件开始。</p>
+        <h2>三组都过了 126 件，先看策略调用了几次</h2>
+        <p>相机量到零件往右偏，直接向左补，就是我的对照组。我取了早期 G 版的 10 个布局。180 件里有 53 件没法用同一抓法配对，剩下 127 件分别关掉纠偏、直接补偿和交给 PPO。先按常规条件放一轮，再给平面位置加上 2 毫米的跟踪偏差，转角加上 +3° 或 −3°。</p>
         <table>
-          <caption>早期放置对照 · 180 件中有 53 件无法同抓法配对</caption>
+          <caption>G 版单件对照 · 每列都用相同的 127 件</caption>
           <thead><tr><th scope="col">单件通过数</th><th scope="col">关掉纠偏</th><th scope="col">直接补偿</th><th scope="col">PPO</th></tr></thead>
           <tbody>
             <tr><th scope="row">常规条件</th><td>126/127</td><td>126/127</td><td>126/127</td></tr>
             <tr><th scope="row">加入跟踪偏差</th><td class="rust">2/127</td><td>122/127</td><td>122/127</td></tr>
           </tbody>
         </table>
-        <p>加了跟踪偏差，关掉纠偏只过 2 件，打开后两种办法都过了 122 件。<strong>这组数据支持在放置前纠偏，PPO 和直接补偿打平。</strong></p>
-        <p>回到开头的小 M 和 A，指尖上的摩擦、松手时的转动都会影响最后的落点。我接下来把评分放到松手以后，让这两步动作一起为最终位置负责。</p>
+        <p>常规条件下，PPO 组收到了 254 次有效观测。旧程序的开关一次都没触发，<strong>策略实际调用了 0 次</strong>。直接补偿组也没动。三列一样高，原因就在这里。</p>
+        <p>加上跟踪偏差，两种纠偏方法各发出 254 次非零修正。把零件一一对齐，两边都过的有 121 件，各自单独过了 1 件，还有 4 件都没过。关掉纠偏只剩 2 件能过。</p>
+        <p>这次对照让我保留了放置前的纠偏。至于选直接补偿还是 PPO，单看通过数还分不出来。回到开头那块 A，手里的位置补对了，松手时还是可能转歪。我想让策略也把松手以后的结果算进去。</p>
       </section>
       <div class="endnote">
-        <p><strong>本篇记录</strong>　8 板共 144 次放置的分段测量、36 个张指时长对照案例，以及 127 件同抓法对照。</p>
+        <p><strong>本篇记录</strong>　8 板的分段位移、36 例卸力时间对照、127 件同抓法配对。后文的 V1 十板从新布局整板起跑，另行计分。</p>
       </div>
       <nav class="turn-page" aria-label="系列篇目">
         <a rel="prev" href="pick-mastery-03-planning.html"><span>← 上一篇 · 03</span>给抓取留出一条退路</a>

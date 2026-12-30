@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f9faf7">
-  <title>PPO Sim-to-Real 05 · 在 MuJoCo 里续训 PPO，只更新 96 个权重 · 余旺</title>
-  <meta name="description" content="接触仿真练到 26,624 步后，再练 8,192 步反而丢了一项。我退回原来的模型，只让 96 个权重接着学。">
+  <title>PPO Sim-to-Real 05 · 在 MuJoCo 里续训 PPO，最后一段只更新 96 个权重 · 余旺</title>
+  <meta name="description" content="多练 8,192 步，“身”放得更居中，转角反而超了线。我退回分叉处，只让动作网络里的 96 个权重继续学。">
   <link rel="canonical" href="https://2wangyu.github.io/pick-mastery-05-training.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="PPO Sim-to-Real 05 · 在 MuJoCo 里续训 PPO，只更新 96 个权重">
-  <meta property="og:description" content="接触仿真练到 26,624 步后，再练 8,192 步反而丢了一项。我退回原来的模型，只让 96 个权重接着学。">
+  <meta property="og:title" content="PPO Sim-to-Real 05 · 在 MuJoCo 里续训 PPO，最后一段只更新 96 个权重">
+  <meta property="og:description" content="多练 8,192 步，“身”放得更居中，转角反而超了线。我退回分叉处，只让动作网络里的 96 个权重继续学。">
   <meta property="og:url" content="https://2wangyu.github.io/pick-mastery-05-training.html">
   <meta property="og:image" content="https://2wangyu.github.io/assets/pick-v1/inserts.jpg">
   <meta property="og:image:alt" content="仿真中，指尖正在将黄色大 M 放进拼板">
@@ -17,8 +17,8 @@
   <link rel="next" href="pick-mastery-06-assembly.html">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
-  <link rel="stylesheet" href="assets/css/pick-mastery.css?v=ppo1230d">
-  <script defer src="assets/js/pick-mastery.js?v=ppo1230d"></script>
+  <link rel="stylesheet" href="assets/css/pick-mastery.css?v=ppos1230a">
+  <script defer src="assets/js/pick-mastery.js?v=ppos1230a"></script>
 </head>
 <body id="top">
 <a class="skip" href="#story">跳到正文</a>
@@ -32,8 +32,8 @@
   <header class="opening" id="replay">
     <div class="intro">
       <div class="kicker"><a href="pick-mastery-v1.html">PPO Sim-to-Real</a><span>/</span>05 · 策略训练</div>
-      <h1>在 MuJoCo 里续训 PPO<span>只更新 96 个权重</span></h1>
-      <p>我从一个练了 26,624 步的模型接着往下跑。多练 8,192 步以后，最难的那批样本全过了，原本能放好的“身”却从偏 0.282° 变成了偏 1.253°。我回去翻了那两份训练记录。</p>
+      <h1>在 MuJoCo 里续训 PPO<span>最后一段只更新 96 个权重</span></h1>
+      <p>我从练了 26,624 步的模型接着往下跑。多练 8,192 步，重点看的 15 项前后都过了，常规样本却少过了一个。我翻出那块“身”字牌，中心偏差从 0.484 毫米缩到 0.057 毫米，转角却从 0.282° 增到 1.253°。</p>
       <div class="byline">余旺 <span>·</span> <time datetime="2026-12-30">2026.12.30</time><span>·</span><a href="pick-mastery-v1.html#part-05">系列目录 ↗</a></div>
     </div>
     <figure class="learn-plot" aria-label="同一批 123 个单件开发案例，四种策略分别失败 11、1、2、0 项">
@@ -57,7 +57,7 @@
     <div class="story" id="story">
       <section id="training">
         <h2>先让一次动作真的能改变得分</h2>
-        <p>前面抓法排序的 PPO，一回合只选一次抓姿。这里训练放置，<strong>一个回合是一件零件，两次决策</strong>。我先在简化环境里跑了 640 轮、327,680 个两步回合，用选出的第 580 轮作为接触仿真的起点。</p>
+        <p>抓法排序时，PPO 一回合选一次抓姿。练放置时，<strong>一回合放一件，策略做两次决定</strong>。我先在简化环境里每轮采 512 个回合，640 轮共 327,680 个回合，选出第 580 轮的模型，再转到 MuJoCo 里练接触。</p>
         <p>进入 MuJoCo，我先拿同一个 R 做检查。关掉纠偏，落位偏了约 0.95 毫米。加一点修正，误差降到约 0.56 毫米，奖励也跟着变了。确认指令确实作用在那件零件上，我才开始更新权重。</p>
         <p>一次训练里，程序先找好能夹住它的手型，把它送到槽口上方。策略修正两次，控制器继续下插、张指、退手。零件落定后再打分。要入座、满足接触和安全条件，平面误差小于 0.85 毫米，转角误差小于 1.1°。落点偏得远、修正动作过大都会扣分。</p>
         <p>仿真器能读到每块零件的真实位姿，我用这些数据复位和评分。轮到策略做决定，能拿到的是相机量到的偏差、独立预演的预测、上次的动作和抓姿等信息。这一层区分很重要，真机相机能给我一张图，没法给我一行标准答案。</p>
@@ -65,7 +65,7 @@
 
       <section id="lineage">
         <h2>把八段接续训练串起来</h2>
-        <p>训练分支多了以后，我沿着最后用到的模型往回找，核对每段启动时读入的模型和上一段保存的模型，再用回合长度核算新增步数。这样接起来，主线一共 28,568 步，折合 14,284 个单件回合。</p>
+        <p>我沿着最终用到的模型往前找，把每段读入的模型和上一段存下的模型逐一核对。八段接起来，MuJoCo 里一共 <strong>28,568 次策略决策</strong>，折合 14,284 个单件回合。表里的一步指策略做一次决定。仿真器每 2 毫秒推进一次，另计。</p>
         <details class="notes"><summary>展开八段训练和最后一轮采样记录</summary><div>
             <table class="lineage">
               <caption>沿保存的模型往前追 · 8 段接续训练</caption>
@@ -90,9 +90,10 @@
 
       <section id="blend">
         <h2>让新策略只接手更大的偏差</h2>
-        <p>出问题的 34,816 步版本，是从 26,624 步拉出去的另一条分支。我退回分叉点，盯住预测的 X、Y 偏差。这两个输入各连着第一层的 48 个节点，这次动作网络里只让这 <strong>2 × 48 个权重</strong>继续学。</p>
-        <p>6 个训练布局、108 个单件任务，加入正反方向的偏移，接着练了上面的 1,944 步。整套换成 28,568 步的版本，“身”在另一组固定检查里还是偏了 1.152°，刚越过 1.1° 的线。</p>
-        <p>原训练记录里预测的平面偏差最大约 0.41696 毫米。新训练加的扰动半径是 0.520 毫米。我把两者之间留成过渡区。预测偏差不超过 0.417 毫米，沿用原版。达到 0.520 毫米，由新版接手。中间平滑混合两版网络第一层的输出。</p>
+        <p>开头的 34,816 步版本从第七段岔了出去。继续练，位置准了，转角却超了 1.1°。这次我退回 26,624 步，把改动缩到预测的 X、Y 偏差上。两个输入各连着第一层的 48 个节点，最后一段只更新动作网络里这 <strong>2 × 48 个权重</strong>。</p>
+        <p>我在 6 个训练布局的 108 个单件任务上加了正反方向的偏移，续练了 1,944 步。整套换成这个 28,568 步的模型，拿 36 项固定样本检查，“身”偏了 1.152°。这次用的布局与开头相同，扰动条件不同。我得给小偏差留一条走原策略的路。</p>
+        <p>原训练记录里，预测的平面偏差最大约 0.41696 毫米。续训加的扰动半径是 0.520 毫米。我把两者之间留成过渡区。偏差不超过 0.417 毫米沿用原版，达到 0.520 毫米完全交给新版，中间平滑混合两版网络第一层的输出。</p>
+        <p>这样组合，两边的权重都不用再练。刚才那组固定检查里，“身”的转角误差回到 0.110°。</p>
         <figure class="routing">
           <figcaption><strong>两版策略在第一层的占比</strong>拖动滑块或代入一件零件。比如第六板的 A，新版占约 22%。</figcaption>
           <div class="slider" hidden>
@@ -105,14 +106,14 @@
               <button type="button" data-mm="0.4482">第 6 板 · A</button>
               <button type="button" data-mm="0.9323">第 9 板 · 心</button>
             </div>
-            <p class="hint">滑块只演示混合比例。两块“心”来自不同的板。</p>
+            <p class="hint">滑块只演示混合比例。例子取自后来 V1 的十板记录，两块“心”来自不同的板。</p>
           </div>
         </figure>
       </section>
 
       <section id="paired">
         <h2>让四套策略遇到相同的偏差</h2>
-        <p>我把四种方案放回相同的场景，用同样的初始观测、传感器扰动和摩擦条件比较。三组常规各 36 件，三组重点各 5 件。</p>
+        <p>再回到开头那批开发样本。常规的 36 项、重点看的 5 项各配三组扰动，合起来是 108 + 15 = 123 项。每个方案都从同样的初始观测、传感器扰动和摩擦条件开始。</p>
         <table class="paired">
           <caption>六组单件开发对照 · 每行是同样的 123 项</caption>
           <thead><tr><th scope="col">放置策略</th><th scope="col">常规</th><th scope="col">重点</th><th scope="col">合计</th></tr></thead>
@@ -123,11 +124,12 @@
             <tr class="kept"><th scope="row">两版按偏差组合</th><td>108/108</td><td>15/15</td><td>123/123</td></tr>
           </tbody>
         </table>
-        <p>组合以后，那块固定检查里的“身”回到了 0.110°。我最终保留了 26,624 和 28,568 步这两版。用于选方案的 123 项全部通过，每项只放一件。</p>
-        <p>整板拼装时，刚放好的零件会变成下一次抓放的障碍。还有一件训练时没碰到的事。实物有蓝黄两种颜色，早期版本一直在找蓝色。</p>
+        <p>开头那块“身”，组合后又回到 0.282°。我还找到了 26,624 步那版唯一没过的一件，是 A。平面误差从 0.899 毫米降到 0.697 毫米，进了 0.85 毫米的线。</p>
+        <p>我据此选了组合策略。<strong>123/123 是我反复用来选方案的单件成绩。</strong>拼整板时，刚放好的字会挡住下一件，手也得从它们之间退出来。这些麻烦，单独练放置时都碰不到。</p>
+        <p>把整套程序放回桌面，最先出问题的却是颜色。以前用的全是蓝件，实物里还有黄色。</p>
       </section>
       <div class="endnote">
-        <p><strong>本篇记录</strong>　八段接续训练、最后一次续训的回合记录和六组配对开发样本。图中每种策略都测试了同样的 123 项。</p>
+        <p><strong>本篇记录</strong>　八段接续训练、36 项固定检查和六组单件开发对照。34,816 步是另一条分支，最终组合用的是 26,624 步和 28,568 步两个模型。</p>
       </div>
       <nav class="turn-page" aria-label="系列篇目">
         <a rel="prev" href="pick-mastery-04-feedback.html"><span>← 上一篇 · 04</span>用 PPO 做两次纠偏</a>

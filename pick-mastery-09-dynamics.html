@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f9faf7">
-  <title>PPO Sim-to-Real 09 · P3 联动模型下的十板复测，先放小 R，再放字牌 · 余旺</title>
-  <meta name="description" content="五块板都停在第 17 件，剩下的恰好都是右侧小 R。我保留 PPO 权重，改了松手动作和两个局部顺序。">
+  <title>PPO Sim-to-Real 09 · P3 联动模型下的十板复测，给两个小 R 各留一个空位 · 余旺</title>
+  <meta name="description" content="我先改了四块字牌的松手动作。还有五板各差一个右侧小 R，得在放“智”之前，给拇指留条路。">
   <link rel="canonical" href="https://2wangyu.github.io/pick-mastery-09-dynamics.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="PPO Sim-to-Real 09 · P3 联动模型下的十板复测，先放小 R，再放字牌">
-  <meta property="og:description" content="五块板都停在第 17 件，剩下的恰好都是右侧小 R。我保留 PPO 权重，改了松手动作和两个局部顺序。">
+  <meta property="og:title" content="PPO Sim-to-Real 09 · P3 联动模型下的十板复测，给两个小 R 各留一个空位">
+  <meta property="og:description" content="我先改了四块字牌的松手动作。还有五板各差一个右侧小 R，得在放“智”之前，给拇指留条路。">
   <meta property="og:url" content="https://2wangyu.github.io/pick-mastery-09-dynamics.html">
   <meta property="og:image" content="https://2wangyu.github.io/assets/pick-v1/ordered.jpg">
   <meta property="og:image:alt" content="右侧小 R 已经入槽，P3 仿真手在它旁边放置黄色智字牌">
@@ -17,8 +17,8 @@
   <link rel="next" href="pick-mastery-10-adapter.html">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
-  <link rel="stylesheet" href="assets/css/pick-mastery.css?v=ppo10b">
-  <script defer src="assets/js/pick-mastery.js?v=ppo1230d"></script>
+  <link rel="stylesheet" href="assets/css/pick-mastery.css?v=ppos1230a">
+  <script defer src="assets/js/pick-mastery.js?v=ppos1230a"></script>
 </head>
 <body id="top">
 <a class="skip" href="#story">跳到正文</a>
@@ -31,9 +31,9 @@
 <article class="episode">
   <header class="opening" id="replay">
     <div class="intro">
-      <div class="kicker"><a href="pick-mastery-v1.html">PPO Sim-to-Real</a><span>/</span>09 · 适配复测</div>
-      <h1>P3 联动模型下的十板复测<span>先放小 R，再放字牌</span></h1>
-      <p>第二轮复测结束，十板里有五板都停在 17 件。我按顺序把五份记录摊开，最后空着的格子完全一样，都是 ROBOT 开头那个小 R。</p>
+      <div class="kicker"><a href="pick-mastery-v1.html">PPO Sim-to-Real</a><span>/</span>09 · 动态复测</div>
+      <h1>P3 联动模型下的十板复测<span>给两个小 R 各留一个空位</span></h1>
+      <p>有五板卡在同一个地方。每板都已经放好 17 件，桌上只剩一个小 R。第 8 板的回放里，拇指要经过的地方，刚刚放进了一块“智”。</p>
       <div class="byline">余旺 <span>·</span> <time datetime="2026-12-30">2026.12.30</time><span>·</span><a href="pick-mastery-v1.html#part-09">系列目录 ↗</a></div>
     </div>
     <figure class="film lead-film">
@@ -48,7 +48,7 @@
         <button type="button" data-seek="12" aria-controls="after-order">最后放“心”</button>
         <button type="button" data-seek="18" aria-controls="after-order">看整板</button>
       </div>
-      <figcaption id="after-order-caption">第 8 板改序后的仿真节选 · 入槽原速，转场加速 <a href="assets/pick-v1/ordered.mp4">单看视频 ↗</a></figcaption>
+      <figcaption id="after-order-caption">第 8 板 · 调整顺序后。入槽原速，转场加速 <a href="assets/pick-v1/ordered.mp4">单看视频 ↗</a></figcaption>
     </figure>
   </header>
   <div class="reading">
@@ -57,24 +57,25 @@
       <a href="#opening"><span>02</span> 分段松手</a>
       <a href="#order"><span>03</span> 两处顺序</a>
       <a href="#result"><span>04</span> 十板复测</a>
-      <a href="#deployment"><span>05</span> 上机前的检查</a>
+      <a href="#deployment"><span>05</span> 回看第六板</a>
       <a class="up" href="pick-mastery-v1.html#part-09">全部篇目 ↗</a>
     </nav>
     <a class="chapter-return" href="#contents" hidden><span></span>本篇目录 ↑</a>
     <div class="story" id="story">
       <section id="dynamics">
         <h2>让零件跟着这一次的接触走</h2>
-        <p>上一轮我把 P3 手势套到旧轨迹上，能查出拇指扫到了邻件。接下来我保留 V1 的 PPO 权重、两次纠偏和蓝黄识别，换上 P3 右手联动模型，用原来的十个布局，从零位重新开始。</p>
-        <p>每次抓取先解出张开、接触、夹紧和释放时的候选值。接触时算一次腕部平移，后面收紧和张开沿用这个参照。手指在通道之间平滑过渡，仿真每 2 毫秒按标定曲线更新六个驱动角，再通过五个弹性联动约束，算出接触受力后的姿态。</p>
-        <p>零件只在开局摆一次。被手指碰动，下一次相机看到的就是变了的位置。原来的抓取顺序和纠偏指令都不拿来照着走。</p>
-        <p>这一轮我事先定下整板条件。18 件都要在退手后留在对应槽内，最后触底落稳。执行时继续检查碰撞、抓稳和路径，中途停在 17 件算未完成。相机终检的偏差单独记下来，方便追查。</p>
+        <p><a href="pick-mastery-08-retarget.html#heart-trace">上一回</a>换了手势，零件还摆在旧轨迹里。这次我保留 V1 的 PPO 权重和蓝黄识别，换上 P3 右手联动模型。从机械臂零位出发，重新看桌面、选顺序、规划和执行。开局摆好零件后，碰动哪一件，下一张图里它就在哪儿。</p>
+        <p>以前静态检查可以每一帧挪手腕。这次每抓一件，只在两指刚接触时算一次腕部平移，夹紧和张开都沿用这个参照。仿真每 2 毫秒按标定曲线更新六个驱动角，另外五个关节通过弹性约束跟着动，碰到零件后还能受力偏转。</p>
+        <p>为了让三组方案从同样的地方起步，我复用了 V1 的十个布局。三组开局的 10 对 Gemini 2 彩色图和深度图、69 帧 D405 近景逐一核对，内容都相同。后面走哪条路、手里偏多少，各自重新算。</p>
+        <p>这轮事先定好，整板要走完，18 件从退手到回位都得留在各自槽内，最后触底、停稳。抓稳、避碰和路径检查照常执行。原来的位姿检查和相机终检另留一份成绩。</p>
       </section>
 
       <section id="opening">
-        <h2>第一处干涉出在张开手指时</h2>
-        <p>直接沿用原来的张开幅度，十板只完成一板。最麻烦的是四块 42 毫米见方的字牌。手指还在槽口时就完全打开，换过联动关系的拇指可能从旁边的字母上扫过去。</p>
-        <p>我把这四块字牌的松手分成两段。先解除夹紧时的预紧，让手势从接触位向全开位走一半。手竖直退出 95 毫米，离开字母以后再完全张开。这里的一半指两个目标手势之间的插值比例。预测场景和正式仿真都按同一套动作检查。</p>
-        <p>这次通过了 5 板。第 1、2、4、8、9 板全都停在 17 件。下面这段是其中的第 8 板。“智”已经在槽里，右侧小 R 还在桌上，换了几次落脚处也没送进去。</p>
+        <h2>先给拇指留出退路</h2>
+        <p>第一组沿用原来的张开幅度，只完成 1 板。8 板找不到通过检查的路径，另 1 板是第 4 板，提起悬停时没能确认抓稳。</p>
+        <p>我去翻规划器淘汰掉的动作。四块 42 毫米见方的字牌进槽以后，拇指如果原地完全张开，很容易扫到旁边的字母。同一块字牌可以试很多条路，这些在预演里被挡下的动作都没交给机械臂执行。</p>
+        <p>我把这四块字牌的松手拆开。先卸掉预紧，手指从接触位往全开位只走一半，手腕竖直退出 95 毫米，再完全张开。第二组把这个动作同时用在预演和执行里，整板完成了 5 板。</p>
+        <p>剩下的第 1、2、4、8、9 板，才是开头那五板。每板第 18 件都是右侧小 R，都没找到能通过检查的路径。看第 8 板，“智”先占了位置，小 R 在桌上换了落脚处，还是没路。</p>
         <figure class="film inline-film">
       <div class="screen">
         <video id="before-order" width="828" height="530" style="aspect-ratio:828/530" controls muted playsinline preload="none" src="assets/pick-v1/blocked.mp4" poster="assets/pick-v1/blocked.jpg" aria-label="第八板原顺序的仿真节选，先放智，右侧小 R 中转后仍留在桌上" aria-describedby="before-order-caption">
@@ -84,18 +85,18 @@
       <div class="controls" role="group" aria-label="第八板原顺序的仿真节选，先放智，右侧小 R 中转后仍留在桌上，片内跳转" hidden>
         <button type="button" data-seek="0" aria-controls="before-order">先放“智”</button>
         <button type="button" data-seek="4.8" aria-controls="before-order">小 R 中转</button>
-        <button type="button" data-seek="9.6" aria-controls="before-order">停在 17 件</button>
+        <button type="button" data-seek="9.6" aria-controls="before-order">还差小 R</button>
       </div>
       <figcaption id="before-order-caption">同一布局 · 已改分段松手，尚未调整放置顺序 <a href="assets/pick-v1/blocked.mp4">单看视频 ↗</a></figcaption>
     </figure>
       </section>
 
       <section id="order">
-        <h2>给两块小 R 各留一块空位</h2>
-        <p>我把板框和抓小 R 的手势叠着看。板上有两个小 R，左边的是 MASTERY 里的 R，右边的是 ROBOT 开头的 R。用这套手型进槽，拇指会借用旁边一块方牌上方的空间。先把方牌填满，后面那个 R 就很难放了。</p>
+        <h2>只加两条先后关系</h2>
+        <p>我把抓小 R 的手势叠到板框上。右侧小 R 对应 ROBOT 的开头，送它进槽时拇指要借用“智”上方的空间。左侧那块在 MASTERY 里，旁边对应的是“心”。</p>
         <div class="priority" aria-label="两条分别生效的放置顺序"><div><b>左侧</b><span>MASTE<em>R</em>Y</span><small>先于</small><strong>心</strong></div><div><b>右侧</b><span><em>R</em>OBOT</span><small>先于</small><strong>智</strong></div></div>
-        <p>我只加了这两条先后关系。左右两组之间照常选，字牌挡着别的散件也可以先中转。判断只用固定槽位和当前已经放好的清单，换了布局还能重新排。</p>
-        <p><a href="pick-mastery-09-dynamics.html#replay">回看第 8 板改序后的片段</a>，这次右侧小 R 排到第 11 件，中间还放了大 R，第 13 件才轮到“智”。另一组一直等到最后，左侧小 R 和“心”分别是第 17、18 件。我只给这两组各留了一个空位，其他十几件仍由规划器现场排序。</p>
+        <p>于是我让右边的 R 先于“智”，左边的 R 先于“心”。两组之间互不约束。字牌挡住了桌上的散件，仍然可以先把它移到别处。</p>
+        <p><a href="#replay">回看改序后的第 8 板</a>，“身”第 10 个就放好了。第 11 个是右侧小 R，隔着一个大 R，第 13 个才放“智”。另一组等到最后，左侧小 R 第 17 个，“心”第 18 个。</p>
       </section>
 
       <section id="result">
@@ -105,28 +106,47 @@
         <tbody><tr><th scope="row">原松手开度</th><td>1/10</td><td>163</td><td>78</td></tr>
         <tr><th scope="row">字牌分段松手</th><td>5/10</td><td>175</td><td>52</td></tr>
         <tr class="kept"><th scope="row">再给小 R 留位</th><td>10/10</td><td>180</td><td>41</td></tr></tbody></table>
-        <p>“完成放置”包含停机前已经放下的件。只有走完整个流程，才能一直查到回位。最后这组十板全部走完，68 件蓝、112 件黄，<strong>180/180 件</strong>退手后都留在对应槽内，最后触底落稳。</p>
-        <p>我又把保存的控制记录按 2 毫秒一步独立重放，共 1,681,697 步，和每 24 毫秒保存一次的检查结论一致。这一次有 360 个纠偏时刻，实际用了 355 次策略输出，另外 5 次保留上一次的修正。</p>
-        <p>三组都用了开发时见过的十个布局。调整的是手指张开的时机和小 R 的放置顺序，PPO 权重没动。<a href="pick-mastery-07-evaluation.html#boards">V1 的 9/10</a>还包含当时的相机终检，把这套检查放回来，结果会变。</p>
-        <h3>零件都放稳了，严格检查只过了两板</h3>
-        <p>我把两次运行里的同名检查项放在一起。V1 后来补做了落稳复核，P3 复测时把落稳定为主判定，旧控制器的严格结果也保留了下来。</p>
+        <p>前两组的 163 和 175 件，连中途停下时已经放好的也算在内。最后一组十板全程走完，我才能把 <strong>180/180 件</strong>都从退手查到回位。三组预演里，字牌张指时因接触被拦下的候选分别有 2,008、8、11 条。各组尝试的候选总数不同，这些次数不能当碰撞率。实际执行中三组都没有记录到意外碰撞。</p>
+        <p>最后一组留了 140,138 帧状态，每 24 毫秒一帧。我又从头重放 1,681,697 个控制步，每 2 毫秒查一次，180 件的落稳判定都没变。</p>
+        <p>我还数了这次的策略调用。360 次纠偏机会中实际用了 355 次，另 5 次沿用上次修正。<a href="pick-mastery-06-assembly.html#calls">第 6 篇的 359 次</a>属于原 V1。两次运行用同一份策略权重，看到的手内姿态已经不同了。</p>
+        <h3>把原来的终检加回来</h3>
+        <p><a href="pick-mastery-07-evaluation.html#boards">V1 首次验收</a>按原严检计分，落稳是事后查的。P3 这次先看落稳。下表每行按同一条件对照，右列只取改完顺序的最后一组。</p>
         <table class="standards"><caption>同十个仿真布局 · 两次独立执行</caption><thead><tr><th scope="col">检查项</th><th scope="col">原 V1</th><th scope="col">P3 适配后</th></tr></thead><tbody>
         <tr><th scope="row">入槽落稳</th><td>180/180 件</td><td>180/180 件</td></tr>
         <tr><th scope="row">按落稳计整板</th><td>10/10 板</td><td>10/10 板</td></tr>
         <tr><th scope="row">腕部终检</th><td>179/180 件</td><td>171/180 件</td></tr>
         <tr><th scope="row">按旧严检计整板</th><td>9/10 板</td><td class="rust">2/10 板</td></tr>
         </tbody></table>
-        <p>第 5、8 板同时通过了两套检查。剩下八板都至少有一件没过腕部终检，其中四板在退手时也有零件超出原来的位姿要求。例如第 2 板的“能”已经触底落稳，D405 量到的偏航却有 1.493°，超过原来 1.35° 的线。</p>
-        <p>我解决了手张开时的干涉，也给最后一件留出了路。现在这只手能把整板放完，放正的精度和相机的判定仍得逐件核对。上机后我会继续把这两项分开记。</p>
+        <p>第 5、8 板两项都过。其余八板共 9 件没过腕部终检，8 件是偏航绝对值达到或超过 1.35°，还有第 7 板的“身”平面偏了 1.063 毫米，超过 0.95 毫米。第 1、4、6、7 板在退手时也有位姿超差，已经算在这八板里。</p>
+        <details class="notes"><summary>展开十板的放置件数和腕部终检</summary><div>
+          <table class="board-audit">
+            <caption>前两组记录已放件数。留位后每板放完 18 件，末列列出腕部终检未过的零件。</caption>
+            <thead><tr><th scope="col">板号</th><th scope="col">原开度</th><th scope="col">分段后</th><th scope="col">留位后 · 腕部终检</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">1</th><td>16</td><td>17</td><td>能 +1.519°</td></tr>
+            <tr><th scope="row">2</th><td>16</td><td>17</td><td>能 +1.493°</td></tr>
+            <tr><th scope="row">3</th><td>18</td><td>18</td><td>智 +1.407°</td></tr>
+            <tr><th scope="row">4</th><td>13</td><td>17</td><td>T −1.511°</td></tr>
+            <tr class="kept"><th scope="row">5</th><td>17</td><td>18</td><td>全部通过</td></tr>
+            <tr><th scope="row">6</th><td>16</td><td>18</td><td>能 +1.373°</td></tr>
+            <tr><th scope="row">7</th><td>17</td><td>18</td><td>T −1.723°<br>身 1.063 mm</td></tr>
+            <tr class="kept"><th scope="row">8</th><td>16</td><td>17</td><td>全部通过</td></tr>
+            <tr><th scope="row">9</th><td>17</td><td>17</td><td>智 +1.368°</td></tr>
+            <tr><th scope="row">10</th><td>17</td><td>18</td><td>大 M +1.419°</td></tr>
+            </tbody>
+          </table>
+          <p>角度保留正负方向，判定取绝对值。毫米表示平面偏差。第 4、7 板超差的 T 都在 MASTERY 里。</p>
+        </div></details>
       </section>
 
       <section id="deployment">
-        <h2>十板跑完，我又翻了一次松手前的记录</h2>
-        <p>到 v1.1.0，<strong>算法适配层已完成，真机尚未部署。</strong>这几段视频里，手腕和手指一直在同一个仿真时钟下运动，手指目标角度还带着小数。</p>
-        <p>翻到手边的设备接口，我发现有的程序会把小数直接截掉，机械臂发轨迹的周期也和仿真步长不同。我在<a href="pick-mastery-10-adapter.html">第 10 篇</a>里挑出第一板的大 M 和“身”，把角度和时间分开算了一遍。</p>
+        <h2>回到第六板，这次没过的是“能”</h2>
+        <p><a href="pick-mastery-07-evaluation.html#verdict">V1 的“心”</a>当时读到 −1.3634°，这次是 +0.857°，过了。同一排的“能”退手时角度偏了 1.53°，最后 D405 量到 +1.373°。四块字牌都在槽底，第六板按旧规则依旧没过。</p>
+        <p>分段松手、给小 R 留位，让我把这十个熟悉的布局都走完了。终检精度还得逐件查。这些布局我反复用来改动作，不能拿十板全过来推算换一张桌子还能过几板，也没法把变化归给 PPO。</p>
+        <p>这十板里，手指的目标角度都带着小数。翻到设备接口，我才发现有两套程序会把小数截掉。<a href="pick-mastery-10-adapter.html#rounding">下一篇</a>就从这一步往下查。</p>
       </section>
       <div class="endnote">
-        <p><strong>本篇记录</strong>　P3 联动模型下的三组同布局仿真。两段剪辑都来自第 8 板，保留了原来的松手和退手动作。</p>
+        <p><strong>本篇记录</strong>　P3 联动模型的三组同布局仿真。两段影片是第 8 板改序前后各自的回放，真机尚未部署。</p>
       </div>
       <nav class="turn-page" aria-label="系列篇目">
         <a rel="prev" href="pick-mastery-08-retarget.html"><span>← 上一篇 · 08</span>把手势映射到 P3 右手</a>

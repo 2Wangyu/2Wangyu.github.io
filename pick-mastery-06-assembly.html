@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f9faf7">
   <title>PPO Sim-to-Real 06 · 从全蓝到蓝黄混排，跟完一整板的 18 次放置 · 余旺</title>
-  <meta name="description" content="黄件就在手里，近景识别却连续落空。修好颜色筛选后，我顺着一板回放，把两次观测对上两次纠偏。">
+  <meta name="description" content="十个旧布局只换颜色，黄件的两次读数都丢了。我修好识别，再换十个新布局，跟着第六板的“心”看完两次纠偏。">
   <link rel="canonical" href="https://2wangyu.github.io/pick-mastery-06-assembly.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="PPO Sim-to-Real 06 · 从全蓝到蓝黄混排，跟完一整板的 18 次放置">
-  <meta property="og:description" content="黄件就在手里，近景识别却连续落空。修好颜色筛选后，我顺着一板回放，把两次观测对上两次纠偏。">
+  <meta property="og:description" content="十个旧布局只换颜色，黄件的两次读数都丢了。我修好识别，再换十个新布局，跟着第六板的“心”看完两次纠偏。">
   <meta property="og:url" content="https://2wangyu.github.io/pick-mastery-06-assembly.html">
   <meta property="og:image" content="https://2wangyu.github.io/assets/pick-v1/heart.jpg">
   <meta property="og:image:alt" content="仿真中，手指把黄色的心字牌送入槽口">
@@ -17,8 +17,8 @@
   <link rel="next" href="pick-mastery-07-evaluation.html">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
-  <link rel="stylesheet" href="assets/css/pick-mastery.css?v=ppo1230d">
-  <script defer src="assets/js/pick-mastery.js?v=ppo1230d"></script>
+  <link rel="stylesheet" href="assets/css/pick-mastery.css?v=ppos1230a">
+  <script defer src="assets/js/pick-mastery.js?v=ppos1230a"></script>
 </head>
 <body id="top">
 <a class="skip" href="#story">跳到正文</a>
@@ -63,21 +63,21 @@
       <section id="color">
         <h2>从第一版留下的蓝色筛选查起</h2>
         <p>最早抓大 M 时，整桌都是蓝件。直接筛蓝色像素，很快就能把零件从背景里找出来。等到实物的蓝、黄两种颜色都放进仿真，这条留下来的规则就把黄件全滤掉了。</p>
-        <p>我用旧的十个布局，固定抓法、几何和深度，只换颜色，重新渲染同一批观测。后来在两台相机的图像副本上把两种颜色统一成识别器熟悉的颜色，保留明暗和深度，原始画面另外存下来。</p>
-        <table><caption>同一批姿态重新成像 · D405 有效观测次数</caption><thead><tr><th scope="col">颜色</th><th scope="col">原识别</th><th scope="col">颜色适配后</th></tr></thead><tbody>
+        <p>我找了十个跑过的布局，锁住手的姿势、零件形状和深度，只换颜色重新成像。试下来，只需在两台相机的图像副本里把蓝黄两色都转成识别器熟悉的颜色，保留原来的明暗和深度。原图照常保存。</p>
+        <table><caption>旧布局，只换颜色 · D405 有效观测次数</caption><thead><tr><th scope="col">颜色</th><th scope="col">原识别</th><th scope="col">颜色适配后</th></tr></thead><tbody>
         <tr><th scope="row">全蓝</th><td>360/360</td><td>360/360</td></tr>
         <tr><th scope="row">全黄</th><td class="rust">0/360</td><td>360/360</td></tr>
         <tr><th scope="row">每板一件黄</th><td>340/360</td><td>360/360</td></tr>
         <tr><th scope="row">蓝黄混排</th><td>192/360</td><td>360/360</td></tr></tbody></table>
-        <p>最直观的是每板只换一件黄那组。十板加起来 10 件黄色零件，每件在槽口上方看两次，旧程序刚好少了 20 次有效观测。改完颜色筛选，这 20 次也有了读数。</p>
-        <p>PPO 沿用原来的组合策略，新增训练步数为零。接下来我把整套流程放回新布局，从机械臂零位开始跑。</p>
+        <p>每件看两次，搬到槽口上方看一次，下降后再看一次。每板只换一件黄，十板就少 20 次读数。混排那组有 84 件黄，正好少了 168 次。表里数的是相机读数，这一步还没有重新抓放。</p>
+        <p>我沿用上一回的组合策略，没再加训练步数。固定下来的这版叫 <strong>V1（v1.0.0）</strong>。接下来换了十个新布局，从机械臂零位开始跑整板。</p>
       </section>
 
       <section id="whole-board">
         <h2>从第一块大 M 到最后一块“心”</h2>
-        <p>下面是 V1 第六板，开局 3 件蓝、15 件黄。机械臂抬腕看全局，近看散件，选出抓法，送到槽口，调整两次再松手。手退开后检查刚刚放好的位置，再接着找下一件。两块 O、两块小 R 长得一样，下面按实际放置顺序编号。</p>
+        <p>下面是新布局里的第六板，3 件蓝、15 件黄。机械臂抬腕看全桌，近看散件，挑出抓法，把零件送到槽口。手退开后查一次落点，再去抓下一件。桌上有两个 O、两个 T，还有两个小 R。我按实际放置顺序排了号。</p>
         <figure class="film gallery" id="pieces">
-          <figcaption><strong>第六板的 18 次入槽</strong>按放置顺序剪在一起，略去中间的抓取和搬运。两块小 R 分别是第 8 件和第 17 件。</figcaption>
+          <figcaption><strong>第六板的 18 次入槽</strong>点一个字，直接跳到那次放置。剪辑略去了中间的抓取和搬运。</figcaption>
           <div class="gallery-grid">
             <div class="screen">
               <video id="inserts" width="1080" height="720" controls muted playsinline preload="none" src="assets/pick-v1/inserts.mp4" poster="assets/pick-v1/inserts.jpg" aria-label="第六板 18 次入槽特写，从大 M 到最后一块心，按时间顺序连续播放">
@@ -86,31 +86,32 @@
             </div>
             <div class="picker" hidden>
               <div class="tokens" role="group" aria-label="选一件，从它开始播放">
-                <button type="button" class="yellow" data-seek="0.000" data-at="00:34.128" data-depth="7.835" aria-controls="inserts" aria-label="第 1 件，黄色大M"><span>01</span> 大M</button>
-                <button type="button" class="yellow" data-seek="3.408" data-at="00:44.760" data-depth="8.519" aria-controls="inserts" aria-label="第 2 件，黄色A"><span>02</span> A</button>
-                <button type="button" class="yellow" data-seek="6.816" data-at="00:54.408" data-depth="8.542" aria-controls="inserts" aria-label="第 3 件，黄色S"><span>03</span> S</button>
-                <button type="button" class="yellow" data-seek="10.224" data-at="01:06.168" data-depth="8.513" aria-controls="inserts" aria-label="第 4 件，黄色O"><span>04</span> O</button>
-                <button type="button" class="yellow" data-seek="13.632" data-at="01:15.816" data-depth="8.499" aria-controls="inserts" aria-label="第 5 件，黄色T"><span>05</span> T</button>
-                <button type="button" class="blue" data-seek="17.040" data-at="01:25.440" data-depth="11.752" aria-controls="inserts" aria-label="第 6 件，蓝色Y"><span>06</span> Y</button>
-                <button type="button" class="yellow" data-seek="20.448" data-at="01:37.272" data-depth="8.528" aria-controls="inserts" aria-label="第 7 件，黄色E"><span>07</span> E</button>
-                <button type="button" class="blue" data-seek="23.856" data-at="01:48.168" data-depth="8.442" aria-controls="inserts" aria-label="第 8 件，蓝色R"><span>08</span> R</button>
-                <button type="button" class="yellow" data-seek="27.264" data-at="02:01.392" data-depth="8.520" aria-controls="inserts" aria-label="第 9 件，黄色O"><span>09</span>O</button>
-                <button type="button" class="yellow" data-seek="30.672" data-at="02:11.616" data-depth="11.712" aria-controls="inserts" aria-label="第 10 件，黄色M"><span>10</span>M</button>
-                <button type="button" class="blue" data-seek="34.080" data-at="02:21.240" data-depth="8.517" aria-controls="inserts" aria-label="第 11 件，蓝色T"><span>11</span>T</button>
-                <button type="button" class="yellow" data-seek="37.488" data-at="02:31.272" data-depth="8.466" aria-controls="inserts" aria-label="第 12 件，黄色身"><span>12</span>身</button>
-                <button type="button" class="yellow" data-seek="41.256" data-at="02:43.656" data-depth="8.606" aria-controls="inserts" aria-label="第 13 件，黄色能"><span>13</span>能</button>
-                <button type="button" class="yellow" data-seek="45.024" data-at="02:54.384" data-depth="8.501" aria-controls="inserts" aria-label="第 14 件，黄色B"><span>14</span>B</button>
-                <button type="button" class="yellow" data-seek="48.432" data-at="03:07.104" data-depth="8.091" aria-controls="inserts" aria-label="第 15 件，黄色大R"><span>15</span>大R</button>
-                <button type="button" class="yellow" data-seek="51.840" data-at="03:16.728" data-depth="8.466" aria-controls="inserts" aria-label="第 16 件，黄色智"><span>16</span>智</button>
-                <button type="button" class="yellow" data-seek="55.608" data-at="03:45.384" data-depth="11.780" aria-controls="inserts" aria-label="第 17 件，黄色R"><span>17</span>R</button>
-                <button type="button" class="yellow" data-seek="59.016" data-at="03:58.776" data-depth="8.566" aria-controls="inserts" aria-label="第 18 件，黄色心"><span>18</span>心</button>
+                <button type="button" class="yellow" data-seek="0.000" data-at="00:34.128" data-depth="7.835" aria-controls="inserts" aria-label="第 1 件，黄色大M" data-control="00:34.134"><span>01</span> 大M</button>
+                <button type="button" class="yellow" data-seek="3.408" data-at="00:44.760" data-depth="8.519" aria-controls="inserts" aria-label="第 2 件，黄色A" data-control="00:44.768"><span>02</span> A</button>
+                <button type="button" class="yellow" data-seek="6.816" data-at="00:54.408" data-depth="8.542" aria-controls="inserts" aria-label="第 3 件，黄色S" data-control="00:54.426"><span>03</span> S</button>
+                <button type="button" class="yellow" data-seek="10.224" data-at="01:06.168" data-depth="8.513" aria-controls="inserts" aria-label="第 4 件，黄色O" data-control="01:06.186"><span>04</span> O</button>
+                <button type="button" class="yellow" data-seek="13.632" data-at="01:15.816" data-depth="8.499" aria-controls="inserts" aria-label="第 5 件，黄色T" data-control="01:15.816"><span>05</span> T</button>
+                <button type="button" class="blue" data-seek="17.040" data-at="01:25.440" data-depth="11.752" aria-controls="inserts" aria-label="第 6 件，蓝色Y" data-control="01:25.446"><span>06</span> Y</button>
+                <button type="button" class="yellow" data-seek="20.448" data-at="01:37.272" data-depth="8.528" aria-controls="inserts" aria-label="第 7 件，黄色E" data-control="01:37.290"><span>07</span> E</button>
+                <button type="button" class="blue" data-seek="23.856" data-at="01:48.168" data-depth="8.442" aria-controls="inserts" aria-label="第 8 件，蓝色R" data-control="01:48.170"><span>08</span> R</button>
+                <button type="button" class="yellow" data-seek="27.264" data-at="02:01.392" data-depth="8.520" aria-controls="inserts" aria-label="第 9 件，黄色O" data-control="02:01.396"><span>09</span>O</button>
+                <button type="button" class="yellow" data-seek="30.672" data-at="02:11.616" data-depth="11.712" aria-controls="inserts" aria-label="第 10 件，黄色M" data-control="02:11.628"><span>10</span>M</button>
+                <button type="button" class="blue" data-seek="34.080" data-at="02:21.240" data-depth="8.517" aria-controls="inserts" aria-label="第 11 件，蓝色T" data-control="02:21.258"><span>11</span>T</button>
+                <button type="button" class="yellow" data-seek="37.488" data-at="02:31.272" data-depth="8.466" aria-controls="inserts" aria-label="第 12 件，黄色身" data-control="02:31.278"><span>12</span>身</button>
+                <button type="button" class="yellow" data-seek="41.256" data-at="02:43.656" data-depth="8.606" aria-controls="inserts" aria-label="第 13 件，黄色能" data-control="02:43.678"><span>13</span>能</button>
+                <button type="button" class="yellow" data-seek="45.024" data-at="02:54.384" data-depth="8.501" aria-controls="inserts" aria-label="第 14 件，黄色B" data-control="02:54.398"><span>14</span>B</button>
+                <button type="button" class="yellow" data-seek="48.432" data-at="03:07.104" data-depth="8.091" aria-controls="inserts" aria-label="第 15 件，黄色大R" data-control="03:07.116"><span>15</span>大R</button>
+                <button type="button" class="yellow" data-seek="51.840" data-at="03:16.728" data-depth="8.466" aria-controls="inserts" aria-label="第 16 件，黄色智" data-control="03:16.746"><span>16</span>智</button>
+                <button type="button" class="yellow" data-seek="55.608" data-at="03:45.384" data-depth="11.780" aria-controls="inserts" aria-label="第 17 件，黄色R" data-control="03:45.402"><span>17</span>R</button>
+                <button type="button" class="yellow" data-seek="59.016" data-at="03:58.776" data-depth="8.566" aria-controls="inserts" aria-label="第 18 件，黄色心" data-control="03:58.788"><span>18</span>心</button>
               </div>
-              <p class="readout"><strong id="piece-name">选一件看入槽</strong><span id="piece-note">点字牌连续播放，数字是第几次放置。</span></p>
+              <p class="readout"><strong id="piece-name">选一件看入槽</strong><span id="piece-note"><span>整板回放<b data-field="at">—</b></span><span>张指起点<b data-field="control">—</b></span><span>张指前入槽<b data-field="depth">—</b></span></span></p>
             </div>
           </div>
           <div class="movie-links"><span>剪辑约 63 秒 · 画面为仿真回放</span><a href="assets/pick-v1/inserts.mp4">单看视频 ↗</a></div>
         </figure>
-        <p>第 8 件和第 17 件都是小 R。第 17 件在外面多绕了一趟，<a href="pick-mastery-03-planning.html#regrasp">换抓回放</a>保留了它先放回桌面、再捏起来的过程。这里我只剪了每次入槽和退手的几秒钟。播放器走的是剪辑时间，选中零件后显示的松手时刻来自原来的整板时钟。</p>
+        <p>第 8 件和第 17 件都是小 R。第 17 件多走了一趟，<a href="pick-mastery-03-planning.html#regrasp">换抓回放</a>里能看到它先放回桌面、再捏起来的过程。</p>
+        <p>播放器进度是剪辑时间。按钮下的“整板回放”对应原录像里的定位点，“张指起点”取自控制记录。录像每 24 毫秒一帧，控制每 2 毫秒一步，两者相差不到一帧。</p>
       </section>
 
       <section id="correction">
@@ -134,23 +135,23 @@
             <tr class="kept"><th scope="row">下降后</th><td>−0.0977</td><td>+0.0988</td><td>−0.4517</td></tr>
           </tbody>
         </table>
-        <p>举个容易算错的地方。只看 Y 轴，第一次的目标在原计划负方向 0.1056 毫米，第二次换到了正方向 0.0988 毫米。两次目标隔着 <strong>0.2044 毫米</strong>。第二行已经是相对原计划的累计修正，把两行加起来会得到 −0.0068 毫米，方向都反了。</p>
-        <p>整板时间 03:58.776，手指开始张开。最后一帧夹持时，“心”底面最浅处已经进入槽口 8.566 毫米。<a href="pick-mastery-06-assembly.html#replay">回到开头的片段</a>，点“停在松手前”就能看到这一帧。</p>
+        <p>只看 Y 轴。第一次的目标比原计划偏了 −0.1056 毫米，第二次换到 +0.0988 毫米，中间挪了 <strong>0.2044 毫米</strong>。第二行已经是累计值。把两行加起来会得到 −0.0068 毫米，方向都反了。</p>
+        <p>选中第 18 件，回放定位在 <strong>03:58.776</strong>。控制记录里，手指从 <strong>03:58.788</strong> 开始张开，晚了 12 毫秒。张指前最后一个留存的夹持姿态里，“心”底面最浅处已经入槽 8.566 毫米。<a href="#replay">回到开头</a>点“停在松手前”，能看到手指还贴着字牌。</p>
       </section>
 
       <section id="calls">
-        <h2>把十板的 360 次决策重新数了一遍</h2>
-        <p>按每件看两次算，十板应该有 360 次决策。放置策略实际调用了 359 次。第四板第 11 件“智”，第二次观测置信度为零，控制器沿用了上一次的修正。</p>
-        <p>我还按每件的预测平面误差，数了<a href="pick-mastery-05-training.html#blend">两版策略</a>在这十板里各自用上的次数。</p>
+        <h2>360 次观测，359 次调用</h2>
+        <p>V1 十板 180 件，每件有两次纠偏机会。缺的那一次在第四板第 11 件“智”。下降后，第二次观测的置信度为零，程序跳过了 PPO，沿用第一次修正。它跟前面只换颜色的测试用的是两批布局。</p>
+        <p>我又按件数了一遍，看看<a href="pick-mastery-05-training.html#blend">两版策略</a>各自用在了哪些地方。</p>
         <ul class="usage">
           <li><strong>178 件</strong><span>在原策略范围内。第六板的“心”只有 0.0641 毫米。</span></li>
           <li><strong>1 件</strong><span>在过渡区。第六板的 A 是 0.4482 毫米，新版占约 22%。</span></li>
           <li><strong>1 件</strong><span>用到完整的新版。第九板也有一块“心”，预测偏差是 0.9323 毫米。</span></li>
         </ul>
-        <p>同样一个“心”字，换块板就落到了另一头。最后一次续训的模型只完整接手了一件。至于这 180 件里最后放稳了多少，还得等手撤开、系统复查完再算。</p>
+        <p>换一块板，同样一个“心”字，就用上了另一版策略。十板里只有一件完全交给了新版。接下来把第六板的录像往后放，手都退开了，腕上的相机却没给这块“心”放行。</p>
       </section>
       <div class="endnote">
-        <p><strong>本篇记录</strong>　只换颜色的成像对照，以及 V1 十板的放置和决策记录。两段影片与近景图都取自第六板。</p>
+        <p><strong>本篇记录</strong>　旧布局的颜色对照与 V1 新布局的 360 次观测分开统计。两段影片和近景图都取自 V1 第六板。</p>
       </div>
       <nav class="turn-page" aria-label="系列篇目">
         <a rel="prev" href="pick-mastery-05-training.html"><span>← 上一篇 · 05</span>在 MuJoCo 里续训 PPO</a>
