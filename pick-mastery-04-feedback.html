@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9faf7">
+  <title>PPO Sim-to-Real 04 · 用 PPO 做两次纠偏，把位置和转角分开看 · 余旺</title>
+  <meta name="description" content="小 M 到松手前就偏了，A 却在松手时转了一下。我拆开这两段误差，分别试了关掉纠偏、直接补偿和 PPO。">
+  <link rel="canonical" href="https://2wangyu.github.io/pick-mastery-04-feedback.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="PPO Sim-to-Real 04 · 用 PPO 做两次纠偏，把位置和转角分开看">
+  <meta property="og:description" content="小 M 到松手前就偏了，A 却在松手时转了一下。我拆开这两段误差，分别试了关掉纠偏、直接补偿和 PPO。">
+  <meta property="og:url" content="https://2wangyu.github.io/pick-mastery-04-feedback.html">
+  <meta property="og:image" content="https://2wangyu.github.io/assets/pick-v1/pinch.jpg">
+  <meta property="og:image:alt" content="入槽特写，手指把蓝色字母送到白色槽口上方">
+  <link rel="prev" href="pick-mastery-03-planning.html">
+  <link rel="next" href="pick-mastery-05-training.html">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
+  <link rel="stylesheet" href="assets/css/pick-mastery.css?v=ppo1230d">
+  <script defer src="assets/js/pick-mastery.js?v=ppo1230d"></script>
+</head>
+<body id="top">
+<a class="skip" href="#story">跳到正文</a>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
+  <nav aria-label="主要导航"><a href="index.html#work">项目</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
+  <a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a>
+</div></header>
+<main class="wrap">
+<article class="episode">
+  <header class="opening" id="replay">
+    <div class="intro">
+      <div class="kicker"><a href="pick-mastery-v1.html">PPO Sim-to-Real</a><span>/</span>04 · 策略设计</div>
+      <h1>用 PPO 做两次纠偏<span>把位置和转角分开看</span></h1>
+      <p>槽深 12 毫米。最开始有几次，零件只送进去约 5 毫米就松手，9 件有完整记录的样本里有 4 件落位超差。我先改的是下降深度。等把小 M 送到离槽底只差半毫米，偏差还在。</p>
+      <div class="byline">余旺 <span>·</span> <time datetime="2026-12-30">2026.12.30</time><span>·</span><a href="pick-mastery-v1.html#part-04">系列目录 ↗</a></div>
+    </div>
+    <figure class="opener-image">
+      <a href="assets/pick-v1/pinch.jpg" aria-label="放大查看，入槽特写，手指把蓝色字母送到白色槽口上方"><img src="assets/pick-v1/pinch.jpg" alt="入槽特写，手指把蓝色字母送到白色槽口上方" width="1080" height="720" fetchpriority="high"></a>
+      <figcaption>V1 入槽特写。手指贴着零件两侧，松开的那一小段也会改变姿态。</figcaption>
+    </figure>
+  </header>
+  <div class="reading">
+    <nav class="outline" id="contents" aria-label="本篇目录">
+      <a href="#release"><span>01</span> 松手时机</a>
+      <a href="#trigger"><span>02</span> 反馈开关</a>
+      <a href="#control"><span>03</span> 两步动作</a>
+      <a href="#comparison"><span>04</span> 三组对照</a>
+      <a class="up" href="pick-mastery-v1.html#part-04">全部篇目 ↗</a>
+    </nav>
+    <a class="chapter-return" href="#contents" hidden><span></span>本篇目录 ↑</a>
+    <div class="story" id="story">
+      <section id="release">
+        <h2>先把录像停在手指张开前</h2>
+        <p>后来大部分零件的目标入槽深度改成 8.5 毫米，另有三件沿用 11.8 毫米。实际插进去的深度还跟零件的倾斜和形状有关。我从旧记录里抽了两个放歪的例子，分开量张指前、张指后和退手后的位姿。</p>
+        <div class="pair" aria-label="两个历史失败样本">
+          <div><h3>小 M <span>松手前就偏了</span></h3>
+            <p>底面最浅处已经进了 11.46 毫米。松手前，横向偏了 <strong>1.337 毫米</strong>。落定以后还偏着 <strong>1.309 毫米</strong>，竖着往下几乎没帮上忙。</p></div>
+          <div><h3>A <span>一松手，角度变了</span></h3>
+            <p>入槽 8.60 毫米。横向误差倒是从 0.868 缩到了 0.219 毫米，转角误差却从 <strong>1.05° 增到 1.73°</strong>。只看中心点，我会以为它放得更好了。</p></div>
+        </div>
+        <p>我把 8 块旧板上 144 次放置都拆开看。头 0.24 秒，手指刚开始张开，零件平均横移了 0.741 毫米。等手完全撤开，再到最后一帧，横向位移最大也只有 0.000751 毫米。小 M 在张指前就偏了，A 的转角却是在头 0.24 秒里变大的。</p>
+        <p>我又在同一个策略分支上，把 36 个单件案例各跑了三遍。三遍只改第一次张指的时长。</p>
+        <table>
+          <caption>同一批单件仿真 · 34,816 步分支</caption>
+          <thead><tr><th scope="col">张指用时</th><th scope="col">通过数</th><th scope="col">张指时平均<br>横移 / mm</th><th scope="col">最终最大<br>平面误差 / mm</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0.16 秒</th><td>35/36</td><td>0.730</td><td>1.030</td></tr>
+            <tr class="kept"><th scope="row">0.24 秒</th><td>35/36</td><td>0.846</td><td>0.942</td></tr>
+            <tr><th scope="row">0.36 秒</th><td>31/36</td><td>0.966</td><td>0.997</td></tr>
+          </tbody>
+        </table>
+        <p>慢下来少过了 4 件。快一点，平均横移小了，最差那件却偏得更远。我保留 0.24 秒，把注意力往前挪到手还捏着零件的那一刻。</p>
+      </section>
+
+      <section id="trigger">
+        <h2>相机量到了偏差，修正量一直为零</h2>
+        <p>那块小 M 所在的板，第一件放的是小 R，落定时横向偏了约 0.95 毫米。回头看它在槽口上方的两次动作，X、Y 和转角，六个数全是零。</p>
+        <p>旧程序在策略前设了个开关。两次观测换算到接触位置，平面偏差只有 0.244 和 0.186 毫米，都没到 1.08 毫米的触发线。角度也没到 1.38°，另一个补偿条件同样没满足。两次反馈都有记录，策略一次都没被调用。</p>
+        <p>后来我把判断拆开。相机先确认这次观测值得信任，有效才交给策略。控制器再限制每步能动的幅度。这样我能从记录里分清一次零修正究竟来自观测被拦下，还是策略算出来的动作很小。</p>
+      </section>
+
+      <section id="control">
+        <h2>留给 PPO 的只有平面上的三个数</h2>
+        <p>这条策略从手里已经拿稳一件开始。第一步，在槽口上方悬停，D405 看一次。第二步，下降后再看一次。两次都只改 X、Y 和绕竖直轴的转角。插入深度、张指时机和手臂路径，仍由控制器决定。</p>
+        <table class="delta"><caption>V1 的纠偏限幅 · X、Y 各自限幅</caption><thead><tr><th scope="col">阶段</th><th scope="col">每轴平移</th><th scope="col">平面转角</th></tr></thead><tbody>
+        <tr><th scope="row">悬停时单步</th><td>2.25 mm</td><td>3.40°</td></tr>
+        <tr><th scope="row">下降后单步</th><td>0.90 mm</td><td>1.45°</td></tr>
+        <tr><th scope="row">累计上限</th><td>2.65 mm</td><td>3.90°</td></tr></tbody></table>
+        <p>第二步离槽沿更近，留给它的动作幅度更小。策略还得知道第一步已经动了多少，否则很容易把同一个偏差补两遍。</p>
+      </section>
+
+      <section id="comparison">
+        <h2>给直接补偿也留一组</h2>
+        <p>最简单的做法是量到往右偏，就向左补。我在早期版本上把它和 PPO 放到一起测。180 件里有 127 件可以复用同一抓法，我让三组从相同的抓取条件开始。</p>
+        <table>
+          <caption>早期放置对照 · 180 件中有 53 件无法同抓法配对</caption>
+          <thead><tr><th scope="col">单件通过数</th><th scope="col">关掉纠偏</th><th scope="col">直接补偿</th><th scope="col">PPO</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">常规条件</th><td>126/127</td><td>126/127</td><td>126/127</td></tr>
+            <tr><th scope="row">加入跟踪偏差</th><td class="rust">2/127</td><td>122/127</td><td>122/127</td></tr>
+          </tbody>
+        </table>
+        <p>加了跟踪偏差，关掉纠偏只过 2 件，打开后两种办法都过了 122 件。<strong>这组数据支持在放置前纠偏，PPO 和直接补偿打平。</strong></p>
+        <p>回到开头的小 M 和 A，指尖上的摩擦、松手时的转动都会影响最后的落点。我接下来把评分放到松手以后，让这两步动作一起为最终位置负责。</p>
+      </section>
+      <div class="endnote">
+        <p><strong>本篇记录</strong>　8 板共 144 次放置的分段测量、36 个张指时长对照案例，以及 127 件同抓法对照。</p>
+      </div>
+      <nav class="turn-page" aria-label="系列篇目">
+        <a rel="prev" href="pick-mastery-03-planning.html"><span>← 上一篇 · 03</span>给抓取留出一条退路</a>
+        <a rel="next" href="pick-mastery-05-training.html"><span>下一篇 · 05 →</span>在 MuJoCo 里续训 PPO</a>
+      </nav>
+      <a class="all-parts" href="pick-mastery-v1.html#part-04">第 04 篇 · 返回系列目录</a>
+    </div>
+  </div>
+</article>
+</main>
+<footer class="wrap"><a href="blog.html">← 全部文章</a><a href="#top">回到开头 ↑</a></footer>
+</body>
+</html>

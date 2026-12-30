@@ -1,5 +1,5 @@
 import { mergePosts, loadLocalPosts } from "./blog-store.js?v=1214f";
-import { BLOG_POSTS, findPost, isArticlePage } from "./blog-data.js?v=pick1230";
+import { BLOG_POSTS, findPost, isArticlePage } from "./blog-data.js?v=ppo1230d";
 
 function element(tagName, className, text) {
   const node = document.createElement(tagName);

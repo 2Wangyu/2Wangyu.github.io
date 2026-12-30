@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9faf7">
+  <title>PPO Sim-to-Real 06 · 从全蓝到蓝黄混排，跟完一整板的 18 次放置 · 余旺</title>
+  <meta name="description" content="黄件就在手里，近景识别却连续落空。修好颜色筛选后，我顺着一板回放，把两次观测对上两次纠偏。">
+  <link rel="canonical" href="https://2wangyu.github.io/pick-mastery-06-assembly.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="PPO Sim-to-Real 06 · 从全蓝到蓝黄混排，跟完一整板的 18 次放置">
+  <meta property="og:description" content="黄件就在手里，近景识别却连续落空。修好颜色筛选后，我顺着一板回放，把两次观测对上两次纠偏。">
+  <meta property="og:url" content="https://2wangyu.github.io/pick-mastery-06-assembly.html">
+  <meta property="og:image" content="https://2wangyu.github.io/assets/pick-v1/heart.jpg">
+  <meta property="og:image:alt" content="仿真中，手指把黄色的心字牌送入槽口">
+  <link rel="prev" href="pick-mastery-05-training.html">
+  <link rel="next" href="pick-mastery-07-evaluation.html">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
+  <link rel="stylesheet" href="assets/css/pick-mastery.css?v=ppo1230d">
+  <script defer src="assets/js/pick-mastery.js?v=ppo1230d"></script>
+</head>
+<body id="top">
+<a class="skip" href="#story">跳到正文</a>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
+  <nav aria-label="主要导航"><a href="index.html#work">项目</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
+  <a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a>
+</div></header>
+<main class="wrap">
+<article class="episode">
+  <header class="opening" id="replay">
+    <div class="intro">
+      <div class="kicker"><a href="pick-mastery-v1.html">PPO Sim-to-Real</a><span>/</span>06 · 整板联调</div>
+      <h1>从全蓝到蓝黄混排<span>跟完一整板的 18 次放置</span></h1>
+      <p>第一次把蓝件全换成黄色，机械臂的姿势没动，深度图也没动。画面里那块黄牌还捏在手上，程序已经找不到它了。360 次近距离观测，一次有效读数都没留下。</p>
+      <div class="byline">余旺 <span>·</span> <time datetime="2026-12-30">2026.12.30</time><span>·</span><a href="pick-mastery-v1.html#part-06">系列目录 ↗</a></div>
+    </div>
+    <figure class="film lead-film">
+      <div class="screen">
+        <video id="heart" width="1080" height="720" controls muted playsinline preload="metadata" src="assets/pick-v1/heart.mp4" poster="assets/pick-v1/heart.jpg" aria-label="第六板最后一件，从桌面捏起心字牌，放入身和智之间再松手撤离" aria-describedby="heart-caption">
+          <a href="assets/pick-v1/heart.mp4">单独打开“心”的回放</a>
+        </video>
+      </div>
+      <div class="controls" role="group" aria-label="心字牌回放" hidden>
+        <button type="button" data-seek="0" aria-controls="heart">从头看</button>
+        <button type="button" data-seek="9.912" data-speed="0.5" aria-controls="heart">半速看入槽</button>
+        <button type="button" data-seek="11.52" data-still aria-controls="heart">停在松手前</button>
+      </div>
+      <figcaption id="heart-caption">整板 03:47–04:01 · 仿真轨迹回放，节选 14 秒 <a href="assets/pick-v1/heart.mp4">单看视频 ↗</a></figcaption>
+    </figure>
+  </header>
+  <div class="reading">
+    <nav class="outline" id="contents" aria-label="本篇目录">
+      <a href="#color"><span>01</span> 蓝黄识别</a>
+      <a href="#whole-board"><span>02</span> 18 件点播</a>
+      <a href="#correction"><span>03</span> 两次纠偏</a>
+      <a href="#calls"><span>04</span> 实际调用</a>
+      <a class="up" href="pick-mastery-v1.html#part-06">全部篇目 ↗</a>
+    </nav>
+    <a class="chapter-return" href="#contents" hidden><span></span>本篇目录 ↑</a>
+    <div class="story" id="story">
+      <section id="color">
+        <h2>从第一版留下的蓝色筛选查起</h2>
+        <p>最早抓大 M 时，整桌都是蓝件。直接筛蓝色像素，很快就能把零件从背景里找出来。等到实物的蓝、黄两种颜色都放进仿真，这条留下来的规则就把黄件全滤掉了。</p>
+        <p>我用旧的十个布局，固定抓法、几何和深度，只换颜色，重新渲染同一批观测。后来在两台相机的图像副本上把两种颜色统一成识别器熟悉的颜色，保留明暗和深度，原始画面另外存下来。</p>
+        <table><caption>同一批姿态重新成像 · D405 有效观测次数</caption><thead><tr><th scope="col">颜色</th><th scope="col">原识别</th><th scope="col">颜色适配后</th></tr></thead><tbody>
+        <tr><th scope="row">全蓝</th><td>360/360</td><td>360/360</td></tr>
+        <tr><th scope="row">全黄</th><td class="rust">0/360</td><td>360/360</td></tr>
+        <tr><th scope="row">每板一件黄</th><td>340/360</td><td>360/360</td></tr>
+        <tr><th scope="row">蓝黄混排</th><td>192/360</td><td>360/360</td></tr></tbody></table>
+        <p>最直观的是每板只换一件黄那组。十板加起来 10 件黄色零件，每件在槽口上方看两次，旧程序刚好少了 20 次有效观测。改完颜色筛选，这 20 次也有了读数。</p>
+        <p>PPO 沿用原来的组合策略，新增训练步数为零。接下来我把整套流程放回新布局，从机械臂零位开始跑。</p>
+      </section>
+
+      <section id="whole-board">
+        <h2>从第一块大 M 到最后一块“心”</h2>
+        <p>下面是 V1 第六板，开局 3 件蓝、15 件黄。机械臂抬腕看全局，近看散件，选出抓法，送到槽口，调整两次再松手。手退开后检查刚刚放好的位置，再接着找下一件。两块 O、两块小 R 长得一样，下面按实际放置顺序编号。</p>
+        <figure class="film gallery" id="pieces">
+          <figcaption><strong>第六板的 18 次入槽</strong>按放置顺序剪在一起，略去中间的抓取和搬运。两块小 R 分别是第 8 件和第 17 件。</figcaption>
+          <div class="gallery-grid">
+            <div class="screen">
+              <video id="inserts" width="1080" height="720" controls muted playsinline preload="none" src="assets/pick-v1/inserts.mp4" poster="assets/pick-v1/inserts.jpg" aria-label="第六板 18 次入槽特写，从大 M 到最后一块心，按时间顺序连续播放">
+                <a href="assets/pick-v1/inserts.mp4">单独打开 18 件回放</a>
+              </video>
+            </div>
+            <div class="picker" hidden>
+              <div class="tokens" role="group" aria-label="选一件，从它开始播放">
+                <button type="button" class="yellow" data-seek="0.000" data-at="00:34.128" data-depth="7.835" aria-controls="inserts" aria-label="第 1 件，黄色大M"><span>01</span> 大M</button>
+                <button type="button" class="yellow" data-seek="3.408" data-at="00:44.760" data-depth="8.519" aria-controls="inserts" aria-label="第 2 件，黄色A"><span>02</span> A</button>
+                <button type="button" class="yellow" data-seek="6.816" data-at="00:54.408" data-depth="8.542" aria-controls="inserts" aria-label="第 3 件，黄色S"><span>03</span> S</button>
+                <button type="button" class="yellow" data-seek="10.224" data-at="01:06.168" data-depth="8.513" aria-controls="inserts" aria-label="第 4 件，黄色O"><span>04</span> O</button>
+                <button type="button" class="yellow" data-seek="13.632" data-at="01:15.816" data-depth="8.499" aria-controls="inserts" aria-label="第 5 件，黄色T"><span>05</span> T</button>
+                <button type="button" class="blue" data-seek="17.040" data-at="01:25.440" data-depth="11.752" aria-controls="inserts" aria-label="第 6 件，蓝色Y"><span>06</span> Y</button>
+                <button type="button" class="yellow" data-seek="20.448" data-at="01:37.272" data-depth="8.528" aria-controls="inserts" aria-label="第 7 件，黄色E"><span>07</span> E</button>
+                <button type="button" class="blue" data-seek="23.856" data-at="01:48.168" data-depth="8.442" aria-controls="inserts" aria-label="第 8 件，蓝色R"><span>08</span> R</button>
+                <button type="button" class="yellow" data-seek="27.264" data-at="02:01.392" data-depth="8.520" aria-controls="inserts" aria-label="第 9 件，黄色O"><span>09</span>O</button>
+                <button type="button" class="yellow" data-seek="30.672" data-at="02:11.616" data-depth="11.712" aria-controls="inserts" aria-label="第 10 件，黄色M"><span>10</span>M</button>
+                <button type="button" class="blue" data-seek="34.080" data-at="02:21.240" data-depth="8.517" aria-controls="inserts" aria-label="第 11 件，蓝色T"><span>11</span>T</button>
+                <button type="button" class="yellow" data-seek="37.488" data-at="02:31.272" data-depth="8.466" aria-controls="inserts" aria-label="第 12 件，黄色身"><span>12</span>身</button>
+                <button type="button" class="yellow" data-seek="41.256" data-at="02:43.656" data-depth="8.606" aria-controls="inserts" aria-label="第 13 件，黄色能"><span>13</span>能</button>
+                <button type="button" class="yellow" data-seek="45.024" data-at="02:54.384" data-depth="8.501" aria-controls="inserts" aria-label="第 14 件，黄色B"><span>14</span>B</button>
+                <button type="button" class="yellow" data-seek="48.432" data-at="03:07.104" data-depth="8.091" aria-controls="inserts" aria-label="第 15 件，黄色大R"><span>15</span>大R</button>
+                <button type="button" class="yellow" data-seek="51.840" data-at="03:16.728" data-depth="8.466" aria-controls="inserts" aria-label="第 16 件，黄色智"><span>16</span>智</button>
+                <button type="button" class="yellow" data-seek="55.608" data-at="03:45.384" data-depth="11.780" aria-controls="inserts" aria-label="第 17 件，黄色R"><span>17</span>R</button>
+                <button type="button" class="yellow" data-seek="59.016" data-at="03:58.776" data-depth="8.566" aria-controls="inserts" aria-label="第 18 件，黄色心"><span>18</span>心</button>
+              </div>
+              <p class="readout"><strong id="piece-name">选一件看入槽</strong><span id="piece-note">点字牌连续播放，数字是第几次放置。</span></p>
+            </div>
+          </div>
+          <div class="movie-links"><span>剪辑约 63 秒 · 画面为仿真回放</span><a href="assets/pick-v1/inserts.mp4">单看视频 ↗</a></div>
+        </figure>
+        <p>第 8 件和第 17 件都是小 R。第 17 件在外面多绕了一趟，<a href="pick-mastery-03-planning.html#regrasp">换抓回放</a>保留了它先放回桌面、再捏起来的过程。这里我只剪了每次入槽和退手的几秒钟。播放器走的是剪辑时间，选中零件后显示的松手时刻来自原来的整板时钟。</p>
+      </section>
+
+      <section id="correction">
+        <h2>把相机画面对上两次动作</h2>
+        <p>轮到第 18 件时，D405 要先估计“心”在两根手指之间偏了多少。我把偏差换算到接触位置，跟预演的预测对齐，再把手内姿态、上次修正、观测可信度、目标槽位和抓法等整理成 48 个数，交给 PPO。</p>
+        <div class="views">
+          <figure>
+            <a href="assets/pick-v1/hover.png" aria-label="放大悬停时 D405 的观测"><img src="assets/pick-v1/hover.png" alt="第一次悬停观测，拇指挡住部分黄色心字牌，槽口在画面上沿" width="960" height="540" loading="lazy"></a>
+            <figcaption><strong>03:57.328 · 悬停时</strong>右侧的拇指挡掉了半块字牌，图上方还能看到空槽。</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/pick-v1/lower.png" aria-label="放大下降后 D405 的观测"><img src="assets/pick-v1/lower.png" alt="下降后第二次观测，拇指仍夹着心字牌，作业面更近，手边有散点" width="960" height="540" loading="lazy"></a>
+            <figcaption><strong>03:58.188 · 下降后</strong>隔了 0.86 秒。周围的字靠近了，“心”还捏在手里。</figcaption>
+          </figure>
+        </div>
+        <table class="delta">
+          <caption>黄色“心” · 相对原计划的累计修正，偏航指在桌面上转过的角度</caption>
+          <thead><tr><th scope="col">观察时刻</th><th scope="col">X / mm</th><th scope="col">Y / mm</th><th scope="col">偏航 / °</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">悬停时</th><td>−0.0205</td><td>−0.1056</td><td>−0.7449</td></tr>
+            <tr class="kept"><th scope="row">下降后</th><td>−0.0977</td><td>+0.0988</td><td>−0.4517</td></tr>
+          </tbody>
+        </table>
+        <p>举个容易算错的地方。只看 Y 轴，第一次的目标在原计划负方向 0.1056 毫米，第二次换到了正方向 0.0988 毫米。两次目标隔着 <strong>0.2044 毫米</strong>。第二行已经是相对原计划的累计修正，把两行加起来会得到 −0.0068 毫米，方向都反了。</p>
+        <p>整板时间 03:58.776，手指开始张开。最后一帧夹持时，“心”底面最浅处已经进入槽口 8.566 毫米。<a href="pick-mastery-06-assembly.html#replay">回到开头的片段</a>，点“停在松手前”就能看到这一帧。</p>
+      </section>
+
+      <section id="calls">
+        <h2>把十板的 360 次决策重新数了一遍</h2>
+        <p>按每件看两次算，十板应该有 360 次决策。放置策略实际调用了 359 次。第四板第 11 件“智”，第二次观测置信度为零，控制器沿用了上一次的修正。</p>
+        <p>我还按每件的预测平面误差，数了<a href="pick-mastery-05-training.html#blend">两版策略</a>在这十板里各自用上的次数。</p>
+        <ul class="usage">
+          <li><strong>178 件</strong><span>在原策略范围内。第六板的“心”只有 0.0641 毫米。</span></li>
+          <li><strong>1 件</strong><span>在过渡区。第六板的 A 是 0.4482 毫米，新版占约 22%。</span></li>
+          <li><strong>1 件</strong><span>用到完整的新版。第九板也有一块“心”，预测偏差是 0.9323 毫米。</span></li>
+        </ul>
+        <p>同样一个“心”字，换块板就落到了另一头。最后一次续训的模型只完整接手了一件。至于这 180 件里最后放稳了多少，还得等手撤开、系统复查完再算。</p>
+      </section>
+      <div class="endnote">
+        <p><strong>本篇记录</strong>　只换颜色的成像对照，以及 V1 十板的放置和决策记录。两段影片与近景图都取自第六板。</p>
+      </div>
+      <nav class="turn-page" aria-label="系列篇目">
+        <a rel="prev" href="pick-mastery-05-training.html"><span>← 上一篇 · 05</span>在 MuJoCo 里续训 PPO</a>
+        <a rel="next" href="pick-mastery-07-evaluation.html"><span>下一篇 · 07 →</span>十板仿真验收</a>
+      </nav>
+      <a class="all-parts" href="pick-mastery-v1.html#part-06">第 06 篇 · 返回系列目录</a>
+    </div>
+  </div>
+</article>
+</main>
+<footer class="wrap"><a href="blog.html">← 全部文章</a><a href="#top">回到开头 ↑</a></footer>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9faf7">
+  <title>PPO Sim-to-Real 03 · 给抓取留出一条退路，从抓姿预检到中转换抓 · 余旺</title>
+  <meta name="description" content="拼到第 16 件，大 M 和 A 都没路可走。我把手掌和另外三根手指算进去，试了换抓和分离两种处理办法。">
+  <link rel="canonical" href="https://2wangyu.github.io/pick-mastery-03-planning.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="PPO Sim-to-Real 03 · 给抓取留出一条退路，从抓姿预检到中转换抓">
+  <meta property="og:description" content="拼到第 16 件，大 M 和 A 都没路可走。我把手掌和另外三根手指算进去，试了换抓和分离两种处理办法。">
+  <meta property="og:url" content="https://2wangyu.github.io/pick-mastery-03-planning.html">
+  <meta property="og:image" content="https://2wangyu.github.io/assets/pick-v1/neighbors.jpg">
+  <meta property="og:image:alt" content="双相机版本的开局全景，蓝色大 M 和 A 靠在同一侧">
+  <link rel="prev" href="pick-mastery-02-vision.html">
+  <link rel="next" href="pick-mastery-04-feedback.html">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
+  <link rel="stylesheet" href="assets/css/pick-mastery.css?v=ppo1230d">
+  <script defer src="assets/js/pick-mastery.js?v=ppo1230d"></script>
+</head>
+<body id="top">
+<a class="skip" href="#story">跳到正文</a>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
+  <nav aria-label="主要导航"><a href="index.html#work">项目</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
+  <a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a>
+</div></header>
+<main class="wrap">
+<article class="episode">
+  <header class="opening" id="replay">
+    <div class="intro">
+      <div class="kicker"><a href="pick-mastery-v1.html">PPO Sim-to-Real</a><span>/</span>03 · 抓取规划</div>
+      <h1>给抓取留出一条退路<span>从抓姿预检到中转换抓</span></h1>
+      <p>那一板已经放好了 16 件，桌上只剩大 M 和 A。两件之间明明还有六七毫米空隙，机械臂却停了。把整只手放回画面里，我才看清那条缝留给手指的空间有多小。</p>
+      <div class="byline">余旺 <span>·</span> <time datetime="2026-12-30">2026.12.30</time><span>·</span><a href="pick-mastery-v1.html#part-03">系列目录 ↗</a></div>
+    </div>
+    <figure class="opener-image">
+      <a href="assets/pick-v1/neighbors.jpg" aria-label="放大查看，双相机版本的开局全景，蓝色大 M 和 A 靠在同一侧"><img src="assets/pick-v1/neighbors.jpg" alt="双相机版本的开局全景，蓝色大 M 和 A 靠在同一侧" width="1280" height="720" fetchpriority="high"></a>
+      <figcaption>这次失败布局的开局画面。大 M 和 A 在右侧，左边的大字母是 R。</figcaption>
+    </figure>
+  </header>
+  <div class="reading">
+    <nav class="outline" id="contents" aria-label="本篇目录">
+      <a href="#preview"><span>01</span> 抓姿预检</a>
+      <a href="#ranking"><span>02</span> 抓法排序</a>
+      <a href="#separate"><span>03</span> 挪开大 M</a>
+      <a href="#regrasp"><span>04</span> 中转换抓</a>
+      <a class="up" href="pick-mastery-v1.html#part-03">全部篇目 ↗</a>
+    </nav>
+    <a class="chapter-return" href="#contents" hidden><span></span>本篇目录 ↑</a>
+    <div class="story" id="story">
+      <section id="preview">
+        <h2>先在另一张仿真桌上试一遍</h2>
+        <p>从大 M 扩到 18 件时，我换了一套共享策略，按固定顺序一次处理一件。它读入零件编号、测得的偏移、板的位置和下一件的相对位置，输出抓点的两个坐标修正、抓取转角、闭合量和放置时的两个平移修正。</p>
+        <p>大 M 比较宽，手掌斜着过来，拇指和食指刚好能夹住它，另外三根手指却可能先扫到旁边的 R。</p>
+        <p>我把腕部相机量到的位置复制到一个单独的预测场景里，给每件生成几种抓法，沿着接近、夹紧、抬起、搬运、插入的顺序预演。再交给 OMPL 找一条机械臂关节能连续走过去、途中避开障碍的路径。试错发生在副本里，真正执行那一桌仍然能被手碰动。</p>
+        <table><caption>M32 的三次整板对照 · 每行内复用相同布局</caption><thead><tr><th scope="col">测试</th><th scope="col">原方案</th><th scope="col">调整后</th></tr></thead><tbody>
+        <tr><th scope="row">加入预检等改动</th><td>9/100</td><td>74/100</td></tr>
+        <tr><th scope="row">随机化训练前后</th><td>43/50</td><td>43/50</td></tr>
+        <tr><th scope="row">难例训练和预检调整</th><td>29/40</td><td>38/40</td></tr>
+        </tbody></table>
+        <p>第一组里，出现意外接触的板从 88 块降到 2 块。那时自碰撞还没记全，我主要靠这份记录找动作上的毛病。第二组新旧两版连失败的 7 板都一样。我把这 7 个布局重新混进训练，在预测场景里给邻件又留了 0.65 毫米余量。第三组有 10 板只在新版通过，也有 1 板只在旧版通过。训练和预检一起变了，没法把净增的 9 板全算给 PPO。</p>
+      </section>
+
+      <section id="ranking">
+        <h2>把最值得试的抓法排到前面</h2>
+        <p>进入双相机的 G 版，几何算法先给出候选。凑够四种抓法时，我训练了一个 PPO 策略给它们排序。每回合只挑一次，目标是让排第一的那个就能通过预演。400 轮共做了 204,800 次选择，按验证结果选了第 130 轮。</p>
+        <p>再拿 30 个新布局看，能配对的有 499 件。按规则排序，第一种抓法可行的有 322 件，交给 PPO 是 341 件。其中有 33 件从选错变成选对，还有 14 件反过来了。<strong>多出来的 19 件省下的是试错机会。</strong>第一种没过，后面仍能试其他候选。</p>
+      </section>
+
+      <section id="separate">
+        <h2>六毫米的间隙，卡在分离规则上</h2>
+        <p>G 版锁定后，自由散放通过了 5/6 板，紧邻散放通过了 4/6 板。三板失败里，一板的“身”在撤手时转角刚过 1.5°，一板是零件再次接触触发保护，剩下一板就是开头的大 M 和 A。</p>
+        <p>这两个轮廓相隔 6.793 毫米，原来的程序只在间隙不超过 0.98 毫米时才考虑先把它们分开。直接抓走、临时搬到别处都找不到路，分离动作又没轮到。我在副本里试着把大 M 移开 6 毫米，A 能用的几何抓姿就从 0 种变成了 3 种。</p>
+        <p>复测时我只在剩两件、其他办法都走不通时放宽分离条件。仿真手用指尖推动大 M，再用 D405 复看。标准条件下，空隙从 6.793 增到 13.222 毫米。先给大 M 换抓，再依次放好大 M 和 A。原相机条件、加扰条件都完成并回零。这是同一个失败布局的两次复查，G 版首次结果仍记 9/12。</p>
+      </section>
+
+      <section id="regrasp">
+        <h2>给同一个 R 换个捏法</h2>
+        <p>另一个办法在后来的 V1 第六板上看得更清楚。倒数第二件是个黄色小 R。手从右边把它拿起来，绕到左侧，松开手又把它放回了桌上。</p>
+        <figure class="film split">
+          <div class="screen">
+            <video id="handoff" width="1080" height="720" controls muted playsinline preload="none" src="assets/pick-v1/letter-r.mp4" poster="assets/pick-v1/letter-r.jpg" aria-label="黄色 R 从右边被拿到左边，暂放后重新抓起，送入 ROBOT 的第一个槽" aria-describedby="r-caption">
+              <a href="assets/pick-v1/letter-r.mp4">单独打开 R 的回放</a>
+            </video>
+          </div>
+          <div class="chapters" role="group" aria-label="R 的两次抓取" hidden>
+            <button type="button" data-seek="3.504" aria-controls="handoff"><span>00:03</span>从右边抓起</button>
+            <button type="button" data-seek="8.472" aria-controls="handoff"><span>00:08</span>放回桌面</button>
+            <button type="button" data-seek="19.944" aria-controls="handoff"><span>00:19</span>换个姿势再抓</button>
+            <button type="button" data-seek="24.816" aria-controls="handoff"><span>00:24</span>放进 R 槽</button>
+          </div>
+          <figcaption id="r-caption">第 17 件 · 整板约 03:19–03:47，按钮标的是片内时间。<a href="assets/pick-v1/letter-r.mp4">单看视频 ↗</a></figcaption>
+        </figure>
+        <p>这次中转给了手腕一个重新选方向的机会。把 R 放在空处，重新观察、换个位置捏住，再送进 ROBOT 第一个槽。这一板只有 18 件，实际抓了 19 趟。</p>
+        <p>分离让两件离远一点，换抓让同一件在手里的姿态变一下。走到槽口还有最后一关。就算手腕到了指定位置，零件在指尖之间偏了一点，最后还是可能放歪。</p>
+      </section>
+      <div class="endnote">
+        <p><strong>本篇记录</strong>　M32 配对测试、G 版首次验收和同一失败布局的两次复测。换抓影片取自 V1 第六板。</p>
+      </div>
+      <nav class="turn-page" aria-label="系列篇目">
+        <a rel="prev" href="pick-mastery-02-vision.html"><span>← 上一篇 · 02</span>从分区扫描到双相机定位</a>
+        <a rel="next" href="pick-mastery-04-feedback.html"><span>下一篇 · 04 →</span>用 PPO 做两次纠偏</a>
+      </nav>
+      <a class="all-parts" href="pick-mastery-v1.html#part-03">第 03 篇 · 返回系列目录</a>
+    </div>
+  </div>
+</article>
+</main>
+<footer class="wrap"><a href="blog.html">← 全部文章</a><a href="#top">回到开头 ↑</a></footer>
+</body>
+</html>

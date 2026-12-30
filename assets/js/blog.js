@@ -1,4 +1,4 @@
-import { BLOG_POSTS, isArticlePage } from "./blog-data.js?v=pick1230";
+import { BLOG_POSTS, isArticlePage, setPostTitle } from "./blog-data.js?v=ppo1230d";
 import { loadLocalPosts, mergePosts, searchPosts } from "./blog-store.js?v=1214f";
 
 function element(tagName, className, text) {
@@ -42,8 +42,10 @@ export function createBlogCard(post) {
   );
 
   const copy = element("div", "blog-card__copy");
+  const heading = element("h2");
+  setPostTitle(heading, post);
   copy.append(
-    element("h2", "", post.title),
+    heading,
     element("p", "", post.summary),
   );
 
@@ -62,7 +64,7 @@ export function createBlogCard(post) {
   media.append(cover);
 
   const body = element("div", "blog-card__body");
-  body.append(meta, copy, renderTags(post.tags), element("span", "blog-card__arrow", isExternal ? "去掘金阅读 ↗" : post.slug === "soda-real" ? "看实拍与六篇手记 →" : post.slug === "hand-sim2real" ? "试试标定曲线 →" : post.slug === "jaka" ? "看现场与开发笔记 →" : "阅读实验复盘 →"));
+  body.append(meta, copy, renderTags(post.tags), element("span", "blog-card__arrow", isExternal ? "去掘金阅读 ↗" : post.slug === "pick-mastery-v1" ? "看全部 9 篇连载 →" : post.slug === "soda-real" ? "看实拍与六篇手记 →" : post.slug === "hand-sim2real" ? "试试标定曲线 →" : post.slug === "jaka" ? "看现场与开发笔记 →" : "阅读实验复盘 →"));
   link.append(media, body);
   return link;
 }

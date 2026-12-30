@@ -1,15 +1,16 @@
 export const BLOG_POSTS = [
   {
     slug: "pick-mastery-v1", date: "2026-12-30",
-    title: "机械臂拼完了 18 块，第六板怎么没过？",
-    category: "机器人", theme: "Pick Mastery V1 · 仿真拼装",
-    cover: "assets/pick-v1/heart.jpg",
-    summary: "黄色的“心”已经落到槽底，腕部相机却没给通过。我把第六板倒回去，从 R 为什么要抓两次，看到 PPO 在松手前到底改了哪三个数。",
+    title: "PPO Sim-to-Real 从零搭建机械臂拼装系统",
+    category: "机器人", theme: "Pick Mastery · 9 篇连载", seriesName: "PPO Sim-to-Real",
+    cover: "assets/pick-v1/overview.jpg",
+    summary: "从仿真里抓住第一个 M，到 CR5 带着 P3 右手拼完 18 件。我把双相机定位、PPO 纠偏和十板复测分篇记下来。真机适配已完成，部署后续更新。",
     url: "pick-mastery-v1.html",
-    tags: ["Pick Mastery", "PPO", "MuJoCo", "灵巧手"],
-    content: [{ heading: "Pick Mastery V1 · CR5 与 P3 右手", paragraphs: [
-      "M32 拼字板，蓝黄混色，身心智能。双相机 Gemini 2 和 D405、候选抓取、中转换抓与视觉纠偏。",
-      "强化学习与直接补偿的对照、张指时长、策略训练、十板首次仿真、180 件入槽和腕部复核。"
+    tags: ["PPO", "Sim-to-Real", "MuJoCo", "灵巧手"],
+    content: [{ heading: "Pick Mastery V1 · CR5 与 P3 右手 · Sim2Real", paragraphs: [
+      "M32 拼字板，蓝黄混色，身心智能。Gemini 2 和 D405 双相机、视觉定位、抓姿预检、中转换抓与路径规划。",
+      "强化学习、直接补偿、两次纠偏、张指时长、PPO 训练、十板首次验收与逐件回放。",
+      "真机适配、九通道映射、P3 联动模型、分段松手与小 R 顺序。实机部署待更新。"
     ] }],
   },
   {
@@ -89,4 +90,21 @@ export const isArticlePage = url => BLOG_POSTS.some(post => post.url === url && 
 
 export function findPost(posts, slug) {
   return posts.find((post) => post.slug === slug) ?? null;
+}
+
+// Keep each half of a bilingual series title together when a line can hold it.
+export function setPostTitle(heading, post) {
+  if (!post.seriesName || !post.title.startsWith(post.seriesName + " ")) {
+    heading.textContent = post.title;
+    return;
+  }
+  const parts = [post.seriesName, post.title.slice(post.seriesName.length + 1)];
+  const spans = parts.map(text => {
+    const part = document.createElement("span");
+    part.style.display = "inline-block";
+    part.style.maxWidth = "100%";
+    part.textContent = text;
+    return part;
+  });
+  heading.append(spans[0], " ", spans[1]);
 }

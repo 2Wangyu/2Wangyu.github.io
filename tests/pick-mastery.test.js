@@ -8,22 +8,68 @@ import { searchPosts } from "../assets/js/blog-store.js";
 const base = new URL("../", import.meta.url);
 const read = (name, format = "utf8") => readFile(new URL(name, base), format);
 const post = findPost(BLOG_POSTS, "pick-mastery-v1");
-const html = await read(post.url);
+const home = await read(post.url);
+const pages = [...home.matchAll(/<li id="part-(\d\d)"><a href="([^"]+)"/g)].map(m => m[2]);
+const stories = await Promise.all(pages.map(p => read(p)));
+const html = [home, ...stories].join("\n");
 const script = await read("assets/js/pick-mastery.js");
 const media = "assets/pick-v1/";
 
 test("Pick Mastery is searchable by project, hardware, technique and date", () => {
   assert.equal(post.url, "pick-mastery-v1.html");
   assert.ok(isArticlePage(post.url));
-  for (const term of ["pick mastery v1", "CR5 P3", "2026-12-30", "M32 PPO", "蓝黄 相机"]) {
+  for (const term of ["pick mastery v1", "CR5 P3", "2026-12-30", "M32 PPO", "蓝黄 相机", "PPO Sim-to-Real", "PPO 真机适配"]) {
     assert.deepEqual(searchPosts(BLOG_POSTS, term).map(p => p.slug), [post.slug]);
   }
   assert.ok(html.includes('poster="' + post.cover + '"'));
-  const anchors = [...html.matchAll(/<a href="#([\w-]+)"><span>\d\d<\/span>/g)].map(m => m[1]);
-  assert.equal(anchors.length, 8);
-  assert.equal(new Set(anchors).size, 8);
-  assert.ok(anchors.every(id => html.includes('id="' + id + '"')));
-  assert.ok(html.includes('href="#contents"'));
+  assert.match(home, /已写 9 篇/);
+  assert.match(home, /真机适配已完成/);
+  assert.match(home, /实机部署待更新/);
+  assert.match(stories.at(-1), /待更新 · 真机部署/);
+  assert.doesNotMatch([post.title,post.summary,html.replace(/<[^>]*>/g,"")].join(" "), /[?？]|为什么|怎么|如何|吗[，。]|到底能/);
+});
+
+test("Series has nine complete articles with working outlines and adjacent links", () => {
+  assert.equal(pages.length, 9);
+  assert.equal(new Set(pages).size, 9);
+  for (const [i, page] of stories.entries()) {
+    const ordinal = String(i+1).padStart(2, "0");
+    assert.ok(pages[i].startsWith("pick-mastery-"+ordinal+"-"));
+    assert.ok(page.includes('href="https://2wangyu.github.io/'+pages[i]+'"'));
+    assert.ok(page.includes("<title>PPO Sim-to-Real "+ordinal+" · "));
+    assert.equal(page.match(/<h1>/g).length,1);
+    assert.ok(page.match(/<p>/g).length>=8);
+    const anchors = [...page.matchAll(/<a href="#([\w-]+)"><span>\d\d<\/span>/g)].map(m => m[1]);
+    assert.ok(anchors.length>=3 && new Set(anchors).size===anchors.length);
+    assert.ok(anchors.every(id => page.includes('<section id="' + id + '"')));
+    assert.ok(page.includes('href="#contents"'));
+    assert.ok(page.includes('href="'+post.url+'#part-'+ordinal+'"'));
+    assert.ok(page.includes('<a rel="prev" href="'+(pages[i-1] || post.url)+'"'));
+    if (i + 1 < pages.length) assert.ok(page.includes('<a rel="next" href="'+pages[i+1]+'"'));
+    else assert.doesNotMatch(page, /rel="next"/);
+    assert.ok(page.includes("本篇记录"));
+  }
+});
+
+test("Original article bookmarks lead to the relevant section, without arbitrary redirects", () => {
+  const links = [...home.matchAll(/<a id="([\w-]+)" href="([^"#]+)#\1">/g)].map(
+    ([, id, page]) => ({id, href:page+"#"+id}));
+  for (const name of ["replay","vision","regrasp","release","training","correction","boards","pieces","verdict","heart","handoff","inserts","forecast"]) {
+    const link = links.find(item => item.id === name);
+    assert.ok(link, name);
+    assert.ok(stories[pages.indexOf(link.href.split("#")[0])].includes('id="'+name+'"'));
+  }
+  const opened = [];
+  const location = {hash:"#pieces",replace: href=>opened.push(href)};
+  let follow;
+  runInNewContext(script,{
+    document:{querySelectorAll:q=>q===".legacy a[id]"?links:[],querySelector:q=>q==="#forecast"?links.find(a=>a.id==="forecast"):null},
+    window:{location,addEventListener:(evt,fn)=>{ if (evt==="hashchange") follow=fn; }},
+  });
+  location.hash = "#verdict"; follow();
+  location.hash = "#https://example.invalid"; follow();
+  location.hash = "#contents"; follow();
+  assert.deepEqual(opened,[pages[5]+"#pieces",pages[6]+"#verdict"]);
 });
 
 test("Only web media is referenced, with a direct link and a still for each simulation", async () => {
@@ -33,9 +79,10 @@ test("Only web media is referenced, with a direct link and a still for each simu
     assert.match(name, /^[a-z-]+\.(jpg|png|mp4)$/);
     assert.ok(html.includes(media + name), name);
   }
-  for (const match of html.matchAll(/<img\b[^>]*>/g)) assert.match(match[0], /alt="[^"]+"/);
+  for (const match of html.matchAll(/<img\b[^>]*>/g)) assert.match(match[0], /alt="[^"]*"/);
+  for (const page of stories) for (const match of page.matchAll(/<img\b[^>]*>/g)) assert.match(match[0], /alt="[^"]+"/);
   const videos = [...html.matchAll(/<video\b[^>]*>/g)].map(m => m[0]);
-  assert.equal(videos.length, 3);
+  assert.equal(videos.length, 7);
   for (const tag of videos) {
     assert.match(tag, /controls muted playsinline preload="(none|metadata)"/);
     assert.doesNotMatch(tag, /autoplay/);
@@ -48,24 +95,28 @@ test("Only web media is referenced, with a direct link and a still for each simu
 
 test("Video cue boundaries fall on frames of the published H.264 edits", async () => {
   const codes = [
+    ["preview","overview",825,4,24],
+    ["lift","lift",142,3,40],
+    ["before-order","blocked",260,3,48],
+    ["after-order","ordered",465,4,48],
     ["heart","heart",570,3],
     ["handoff","letter-r",1176,4],
     ["inserts","inserts",2616,18],
   ];
-  for (const [id, file, frames, count] of codes) {
+  for (const [id, file, frames, count, step = 24] of codes) {
     const bytes = await read(media + file + ".mp4", null);
     const at = (box, offset) => bytes.readUInt32BE(bytes.indexOf(box) + offset);
     assert.ok(bytes.includes("avc1"));
     assert.ok(bytes.indexOf("moov") < bytes.indexOf("mdat"));
     assert.equal(at("stts", 8), 1);
     assert.equal(at("stts", 12), frames);
-    assert.equal(at("stts", 16) * 1000 / at("mdhd", 16), 24);
+    assert.equal(at("stts", 16) * 1000 / at("mdhd", 16), step);
     const starts = [...html.matchAll(/<button [^>]*data-seek="([\d.]+)"[^>]*aria-controls="([^"]+)"/g)]
       .filter(m => m[2] === id).map(m => Math.round(+m[1] * 1000));
     assert.equal(starts.length, count);
     for (const [i,t] of starts.entries()) {
-      assert.equal(t % 24, 0);
-      assert.ok(t >= 0 && t < frames * 24 && (!i || t > starts[i-1]));
+      assert.equal(t % step, 0);
+      assert.ok(t >= 0 && t < frames * step && (!i || t > starts[i-1]));
     }
     if (id === "heart") assert.equal(starts.at(-1) + 24, 11544);
   }
@@ -113,7 +164,7 @@ test("Slider shows first-layer proportions, without any policy or experiment fil
     closest(){ return {querySelector:get,querySelectorAll:()=>choices}; },
     addEventListener(_, fn){this.paint=fn;}, setAttribute(_,v){ this.label=v; },
   };
-  const document = {querySelector:selector=>selector==="#forecast"?slider:{},querySelectorAll:()=>[]};
+  const document = {querySelector:selector=>selector==="input#forecast"?slider:{},querySelectorAll:()=>[]};
   runInNewContext(script,{document,window:{addEventListener(){}}});
   for (const [i,share] of ["0%", "22%", "100%"].entries()) {
     choices[i].activate();
@@ -126,4 +177,34 @@ test("Slider shows first-layer proportions, without any policy or experiment fil
     assert.equal(get("#new-share").textContent,share);
     assert.ok(slider.label.includes(share));
   }
+});
+
+test("Historical and adapted trials remain separate with matching scores and chronology", () => {
+  for (const [i, evidence] of [
+    [0, ["1,500 步","4,600 步","3.81 mm","4.07 mm"]],
+    [1, ["D405","Gemini 2","45/50","39/50"]],
+    [2, ["322","341","6.793","13.222","9/12"]],
+    [3, ["2/127","122/127","直接补偿","0.24 秒"]],
+    [4, ["28,568","123/123","96 个权重","14,284"]],
+    [5, ["192/360","0/360","340/360","359 次","0.2044","8.566"]],
+    [6, ["1,252","10.038","9/10 板","10/10 板","事后"]],
+    [7, ["125,579","173/180","12/202","16/202","424"]],
+    [8, ["1/10","5/10","10/10","180/180","171/180 件","2/10 板","1,681,697","95 毫米","355 次","真机部署"]],
+  ]) for (const term of evidence) assert.ok(stories[i].includes(term), "Part "+(i+1)+" missing "+term);
+  assert.equal(stories[3].match(/122\/127/g).length, 2);
+  const data = stories[8].split('<table class="reruns">')[1].split("</table>")[0];
+  assert.deepEqual([...data.matchAll(/<td>([^<]+)<\/td>/g)].map(m=>m[1]),
+    ["1/10","163","78","5/10","175","52","10/10","180","41"]);
+  assert.equal(new Set([...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(m=>m[1])).size,10);
+});
+
+test("Legacy anchors cannot act as widgets or inherit visual graph marks", async () => {
+  const css = await read("assets/css/pick-mastery.css");
+  assert.doesNotMatch(css, /(?:^|,)\s*#weights\b/m);
+  assert.ok(home.includes('id="forecast"'));
+  assert.ok(stories[4].includes('<input type="range" id="forecast"'));
+  for (const page of stories) assert.doesNotMatch(page, /<i>/);
+  const counts = [...stories[4].matchAll(/class="fail-count" aria-hidden="true">(.*?)<\/span><b>(\d+)<\/b>/g)];
+  assert.deepEqual(counts.map(m=>(m[1].match(/<span>/g) || []).length),[11,1,2,0]);
+  assert.deepEqual(counts.map(m=>Number(m[2])), [11,1,2,0]);
 });

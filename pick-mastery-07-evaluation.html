@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9faf7">
+  <title>PPO Sim-to-Real 07 · 十板仿真验收，把终检和落稳分开记 · 余旺</title>
+  <meta name="description" content="V1 首次严格验收通过 9/10 板。把原轨迹从退手查到回零，180 件都留在槽里。两份记录的分歧集中在一块“心”。">
+  <link rel="canonical" href="https://2wangyu.github.io/pick-mastery-07-evaluation.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="PPO Sim-to-Real 07 · 十板仿真验收，把终检和落稳分开记">
+  <meta property="og:description" content="V1 首次严格验收通过 9/10 板。把原轨迹从退手查到回零，180 件都留在槽里。两份记录的分歧集中在一块“心”。">
+  <meta property="og:url" content="https://2wangyu.github.io/pick-mastery-07-evaluation.html">
+  <meta property="og:image" content="https://2wangyu.github.io/assets/pick-v1/seated.jpg">
+  <meta property="og:image:alt" content="第六板回位前的外部仿真画面，18 件零件已拼入白板">
+  <link rel="prev" href="pick-mastery-06-assembly.html">
+  <link rel="next" href="pick-mastery-08-retarget.html">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
+  <link rel="stylesheet" href="assets/css/pick-mastery.css?v=ppo1230d">
+  <script defer src="assets/js/pick-mastery.js?v=ppo1230d"></script>
+</head>
+<body id="top">
+<a class="skip" href="#story">跳到正文</a>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
+  <nav aria-label="主要导航"><a href="index.html#work">项目</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
+  <a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a>
+</div></header>
+<main class="wrap">
+<article class="episode">
+  <header class="opening" id="replay">
+    <div class="intro">
+      <div class="kicker"><a href="pick-mastery-v1.html">PPO Sim-to-Real</a><span>/</span>07 · 仿真验收</div>
+      <h1>十板仿真验收<span>把终检和落稳分开记</span></h1>
+      <p>同一批十板，我在记录里留了两行成绩。按当时程序的全部要求，9 板通过。等我把原轨迹调回来，单独检查手撤走后零件在槽里的状态，10 板都放稳了。两行之间，没有补跑。</p>
+      <div class="byline">余旺 <span>·</span> <time datetime="2026-12-30">2026.12.30</time><span>·</span><a href="pick-mastery-v1.html#part-07">系列目录 ↗</a></div>
+    </div>
+    <figure class="opener-image">
+      <a href="assets/pick-v1/seated.jpg" aria-label="放大查看，第六板回位前的外部仿真画面，18 件零件已拼入白板"><img src="assets/pick-v1/seated.jpg" alt="第六板回位前的外部仿真画面，18 件零件已拼入白板" width="1080" height="720" fetchpriority="high"></a>
+      <figcaption>V1 第六板，整板复查阶段的外部仿真画面。</figcaption>
+    </figure>
+  </header>
+  <div class="reading">
+    <nav class="outline" id="contents" aria-label="本篇目录">
+      <a href="#conditions"><span>01</span> 测试条件</a>
+      <a href="#boards"><span>02</span> 逐板成绩</a>
+      <a href="#verdict"><span>03</span> 第六板</a>
+      <a href="#seating"><span>04</span> 落稳复核</a>
+      <a class="up" href="pick-mastery-v1.html#part-07">全部篇目 ↗</a>
+    </nav>
+    <a class="chapter-return" href="#contents" hidden><span></span>本篇目录 ↑</a>
+    <div class="story" id="story">
+      <section id="conditions">
+        <h2>在机械臂启动前划定范围</h2>
+        <p>单件对照做完，我带着组合策略，先后拿两批不限开局间距的新布局跑整板，两次都是 7/10。第一批有一块字牌松手后超差，还有两板的 A 没过腕部相机复核。我在抓取前加了一步，先筛字牌的姿态，也把 A 的预测角度放进检查项。</p>
+        <p>第二批有个 T 中转时没能确认抓稳，另两板分别拼到 14 件和 6 件时服务器重启。缺了结尾，这两板照样记作首次未通过。后来在原布局重测通过，也没回填。</p>
+        <p>12 月 29 日，我把蓝黄混排的版本固定下来。新一批要求开局任意两件外轮廓的最小距离都大于 10 毫米。18 件要量 153 对。按预先排好的随机顺序，1,252 个摆法里有 1,242 个没达到这个间距，没启动机械臂。我取最先符合的十个，各跑一次。</p>
+        <p>这么筛出来的十板，最近的一对相隔 10.038 毫米。紧挨着、叠在一起的摆法都不在这次范围里。和前两批相比，颜色、间距和布局都变了，颜色识别带来的影响要看<a href="pick-mastery-06-assembly.html#color">只改颜色的对照</a>。</p>
+      </section>
+
+      <section id="boards">
+        <h2>先保留第一次跑出来的成绩</h2>
+        <p>原先的整板要求包括抓稳、避碰、邻件没有被意外挪动、轨迹和控制重放一致、双相机终检通过、机械臂回零。只要一个环节没过，整板就记未通过。表里最后一列是后来单独核对的落稳件数。</p>
+        <table class="boards">
+          <caption>蓝黄混色 · 十板首次仿真</caption>
+          <thead><tr><th scope="col">板次</th><th scope="col">蓝 / 黄</th><th scope="col">最小间距<br>mm</th><th scope="col">换抓<br>次数</th><th scope="col">原严检</th><th scope="col">事后复核<br>落稳件数</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">01</th><td>4 / 14</td><td>12.675</td><td>4</td><td>通过</td><td>18/18</td></tr>
+            <tr><th scope="row">02</th><td>2 / 16</td><td>10.104</td><td>2</td><td>通过</td><td>18/18</td></tr>
+            <tr><th scope="row">03</th><td>2 / 16</td><td>10.070</td><td>4</td><td>通过</td><td>18/18</td></tr>
+            <tr><th scope="row">04</th><td>10 / 8</td><td>10.052</td><td>4</td><td>通过</td><td>18/18</td></tr>
+            <tr><th scope="row">05</th><td>9 / 9</td><td>13.656</td><td>0</td><td>通过</td><td>18/18</td></tr>
+            <tr class="rejected"><th scope="row">06</th><td>3 / 15</td><td>10.038</td><td>1</td><td>未通过</td><td>18/18</td></tr>
+            <tr><th scope="row">07</th><td>16 / 2</td><td>10.199</td><td>1</td><td>通过</td><td>18/18</td></tr>
+            <tr><th scope="row">08</th><td>3 / 15</td><td>10.532</td><td>2</td><td>通过</td><td>18/18</td></tr>
+            <tr><th scope="row">09</th><td>11 / 7</td><td>11.661</td><td>3</td><td>通过</td><td>18/18</td></tr>
+            <tr><th scope="row">10</th><td>8 / 10</td><td>10.892</td><td>1</td><td>通过</td><td>18/18</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">合计</th><td>68 / 112</td><td>—</td><td>22</td><td>9/10</td><td>180/180</td></tr></tfoot>
+        </table>
+        <p>蓝色 68 件，黄色 112 件。十板中转再抓了 22 次，没有一次专门对散件做分离。这跟开始就留了间隙有关。</p>
+      </section>
+
+      <section id="verdict">
+        <h2>分歧出在最后一块“心”</h2>
+        <p>整板时钟走到 03:58.776，手指放开“心”。全局相机检查通过。D405 逐组复核时，180 件里有 179 件通过，最后挡住第六板的就是它。</p>
+        <div class="ruling">
+          <div><span>腕部估计偏航</span><strong>−1.3634°</strong></div>
+          <div><span>偏航绝对值要求</span><strong>小于 1.35°</strong></div>
+        </div>
+        <p>把负号去掉，1.3634° 比 1.35° 多了 0.0134°。这是<strong>超出门槛的量</strong>。从仿真里读出来的最终姿态偏差约为 1.254°，两种测量本身也有差别。前面训练时的 1.1° 是给单件打分的要求，这里的 1.35° 是腕部相机的复核线。</p>
+        <details class="notes calibration">
+          <summary>再往前查一步，校正前的“心”其实在线内</summary>
+          <div>
+            <p>整板 04:24.884，D405 在最后一个复核位置拍了四块字牌。原始估计里“心”偏了 −1.3413°。每个槽位都有一项事先用标准摆位测好的固定偏差，“心”这格要减去 0.0221°，所以进入判定的是 −1.3634°。</p>
+        <p>固定终检门槛，把校正前后的读数分别代进去，十板恰好有两件换了判定。</p>
+            <table>
+              <caption>事后对照 · 平面误差 &lt; 0.95 mm，偏航绝对值 &lt; 1.35°</caption>
+              <thead><tr><th scope="col">测量项</th><th scope="col">原始读数</th><th scope="col">校正后</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">第二板 R 的平移</th><td class="rust">1.069 mm</td><td>0.854 mm</td></tr>
+                <tr><th scope="row">第六板“心”的偏航</th><td>−1.3413°</td><td class="rust">−1.3634°</td></tr>
+              </tbody>
+            </table>
+            <p>拿掉校正，看起来可以救回“心”，却会丢掉第二板的 R。两边各过 179 件，没过的那一件换了。验收时用的是事先固定的校正值，我把那次的判定原样留下来。</p>
+          </div>
+        </details>
+        <p>原来固定下来的规则包括这项校正。第六板按原规则保留未通过，V1 首次严格验收最终是 <strong>9/10 板</strong>。<a href="pick-mastery-06-assembly.html#correction">这块“心”的两次纠偏和松手画面</a>也一并留着。</p>
+      </section>
+
+      <section id="seating">
+        <h2>把手撤走后的每一帧单独过一遍</h2>
+        <p>腕部相机拒绝了这次放置。为了看清零件在槽里的实际状态，我重新读了十板仿真存下的位姿和接触记录，从每件退手完成一直查到回零。</p>
+        <ol class="criteria">
+        <li><strong>留在对应槽内。</strong>每隔 24 毫秒检查一次，轮廓要在槽口内，字母中间的孔也要扣掉，底面最浅处得低于槽沿。</li>
+        <li><strong>落到底。</strong>最终碰到槽底，底面原点与槽底的高度差绝对值小于 0.15 毫米。</li>
+        <li><strong>停稳。</strong>最后至少半秒，按相邻帧算出的最大平移速度小于每秒 1 毫米。</li>
+        </ol>
+        <p>单看这块“心”，从退手到回零有 1,365 帧。它一直在槽里，最终中心偏了 0.162 毫米，离最近的侧壁还有 1.645 毫米。十板合起来，逐件检查了 1,214,955 个采样点，<strong>180/180 件都落稳了，按这项事后复核是 10/10 板。</strong></p>
+        <p>这次查的是同一批仿真轨迹。换到真机，程序拿不到每个零件的真实姿态，仍得靠相机做终检。我往真机适配时还碰到一个更早的问题，手里的 P3 按台架标定弯起来，指尖走的路线已经和仿真里不同了。</p>
+      </section>
+      <div class="endnote">
+        <p><strong>本篇记录</strong>　V1 十个新布局各自的第一次仿真。两种判定使用同一批轨迹，落稳复核属于事后分析。</p>
+      </div>
+      <nav class="turn-page" aria-label="系列篇目">
+        <a rel="prev" href="pick-mastery-06-assembly.html"><span>← 上一篇 · 06</span>从全蓝到蓝黄混排</a>
+        <a rel="next" href="pick-mastery-08-retarget.html"><span>下一篇 · 08 →</span>把手势映射到 P3 右手</a>
+      </nav>
+      <a class="all-parts" href="pick-mastery-v1.html#part-07">第 07 篇 · 返回系列目录</a>
+    </div>
+  </div>
+</article>
+</main>
+<footer class="wrap"><a href="blog.html">← 全部文章</a><a href="#top">回到开头 ↑</a></footer>
+</body>
+</html>

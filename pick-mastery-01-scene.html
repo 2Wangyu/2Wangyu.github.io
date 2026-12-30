@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9faf7">
+  <title>PPO Sim-to-Real 01 · 在 MuJoCo 里搭起拼装台，从抓稳一个大 M 开始 · 余旺</title>
+  <meta name="description" content="我把拼板、手和 18 件零件放进同一个场景，先用三秒悬停检查双指接触，再让整桌零件都能被碰动。">
+  <link rel="canonical" href="https://2wangyu.github.io/pick-mastery-01-scene.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="PPO Sim-to-Real 01 · 在 MuJoCo 里搭起拼装台，从抓稳一个大 M 开始">
+  <meta property="og:description" content="我把拼板、手和 18 件零件放进同一个场景，先用三秒悬停检查双指接触，再让整桌零件都能被碰动。">
+  <meta property="og:url" content="https://2wangyu.github.io/pick-mastery-01-scene.html">
+  <meta property="og:image" content="https://2wangyu.github.io/assets/pick-v1/lift.jpg">
+  <meta property="og:image:alt" content="早期仿真，拇指和食指把蓝色大 M 提到桌面上方">
+  <link rel="prev" href="pick-mastery-v1.html">
+  <link rel="next" href="pick-mastery-02-vision.html">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
+  <link rel="stylesheet" href="assets/css/pick-mastery.css?v=ppo1230d">
+  <script defer src="assets/js/pick-mastery.js?v=ppo1230d"></script>
+</head>
+<body id="top">
+<a class="skip" href="#story">跳到正文</a>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
+  <nav aria-label="主要导航"><a href="index.html#work">项目</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
+  <a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a>
+</div></header>
+<main class="wrap">
+<article class="episode">
+  <header class="opening" id="replay">
+    <div class="intro">
+      <div class="kicker"><a href="pick-mastery-v1.html">PPO Sim-to-Real</a><span>/</span>01 · 仿真搭建</div>
+      <h1>在 MuJoCo 里搭起拼装台<span>从抓稳一个大 M 开始</span></h1>
+      <p>最早的视频只有五秒多。手往下落，捏住蓝色的大 M，往上提，然后就停在那儿。拼板还在后面，一格也没填。我当时先给自己定了个小目标，把这个 M 在空中稳稳捏住三秒。</p>
+      <div class="byline">余旺 <span>·</span> <time datetime="2026-12-30">2026.12.30</time><span>·</span><a href="pick-mastery-v1.html#part-01">系列目录 ↗</a></div>
+    </div>
+    <figure class="film lead-film">
+      <div class="screen">
+        <video id="lift" width="960" height="540" style="aspect-ratio:960/540" controls muted playsinline preload="metadata" src="assets/pick-v1/lift.mp4" poster="assets/pick-v1/lift.jpg" aria-label="早期仿真，拇指和食指把蓝色大 M 提到桌面上方" aria-describedby="lift-caption">
+          <a href="assets/pick-v1/lift.mp4">单独打开视频</a>
+        </video>
+      </div>
+      <div class="controls" role="group" aria-label="早期仿真，拇指和食指把蓝色大 M 提到桌面上方，片内跳转" hidden>
+        <button type="button" data-seek="0" aria-controls="lift">从头看</button>
+        <button type="button" data-seek="1.28" data-speed="0.5" aria-controls="lift">半速看夹紧</button>
+        <button type="button" data-seek="2.72" aria-controls="lift">看悬停</button>
+      </div>
+      <figcaption id="lift-caption">早期单件仿真 · 抓起、抬升、悬停，约 6 秒 <a href="assets/pick-v1/lift.mp4">单看视频 ↗</a></figcaption>
+    </figure>
+  </header>
+  <div class="reading">
+    <nav class="outline" id="contents" aria-label="本篇目录">
+      <a href="#scene"><span>01</span> 搭起拼装台</a>
+      <a href="#grip"><span>02</span> 三秒悬停</a>
+      <a href="#first-policy"><span>03</span> 最早的 PPO</a>
+      <a href="#scatter"><span>04</span> 放开整张桌</a>
+      <a class="up" href="pick-mastery-v1.html#part-01">全部篇目 ↗</a>
+    </nav>
+    <a class="chapter-return" href="#contents" hidden><span></span>本篇目录 ↑</a>
+    <div class="story" id="story">
+      <section id="scene">
+        <h2>先把桌上能动的东西分清楚</h2>
+        <p>整套任务叫 Pick Mastery。桌上有一块白色拼板，两个大字母 M、R，十二个小字母拼成 MASTERY ROBOT，下面还有“身心智能”四块字牌。我的目标是让 CR5 机械臂从零位出发，带着 P3 右手自己找齐这 18 件，逐一放进槽里，检查完再回零。</p>
+        <p>我从已有的机械臂、灵巧手和零件模型搭起 MuJoCo 场景。这个仿真器负责算接触和运动。手指碰到字母以后，字母能被夹起，也能被推倒、滑走。板上的槽也得有侧壁和底面，落下去才会有卡边和触底的区别。</p>
+        <p>摆放时我把槽壁、槽底和板面放在同一个坐标系里。整块板向右挪 5 毫米，所有槽位跟着一起挪。任务里我习惯用毫米，写进仿真位置时要换成米，这 5 毫米写进去就是 0.005。桌上每个散件各有自己的位置和朝向。</p>
+        <p>最早的单件环境只让大 M 自由运动，另外 17 件固定，便于反复试同一个动作。到了整板执行时，我把 18 件都放开。手背蹭着旁边的 R，下一次再去夹它，位置就已经变了。</p>
+      </section>
+
+      <section id="grip">
+        <h2>把一次抓取拆成能检查的动作</h2>
+        <p>零件高 38 毫米，早期整板版本里，我把抓取的参考点定在离桌面 32 毫米的位置。这就是后来记录里一直出现的 M32。真正碰到零件的位置还跟指腹形状、手腕方向有关。</p>
+        <figure class="photo">
+      <a href="assets/pick-v1/early-check.jpg" aria-label="放大查看，早期 M32 仿真，蓝色大 M 悬在空拼板旁，后三根手指向外伸出"><img src="assets/pick-v1/early-check.jpg" alt="早期 M32 仿真，蓝色大 M 悬在空拼板旁，后三根手指向外伸出" width="960" height="540" loading="lazy"></a>
+      <figcaption>单件抓取时，我只用拇指和食指。画面里剩下的三根手指，后来给整板规划添了不少麻烦。</figcaption>
+    </figure>
+        <p>我先让控制器把手送到大 M 上方，下降、停稳，指尖从刚好碰到两侧再收紧一点，抬高 95 毫米。接下来三秒，MuJoCo 每隔 2 毫秒算一次。<strong>连续 1,500 步，两个指头都得碰着 M，零件高度都得在 85 毫米以上</strong>，全程还要避开不允许的接触。最后一帧抓着，中间脱手过，照样算失败。</p>
+      </section>
+
+      <section id="first-policy">
+        <h2>第一次给 PPO 的任务很小</h2>
+        <p>PPO 是近端策略优化，一种强化学习算法。我先写好动作和打分办法，策略在仿真里反复尝试。得分高的动作，下次遇到相似情况时更容易被选中。每次更新都限制变化幅度，尽量保留前面已经学会的部分。</p>
+        <p>这一次，手臂走的路线和抬升速度都固定。我把掌边相机里的蓝色区域和深度各压成 4 × 8 格，再加上动作进度、上次的修正和两路控制量，一共 69 个数。策略只调两根手指的闭合量，大约每 0.2 秒调一次。物体的真实高度和接触记录留给仿真器打分。</p>
+        <p>练了 4,600 步，我给两根手指的控制量加上小偏差。相同的 100 对偏差，先用原动作跑，再打开 PPO。</p>
+        <table><caption>固定位置的大 M · 单件悬停测试</caption><thead><tr><th scope="col">动作</th><th scope="col">悬停达标</th><th scope="col">结束时平均平面偏移</th></tr></thead><tbody>
+        <tr><th scope="row">原动作</th><td>100/100</td><td>3.81 mm</td></tr>
+        <tr><th scope="row">加入 PPO 微调</th><td>100/100</td><td>4.07 mm</td></tr>
+        </tbody></table>
+        <p>两组都抓住了。再看 M 相对起点偏了多远，开了 PPO 那组平均还多偏了约四分之一毫米。这一轮我确认了抓取动作能跑通，没看到 PPO 在这项测试上带来提升。</p>
+      </section>
+
+      <section id="scatter">
+        <h2>把大 M 挪开几毫米</h2>
+        <p>我开始给零件加平移和旋转，连拼板也一起挪。最初一档只让单件在原位附近偏 2 毫米、转 3°，后来逐步放到各轴 15 毫米、转 15°，拼板也能平移 5 毫米。抽到重叠的摆法就整套重抽，免得排在后面的件总被迫给前面让位。</p>
+        <p>大 M 往旁边一挪，手还按原坐标往下落，调两根手指的松紧就晚了。我得在手伸出去以前先找到它。最初我只在手腕上装了一台模拟 D405，让它挪几个位置，分区去看这张桌子。</p>
+      </section>
+      <div class="endnote">
+        <p><strong>本篇记录</strong>　M32 单件训练与 100 对固定扰动测试。两组使用相同的手指偏差，影片展示一次抓取和悬停。</p>
+      </div>
+      <nav class="turn-page" aria-label="系列篇目">
+        <a rel="prev" href="pick-mastery-v1.html"><span>← 回到系列</span>PPO Sim-to-Real 目录</a>
+        <a rel="next" href="pick-mastery-02-vision.html"><span>下一篇 · 02 →</span>从分区扫描到双相机定位</a>
+      </nav>
+      <a class="all-parts" href="pick-mastery-v1.html#part-01">第 01 篇 · 返回系列目录</a>
+    </div>
+  </div>
+</article>
+</main>
+<footer class="wrap"><a href="blog.html">← 全部文章</a><a href="#top">回到开头 ↑</a></footer>
+</body>
+</html>

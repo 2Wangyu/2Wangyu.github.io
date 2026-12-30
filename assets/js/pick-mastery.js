@@ -1,6 +1,17 @@
 // Playback comes from cropped simulation replays. No model, camera stream or training inputs.
 (() => {
-  const slider = document.querySelector("#forecast");
+  // Keep links to the original long article useful, including links shared before serialization.
+  const legacyLinks = [...document.querySelectorAll(".legacy a[id]")];
+  if (legacyLinks.length) {
+    const follow = () => {
+      const target = legacyLinks.find(link => "#" + link.id === window.location.hash);
+      if (target) window.location.replace(target.href);
+    };
+    follow();
+    window.addEventListener("hashchange", follow);
+  }
+
+  const slider = document.querySelector("input#forecast");
   const films = [...document.querySelectorAll(".film")];
   const seconds = button => Number(button.dataset.seek);
   let activePlayer;
@@ -260,6 +271,7 @@
   const links = [...document.querySelectorAll(".outline a:not(.up)")];
   const sections = links.map(link => document.querySelector(link.hash));
   const back = document.querySelector(".chapter-return");
+  if (!back || !sections.length) return;
   let current;
   let pending = false;
   function trackReading() {
