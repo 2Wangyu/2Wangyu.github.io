@@ -14,7 +14,7 @@
   <meta property="og:image:alt" content="两只灵巧手配合开汽水的真机实拍">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
-  <link rel="stylesheet" href="assets/css/home.css?v=cv1230b">
+  <link rel="stylesheet" href="assets/css/home.css?v=ppo10a">
 </head>
 <body id="top">
 <a class="skip" href="#main-content">跳至正文</a>
@@ -85,10 +85,10 @@
             <img src="assets/pick-v1/overview.jpg" alt="" width="1080" height="720">
             <div class="project-copy">
               <h3>机械臂拼板与 PPO 纠偏</h3>
-              <p>我让 CR5 在仿真里拼好一整板，18 件逐个入槽。真机适配已完成，尚未部署。</p>
+              <p>CR5 和 P3 在仿真里拼完 18 件。<span class="project-stage">v1.1.0 算法适配层已完成，</span><span class="project-stage">真机尚未部署。</span></p>
               <div class="project-links">
-                <a class="project-story" href="pick-mastery-v1.html" aria-label="机械臂拼板与 PPO 纠偏，9 篇连载">9 篇连载</a>
-                <a class="project-evidence" href="pick-mastery-09-dynamics.html#result">十板仿真复测 <span aria-hidden="true">↗</span></a>
+                <a class="project-story" href="pick-mastery-v1.html" aria-label="机械臂拼板与 PPO 纠偏，10 篇连载">10 篇连载</a>
+                <a class="project-evidence" href="pick-mastery-10-adapter.html#replay">第 10 篇 · 适配层 <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </article>
@@ -177,7 +177,7 @@
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>
             <span>打印</span>
           </button>
-          <a class="download" href="assets/resume/yu-wang.pdf?v=cv1230b" download="余旺-算法工程师-简历.pdf">下载 PDF <span aria-hidden="true">↓</span></a>
+          <a class="download" href="assets/resume/yu-wang.pdf?v=ppo10a" download="余旺-算法工程师-简历.pdf">下载 PDF <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <p class="print-tip" role="status" hidden>如果浏览器没有弹出打印窗口，可以先下载 PDF 再打印。</p>
@@ -223,7 +223,7 @@
           <div class="case-notes">
             <a href="pick-mastery-v1.html">
               <div><h4>PPO 拼板装配</h4><span class="case-context">MuJoCo · CR5 · P3</span></div>
-              <p><span>搭建 18 件拼板仿真，接入双相机定位，训练 PPO 在入槽前做两次纠偏。</span><span>零件初始间距大于 10 毫米，首测 <strong>9/10 板</strong>通过严检。真机适配完成，待部署。</span><span>换用 P3 联动模型复测原布局，<strong>10 板均落稳</strong>，其中 <strong>2 板通过原严检</strong>。</span></p>
+              <p><span>双相机定位，训练 PPO 纠偏。初始间距大于 10 毫米，首测 <strong>9/10 板</strong>通过严检。</span><span>用 P3 联动模型按原布局仿真复测，每板 18 件，<strong>10 板均落稳</strong>，<strong>2 板通过原严检</strong>。</span><span>实现九通道映射与腕部补偿。<span class="project-stage">v1.1.0 算法适配层已完成，</span><span class="project-stage">真机尚未部署。</span></span></p>
             </a>
             <a href="soda-real.html">
               <div><h4>双臂协作开瓶</h4><span class="case-context">真机 · 视觉与力反馈</span></div>
@@ -308,6 +308,6 @@
   </footer>
   <div class="copy-notice" role="status" aria-live="polite"></div>
 </div>
-<script type="module" src="assets/js/app.js?v=cv1230b"></script>
+<script type="module" src="assets/js/app.js?v=ppo10a"></script>
 </body>
 </html>

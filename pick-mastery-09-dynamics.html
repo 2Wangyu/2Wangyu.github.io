@@ -14,6 +14,7 @@
   <meta property="og:image" content="https://2wangyu.github.io/assets/pick-v1/ordered.jpg">
   <meta property="og:image:alt" content="右侧小 R 已经入槽，P3 仿真手在它旁边放置黄色智字牌">
   <link rel="prev" href="pick-mastery-08-retarget.html">
+  <link rel="next" href="pick-mastery-10-adapter.html">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
   <link rel="stylesheet" href="assets/css/pick-mastery.css?v=ppo1230d">
@@ -56,7 +57,7 @@
       <a href="#opening"><span>02</span> 分段松手</a>
       <a href="#order"><span>03</span> 两处顺序</a>
       <a href="#result"><span>04</span> 十板复测</a>
-      <a href="#deployment"><span>05</span> 部署计划</a>
+      <a href="#deployment"><span>05</span> 上机前的检查</a>
       <a class="up" href="pick-mastery-v1.html#part-09">全部篇目 ↗</a>
     </nav>
     <a class="chapter-return" href="#contents" hidden><span></span>本篇目录 ↑</a>
@@ -120,17 +121,16 @@
       </section>
 
       <section id="deployment">
-        <h2>下一步，把这套流程搬到真机</h2>
-        <p>写到这里，<strong>真机适配已经完成</strong>。我把 P3 的手势映射、腕部补偿和手指联动接回了拼装流程，也在 MuJoCo 里重新跑完了十板。视频到这里全部来自仿真。</p>
-        <p>接下来我会在现场复核双相机和掌根的位置，对齐实物的重量、摩擦和手指带载时的响应，再做真机部署。第一篇里那块大 M 还会回来。我打算先把它在真机上从抓起到退手的过程记全，再往整板走。</p>
-        <p class="coming"><strong>待更新 · 真机部署</strong> 等第一次上机有了记录，我会从这里接着写。</p>
+        <h2>十板跑完，我又翻了一次松手前的记录</h2>
+        <p>到 v1.1.0，<strong>算法适配层已完成，真机尚未部署。</strong>这几段视频里，手腕和手指一直在同一个仿真时钟下运动，手指目标角度还带着小数。</p>
+        <p>翻到手边的设备接口，我发现有的程序会把小数直接截掉，机械臂发轨迹的周期也和仿真步长不同。我在<a href="pick-mastery-10-adapter.html">第 10 篇</a>里挑出第一板的大 M 和“身”，把角度和时间分开算了一遍。</p>
       </section>
       <div class="endnote">
         <p><strong>本篇记录</strong>　P3 联动模型下的三组同布局仿真。两段剪辑都来自第 8 板，保留了原来的松手和退手动作。</p>
       </div>
       <nav class="turn-page" aria-label="系列篇目">
         <a rel="prev" href="pick-mastery-08-retarget.html"><span>← 上一篇 · 08</span>把手势映射到 P3 右手</a>
-        <a href="pick-mastery-v1.html#contents"><span>回到系列 →</span>查看全部篇目</a>
+        <a rel="next" href="pick-mastery-10-adapter.html"><span>下一篇 · 10 →</span>v1.1.0 的算法适配层</a>
       </nav>
       <a class="all-parts" href="pick-mastery-v1.html#part-09">第 09 篇 · 返回系列目录</a>
     </div>

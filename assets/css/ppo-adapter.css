@@ -1,0 +1,130 @@
+/* Article 10. The original readings stay in the page without a script. */
+.gap-plot,.clock-plot {
+  --inset:clamp(15px,2vw,26px);
+  background:#fff; border-radius:16px; border:1px solid var(--line);
+  padding:var(--inset); font-size:15px; line-height:1.55; color:var(--ink)
+}
+.gap-plot figcaption strong,.clock-plot figcaption strong {
+  font-size:clamp(16px,1.48vw,19px); letter-spacing:-.01em; line-height:1.5; text-wrap:balance
+}
+.gap-plot fieldset,.clock-plot fieldset {
+  min-width:0; margin:14px 0 0; padding:0; border:0; display:grid; align-items:center
+}
+.gap-plot label,.clock-plot label { cursor:pointer; min-height:44px; align-items:center }
+.gap-plot input,.clock-plot input {
+  margin:0; width:15px; height:15px; accent-color:var(--pine); flex:none; cursor:pointer
+}
+.gap-plot label:has(:focus-visible),.clock-plot label:has(:focus-visible) {
+  outline:2px solid var(--pine); outline-offset:3px
+}
+.gap-plot label {
+  display:grid; grid-template-columns:16px 7em 1fr 4.4em; gap:10px;
+  min-height:56px; border-radius:5px; font-weight:610
+}
+.gap-plot label small { display:block; font-size:13px; line-height:1.25; color:var(--soft); font-weight:400 }
+.gap-plot label b { text-align:right; font-weight:650 }
+.gap-plot .track { height:10px; border-radius:3px; background:#edf2ef }
+.gap-plot .track::before {
+  content:""; display:block; height:100%; width:calc(100% * var(--delta) / 1.2);
+  background:#88b4a6; border-radius:inherit
+}
+.gap-plot label:hover,.gap-plot label:has(:checked) { color:var(--pine) }
+.gap-plot label:hover .track::before,.gap-plot :checked ~ .track::before { background:var(--pine) }
+.gap-result,.clock-result {
+  margin-top:13px; padding:13px 16px; border-radius:10px; background:var(--wash)
+}
+.gap-result { display:flex; gap:4px 10px; align-items:baseline; justify-content:space-between; flex-wrap:wrap; font-size:14px }
+.gap-result b { font-size:16px; color:var(--pine) }
+.plot-foot { display:flex; gap:2px 10px; flex-wrap:wrap; justify-content:space-between; margin-top:12px; color:var(--soft); font-size:13px }
+.plot-foot a { font-weight:600 }
+.clock-plot fieldset { grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 8px }
+.ticks {
+  display:grid; grid-template-columns:max-content minmax(0,1fr); grid-template-rows:repeat(3,1fr) auto;
+  gap:12px 18px; align-items:center; margin:12px 18px 18px 0; grid-column:1/-1;
+  font-size:14px; font-weight:620
+}
+.ticks small { margin-left:10px; font-size:inherit; color:var(--soft); font-weight:450 }
+.ruler {
+  height:23px; color:#5b8578; border-right:2px solid;
+  background:linear-gradient(to right,currentColor 2px,transparent 2px) 0 0/calc(100% / var(--periods)) 100%;
+  background-origin:border-box; background-clip:padding-box
+}
+.ruler:nth-child(2) { border-right-width:1px; background-image:linear-gradient(to right,currentColor 1px,transparent 1px) }
+.ruler:nth-child(4) { color:var(--blue) }
+.ruler:nth-child(6) { color:var(--pine) }
+.axis { display:flex; justify-content:space-between; font-size:13px; font-weight:500; color:var(--soft) }
+.axis span { display:flex; justify-content:center; width:0 }
+.pointer { grid-column:2; grid-row:1/4; height:100%; width:100%; position:relative; pointer-events:none; display:none }
+.pointer::after {
+  content:""; position:absolute; height:calc(100% + 8px); top:-4px;
+  left:var(--mark); transform:translateX(-50%); width:3px; background:var(--copper);
+  box-shadow:0 0 0 3px #96401c1a
+}
+.clock-plot label {
+  display:flex; gap:7px; justify-content:center; padding:4px 0;
+  border:1px solid var(--line); border-radius:8px; white-space:nowrap; font-weight:600
+}
+.clock-plot label:hover,.clock-plot label:has(:checked) { border-color:var(--pine); color:var(--pine); background:var(--wash) }
+.clock-result { grid-column:1/-1; line-height:1.75 }
+.clock-result b { color:var(--pine); white-space:nowrap }
+
+.pointer::before {
+  content:""; position:absolute; height:23px; top:50%; transform:translate(-2px,-50%);
+  left:var(--archive); width:calc(var(--mark) - var(--archive)); box-sizing:content-box;
+  border-left:4px solid var(--blue); background:#1f4d8824
+}
+#timing strong,#rounding strong,.gap-result b { white-space:nowrap }
+#gap-title { scroll-margin-top:15px }
+@media (max-width:360px) {
+  .gap-plot figcaption { font-size:12px }
+  .gap-plot figcaption strong { font-size:15px }
+}
+/* Keep native keyboard navigation and expose all values on older browsers and paper. */
+@supports selector(label:has(:checked)) {
+  @media screen {
+    .gap-plot fieldset { grid-template-columns:1fr }
+    .gap-result { grid-row:5 }
+    .clock-result { grid-row:3 }
+    .gap-plot label:not(:has(:checked)) + .gap-result,
+    .clock-plot label:not(:has(:checked)) + .clock-result { display:none }
+    .ticks > .ruler { grid-column:2 }
+    .ticks > :nth-child(2) { grid-row:1 }
+    .ticks > :nth-child(4) { grid-row:2 }
+    .ticks > :nth-child(6) { grid-row:3 }
+    .pointer { display:block }
+    .clock-plot:has([value="30"]:checked) { --mark:25%; --archive:20% }
+    .clock-plot:has([value="60"]:checked) { --mark:50%; --archive:40% }
+    .clock-plot:has([value="90"]:checked) { --mark:75%; --archive:60% }
+    .clock-plot:has([value="120"]:checked) { --mark:100%; --archive:100% }
+  }
+}
+@media (min-width:781px) and (max-width:980px),(max-width:510px) {
+  .gap-plot label { font-size:14px; min-height:52px; grid-template-columns:15px 7em 1fr 3.9em; gap:7px }
+  .gap-result { padding:11px 13px }
+  .gap-result b { font-size:15px }
+}
+@media (max-width:780px) {
+  .gap-plot { margin-top:20px }
+}
+@media (max-width:550px) {
+  .ticks { gap:10px 13px; margin:6px 13px 12px 0; font-size:13px }
+  .ticks small { display:block; margin-left:0 }
+  .clock-plot fieldset { gap:0 5px }
+  .clock-plot label { font-size:13px; gap:4px }
+  .clock-plot input { width:12px; height:12px }
+  .clock-result { font-size:14px; padding:10px 12px }
+}
+@media (max-width:380px) {
+  .gap-plot,.clock-plot { --inset:12px }
+  .gap-plot label { gap:5px; font-size:13px }
+  .clock-plot label { flex-direction:column; font-size:12px; gap:3px; padding:6px 0 }
+  .plot-foot { font-size:12px }
+}
+@media print {
+  .gap-plot,.clock-plot { margin:10pt auto; padding:8pt; break-inside:avoid }
+  .gap-plot .plot-foot,.gap-plot input,.clock-plot input,.gap-plot .track { display:none }
+  .gap-plot label,.clock-plot label { display:flex; justify-content:space-between; border:0; min-height:0 }
+  .gap-plot small { display:inline; margin-left:1em }
+  .gap-plot fieldset,.clock-plot fieldset { grid-template-columns:1fr }
+  .gap-result,.clock-result { margin:0 0 6pt; padding:2pt; background:none }
+}

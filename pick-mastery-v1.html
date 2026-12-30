@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f9faf7">
   <title>PPO Sim-to-Real 从零搭建机械臂拼装系统 · 余旺</title>
-  <meta name="description" content="我用 CR5 和 P3 右手拼一块 18 件的字板。从 MuJoCo 里抓起第一个 M，到双相机定位、PPO 纠偏和十板复测。真机适配已完成，实机部署后续更新。">
+  <meta name="description" content="我用 CR5 和 P3 右手拼一块 18 件的字板。从 MuJoCo 里抓起第一个 M，到双相机定位、PPO 纠偏和十板复测。v1.1.0 算法适配层已完成，真机尚未部署。">
   <link rel="canonical" href="https://2wangyu.github.io/pick-mastery-v1.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="PPO Sim-to-Real 从零搭建机械臂拼装系统">
-  <meta property="og:description" content="我用 CR5 和 P3 右手拼一块 18 件的字板。从 MuJoCo 里抓起第一个 M，到双相机定位、PPO 纠偏和十板复测。真机适配已完成，实机部署后续更新。">
+  <meta property="og:description" content="我用 CR5 和 P3 右手拼一块 18 件的字板。从 MuJoCo 里抓起第一个 M，到双相机定位、PPO 纠偏和十板复测。v1.1.0 算法适配层已完成，真机尚未部署。">
   <meta property="og:url" content="https://2wangyu.github.io/pick-mastery-v1.html">
   <meta property="og:image" content="https://2wangyu.github.io/assets/pick-v1/overview.jpg">
   <meta property="og:image:alt" content="仿真中，CR5 带着 P3 右手从散放的蓝黄零件中捏起大 M">
@@ -56,10 +56,10 @@
       <div class="kicker"><a href="blog.html">BLOG</a><span>/</span>Pick Mastery <span>·</span> 连载中</div>
       <h1>PPO Sim-to-Real <span>从零搭建机械臂拼装系统</span></h1>
       <p>我想让 CR5 带着 P3 右手，从零位出发，自己找齐桌上的 18 件零件，拼进白板，检查完再回零。</p>
-      <p>最早我只让它抓起一个 M。后来加上双相机、抓取规划和 PPO 纠偏，才把整板串起来。</p>
-      <div class="entry-actions"><a class="start" href="pick-mastery-01-scene.html">从第 01 篇开始 →</a><a href="pick-mastery-09-dynamics.html">最新 · 第 09 篇 ↗</a></div>
+      <p>最早我只让它抓起一个 M。后来加上双相机、抓取规划和 PPO 纠偏，才把整板串起来。写到 v1.1.0，我又对照松手前的记录，查了角度取整和控制时序。</p>
+      <div class="entry-actions"><a class="start" href="pick-mastery-01-scene.html">从第 01 篇开始 →</a><a href="pick-mastery-10-adapter.html">最新 · 第 10 篇 ↗</a></div>
       <div class="byline">余旺<span>·</span><time datetime="2026-12-30">2026.12.30</time></div>
-      <p class="progress-note"><strong>真机适配已完成</strong><span>·</span>实机部署待更新</p>
+      <p class="progress-note"><strong>算法适配层已完成</strong><span>·</span>真机尚未部署</p>
     </div>
     <figure class="film lead-film">
       <div class="screen">
@@ -78,7 +78,7 @@
   </header>
   <div id="story">
     <nav id="contents" aria-label="系列目录">
-      <strong>系列目录 <small>已写 9 篇</small></strong>
+      <strong>系列目录 <small>已写 10 篇</small></strong>
       <div><a href="#phase-1">仿真搭建</a><a href="#phase-2">PPO 与验收</a><a href="#phase-3">真机适配</a><a href="#next">部署计划</a></div>
     </nav>
     <section class="phase" id="phase-1" aria-labelledby="stage-1">
@@ -134,7 +134,7 @@
       </ol>
     </section>
     <section class="phase" id="phase-3" aria-labelledby="stage-3">
-      <header><span>08 — 09</span><h2 id="stage-3">真机适配</h2><p>对照 P3 右手的标定记录改手势，再回到仿真里，重新规划同一批布局。</p></header>
+      <header><span>08 — 10</span><h2 id="stage-3">真机适配</h2><p>把手势换算到 P3 右手，在原来的十个布局里复测，再对照已有接口检查角度和时序。</p></header>
       <ol start="8">
         <li id="part-08"><a href="pick-mastery-08-retarget.html">
           <span class="entry-no">08</span>
@@ -148,11 +148,17 @@
           <img src="assets/pick-v1/ordered.jpg" width="134" height="88" alt="" loading="lazy">
           <span class="entry-arrow" aria-hidden="true">↗</span>
         </a></li>
+        <li id="part-10"><a href="pick-mastery-10-adapter.html">
+          <span class="entry-no">10</span>
+          <span class="entry-text"><strong><span class="topic">v1.1.0 的算法适配层，</span><span class="topic">角度取整与控制时序</span></strong><span>我把松手前的目标角度截成整数。夹大 M 时，两个指腹标记点的间距多了 0.44 毫米，夹“身”时多了 1.09 毫米。接着再看张指的 960 毫秒。</span></span>
+          <img src="assets/pick-v1/pinch.jpg" width="134" height="88" alt="" loading="lazy">
+          <span class="entry-arrow" aria-hidden="true">↗</span>
+        </a></li>
       </ol>
     </section>
     <section class="outlook" id="next">
       <div><span>下一阶段 · 待更新</span><h2>真机部署</h2></div>
-      <div><p>目前已完成真机适配，P3 联动模型也在原十个布局上跑完了整板仿真。下一步我会到现场核对相机和手指的实际响应，再把第一次上机、单件试放和整板运行的过程写在这里。</p>
+      <div><p>v1.1.0 算法适配层已完成，真机尚未部署。前十篇的拼板画面都来自仿真。下一步我会在现场核对双相机标定、手指回读和手腕动作的时序，再从第一块大 M 开始记录上机过程。</p>
       <a href="pick-mastery-09-dynamics.html#result">查看适配后的十板仿真记录 →</a></div>
     </section>
     <nav class="watch" aria-label="按内容跳转">

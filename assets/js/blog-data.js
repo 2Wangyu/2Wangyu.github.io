@@ -2,16 +2,16 @@ export const BLOG_POSTS = [
   {
     slug: "pick-mastery-v1", date: "2026-12-30",
     title: "PPO Sim-to-Real 从零搭建机械臂拼装系统",
-    category: "机器人", theme: "Pick Mastery · 9 篇连载", seriesName: "PPO Sim-to-Real",
-    episodes: 9, action: "看全部 9 篇连载",
+    category: "机器人", theme: "Pick Mastery · 10 篇连载", seriesName: "PPO Sim-to-Real",
+    episodes: 10, action: "看全部 10 篇连载",
     cover: "assets/pick-v1/overview.jpg",
-    summary: "从仿真里抓住第一个 M，到 CR5 带着 P3 右手拼完 18 件。我把双相机定位、PPO 纠偏和十板复测分篇记下来。真机适配已完成，部署后续更新。",
+    summary: "从抓起大 M 到拼完 18 件，我在仿真里接入双相机定位和 PPO 纠偏。第 10 篇写角度取整和控制时序。v1.1.0 算法适配层已完成，真机尚未部署。",
     url: "pick-mastery-v1.html",
     tags: ["PPO", "Sim-to-Real", "MuJoCo", "灵巧手"],
     content: [{ heading: "Pick Mastery V1 · CR5 与 P3 右手 · Sim2Real", paragraphs: [
       "M32 拼字板，蓝黄混色，身心智能。Gemini 2 和 D405 双相机、视觉定位、抓姿预检、中转换抓与路径规划。",
       "强化学习、直接补偿、两次纠偏、张指时长、PPO 训练、十板首次验收与逐件回放。",
-      "真机适配、九通道映射、P3 联动模型、分段松手与小 R 顺序。实机部署待更新。"
+      "真机适配、九通道映射、P3 联动模型、分段松手与小 R 顺序。腕部补偿、角度截断、指腹间距，2 ms 仿真步长、24 ms 状态存档与 30 ms 轨迹服务。"
     ] }],
   },
 

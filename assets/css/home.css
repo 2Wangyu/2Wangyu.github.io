@@ -117,6 +117,7 @@ h1 em { display: inline-block; font: italic .51em/1.1 Georgia, serif; letter-spa
   color: var(--soft); font-size: 15px; line-height: 1.68; margin: 6px 0 0;
   text-wrap: pretty; overflow-wrap: anywhere;
 }
+.project-stage { display: inline-block; }
 .project-links { display: flex; align-items: center; flex-wrap: wrap; margin: auto 0 -9px; gap: 0 15px; }
 .project-links a {
   display: inline-flex; align-items: center; min-height: 44px; gap: 4px;

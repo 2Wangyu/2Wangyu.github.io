@@ -18,20 +18,21 @@ const media = "assets/pick-v1/";
 test("Pick Mastery is searchable by project, hardware, technique and date", () => {
   assert.equal(post.url, "pick-mastery-v1.html");
   assert.ok(isArticlePage(post.url));
-  for (const term of ["pick mastery v1", "CR5 P3", "2026-12-30", "M32 PPO", "蓝黄 相机", "PPO Sim-to-Real", "PPO 真机适配"]) {
+  for (const term of ["pick mastery v1", "CR5 P3", "2026-12-30", "M32 PPO", "蓝黄 相机", "PPO Sim-to-Real", "PPO 真机适配", "v1.1.0 适配层", "角度取整 控制时序", "P3 指腹间距", "腕部补偿 30 ms"]) {
     assert.deepEqual(searchPosts(BLOG_POSTS, term).map(p => p.slug), [post.slug]);
   }
   assert.ok(html.includes('poster="' + post.cover + '"'));
-  assert.match(home, /已写 9 篇/);
-  assert.match(home, /真机适配已完成/);
-  assert.match(home, /实机部署待更新/);
+  assert.match(home, /已写 10 篇/);
+  assert.equal(post.episodes, pages.length);
+  assert.ok(home.includes('href="'+pages.at(-1)+'">最新 · 第 10 篇'));
+  assert.match(home, /v1\.1\.0 算法适配层已完成，真机尚未部署/);
   assert.match(stories.at(-1), /待更新 · 真机部署/);
   assert.doesNotMatch([post.title,post.summary,html.replace(/<[^>]*>/g,"")].join(" "), /[?？]|为什么|怎么|如何|吗[，。]|到底能/);
 });
 
-test("Series has nine complete articles with working outlines and adjacent links", () => {
-  assert.equal(pages.length, 9);
-  assert.equal(new Set(pages).size, 9);
+test("Series has ten complete articles with working outlines and adjacent links", () => {
+  assert.equal(pages.length, 10);
+  assert.equal(new Set(pages).size, pages.length);
   for (const [i, page] of stories.entries()) {
     const ordinal = String(i+1).padStart(2, "0");
     assert.ok(pages[i].startsWith("pick-mastery-"+ordinal+"-"));
@@ -189,13 +190,14 @@ test("Historical and adapted trials remain separate with matching scores and chr
     [5, ["192/360","0/360","340/360","359 次","0.2044","8.566"]],
     [6, ["1,252","10.038","9/10 板","10/10 板","事后"]],
     [7, ["125,579","173/180","12/202","16/202","424"]],
-    [8, ["1/10","5/10","10/10","180/180","171/180 件","2/10 板","1,681,697","95 毫米","355 次","真机部署"]],
+    [8, ["1/10","5/10","10/10","180/180","171/180 件","2/10 板","1,681,697","95 毫米","355 次","真机尚未部署"]],
+    [9, ["v1.1.0","算法适配层已完成，真机尚未部署","角度取整","控制时序","480 步","960 毫秒","2/10 板","10/10 板"]],
   ]) for (const term of evidence) assert.ok(stories[i].includes(term), "Part "+(i+1)+" missing "+term);
   assert.equal(stories[3].match(/122\/127/g).length, 2);
   const data = stories[8].split('<table class="reruns">')[1].split("</table>")[0];
   assert.deepEqual([...data.matchAll(/<td>([^<]+)<\/td>/g)].map(m=>m[1]),
     ["1/10","163","78","5/10","175","52","10/10","180","41"]);
-  assert.equal(new Set([...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(m=>m[1])).size,10);
+  assert.equal(new Set([...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(m=>m[1])).size,pages.length+1);
 });
 
 test("Legacy anchors cannot act as widgets or inherit visual graph marks", async () => {
@@ -207,4 +209,50 @@ test("Legacy anchors cannot act as widgets or inherit visual graph marks", async
   const counts = [...stories[4].matchAll(/class="fail-count" aria-hidden="true">(.*?)<\/span><b>(\d+)<\/b>/g)];
   assert.deepEqual(counts.map(m=>(m[1].match(/<span>/g) || []).length),[11,1,2,0]);
   assert.deepEqual(counts.map(m=>Number(m[2])), [11,1,2,0]);
+});
+
+test("The adapter log shows four aggregate gap changes for all 180 releases", async () => {
+  const page = stories[9];
+  assert.ok(page.includes('href="pick-mastery-09-dynamics.html#result"'));
+  assert.ok(page.includes('href="pick-mastery-08-retarget.html#channels"'));
+  assert.match(page,/空载模型估算/);
+  assert.match(page,/没有用整数角度重跑整板/);
+  assert.match(page,/硬件接口只做离线校验/);
+  assert.match(page,/向零截断/);
+  const plot = page.split('<figure class="gap-plot">')[1].split("</figure>")[0];
+  const rows = [...plot.matchAll(/<label>.*?aria-describedby="([\w-]+)"[^>]*>.*?<small>(\d+) 次<\/small>.*?--delta:([\d.]+)".*?<b>\+([\d.]+)<\/b><\/label>/g)];
+  assert.deepEqual(rows.map(m => Number(m[2])), [20, 10, 110, 40]);
+  assert.deepEqual(rows.map(m => Number(m[4])), [0.444, 0.490, 0.791, 1.094]);
+  const samples = [];
+  for (const [,id, count, width, label] of rows) {
+    assert.equal(width, label);
+    const result = plot.split('id="' + id + '"')[1].split('</div>')[0];
+    const [,before, after] = result.match(/([\d.]+) → ([\d.]+) mm/);
+    assert.equal((Number(after) - Number(before)).toFixed(3), label);
+    samples.push(...Array(Number(count)).fill(Number(label)));
+  }
+  assert.equal(samples.length, 180);
+  assert.equal(samples.filter(n => n>1).length, 40);
+  assert.equal((samples[89]+samples[90])/2, 0.791);
+  assert.equal((plot.match(/ checked/g) || []).length, 1);
+});
+
+test("The time diagram distinguishes simulated steps, state snapshots and the separate arm service", async () => {
+  const page = stories[9];
+  const clock = page.split('<figure class="clock-plot">')[1].split("</figure>")[0];
+  const style = await read("assets/css/ppo-adapter.css");
+  const ticks = [...clock.matchAll(/<small>(\d+) ms<\/small>.*?--periods:(\d+)"/g)];
+  assert.deepEqual(ticks.map(m => [Number(m[1]),Number(m[2])]), [[2,60],[24,5],[30,4]]);
+  const points = [...clock.matchAll(/name="clock" value="(\d+)" aria-describedby="([\w-]+)"/g)];
+  assert.deepEqual(points.map(m => Number(m[1])), [30,60,90,120]);
+  for (const [,ms,id] of points) {
+    const text = clock.split('id="' + id + '"')[1].split("</div>")[0];
+    assert.ok(text.includes("第 " + (ms / 2) + " 个仿真步"));
+    assert.ok(text.includes("<b>" + (ms - ms % 24) + " ms</b>"));
+    assert.ok(text.includes("相差 <b>" + (ms % 24) + " ms</b>"));
+    assert.ok(style.includes('[value="'+ms+'"]:checked) { --mark:' + (ms / 120 * 100) + '%'));
+  }
+  assert.equal((clock.match(/ checked/g) || []).length, 1);
+  assert.match(page,/另一套 CR5 轨迹服务/);
+  assert.match(page,/真机的响应和 P3 的收发周期都没测过/);
 });

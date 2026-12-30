@@ -58,8 +58,12 @@ test("PPO distinguishes the first simulation, P3 re-test and pending deployment"
   assert.match(table, /按旧严检计整板9\/10板2\/10板/);
   assert.match(cv, /初始间距大于10毫米.*首测9\/10板通过严检/);
   assert.match(cv, /P3联动模型.*原布局.*10板均落稳.*2板通过原严检/);
-  assert.match(cv, /真机适配完成，待部署/);
-  assert.match(plain(group("robot-projects")), /真机适配已完成，尚未部署/);
+  assert.match(cv, /九通道映射与腕部补偿/);
+  const projects = group("robot-projects");
+  assert.ok(projects.includes('href="pick-mastery-10-adapter.html#replay"'));
+  for (const area of [cv, plain(projects), plain(BLOG_POSTS.find(post => post.slug === "pick-mastery-v1").summary)]) {
+    assert.match(area, /v1\.1\.0算法适配层已完成，真机尚未部署/);
+  }
 });
 
 test("real bottle handovers and simulated π0.5 lifts use different records", async () => {
