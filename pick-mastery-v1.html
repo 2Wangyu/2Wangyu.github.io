@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9faf7">
+  <title>机械臂拼完了 18 块，第六板怎么没过？ · 余旺</title>
+  <meta name="description" content="我用 CR5 和 P3 右手在 MuJoCo 里拼 18 块字牌。跟着最后一块“心”，看双相机、换抓、PPO 两次纠偏和松手。十板首次仿真，原验收过了 9 板，事后逐件复核有 180 件落稳。">
+  <link rel="canonical" href="https://2wangyu.github.io/pick-mastery-v1.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="机械臂拼完了 18 块，第六板怎么没过？">
+  <meta property="og:description" content="从一次换抓、两次 PPO 纠偏，追到最后一块“心”超出的 0.0134°。Pick Mastery V1 仿真实验记录。">
+  <meta property="og:url" content="https://2wangyu.github.io/pick-mastery-v1.html">
+  <meta property="og:image" content="https://2wangyu.github.io/assets/pick-v1/heart.jpg">
+  <meta property="og:image:alt" content="仿真中，P3 右手把一块黄色的心字牌放入槽口">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
+  <link rel="stylesheet" href="assets/css/pick-mastery.css?v=1230v1">
+  <script defer src="assets/js/pick-mastery.js?v=1230v1"></script>
+</head>
+<body id="top">
+<a class="skip" href="#story">跳到正文</a>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
+  <nav aria-label="主要导航"><a href="index.html#work">项目</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
+  <a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a>
+</div></header>
+<main class="wrap">
+<article>
+  <header class="opening" id="replay">
+    <div class="intro">
+      <div class="kicker"><a href="blog.html">BLOG</a><span>/</span>Pick Mastery · V1</div>
+      <h1>机械臂拼完了 18 块，<span>第六板怎么没过？</span></h1>
+      <p>整板拼到第 3 分 58 秒，手指一松，黄色的“心”往下落了一小截。等手挪开，“身心智能”四个字凑齐了。</p>
+      <p>我把回放停在手刚撤开的那一帧，没见它弹出来，也没见它卡边。可等机械臂回到零位，这一板的成绩还是<span class="rust">未通过</span>。</p>
+      <div class="byline">余旺 <span>·</span> <time datetime="2026-12-30">2026.12.30</time><span>·</span> MuJoCo 仿真</div>
+    </div>
+    <figure class="film lead-film">
+      <div class="screen">
+        <video id="heart" width="1080" height="720" controls muted playsinline preload="metadata" src="assets/pick-v1/heart.mp4" poster="assets/pick-v1/heart.jpg" aria-label="第六板最后一件，从桌面捏起心字牌，放入身和智之间再松手撤离" aria-describedby="heart-caption">
+          <a href="assets/pick-v1/heart.mp4">单独打开“心”的回放</a>
+        </video>
+      </div>
+      <div class="controls" role="group" aria-label="心字牌回放" hidden>
+        <button type="button" data-seek="0" aria-controls="heart">从头看</button>
+        <button type="button" data-seek="9.912" data-speed="0.5" aria-controls="heart">半速看入槽</button>
+        <button type="button" data-seek="11.52" data-still aria-controls="heart">停在松手前</button>
+      </div>
+      <figcaption id="heart-caption">整板 03:47–04:01 · 仿真轨迹回放，节选 14 秒 <a href="assets/pick-v1/heart.mp4">单看视频 ↗</a></figcaption>
+    </figure>
+  </header>
+
+  <div class="reading">
+    <nav class="outline" id="contents" aria-label="文章目录">
+      <a href="#vision"><span>01</span> 两台相机</a>
+      <a href="#regrasp"><span>02</span> 一次换抓</a>
+      <a href="#release"><span>03</span> 松手的时机</a>
+      <a href="#training"><span>04</span> PPO 怎么练</a>
+      <a href="#correction"><span>05</span> 两次纠偏</a>
+      <a href="#boards"><span>06</span> 十板验收</a>
+      <a href="#pieces"><span>07</span> 18 件点播</a>
+      <a href="#verdict"><span>08</span> 第六板的分歧</a>
+      <a class="up" href="#top">回到开头 ↑</a>
+    </nav>
+    <a class="chapter-return" href="#contents" hidden><span></span>文章目录 ↑</a>
+    <div class="story" id="story">
+      <section id="vision">
+        <h2>先看看机械臂眼里的桌面</h2>
+        <p>我在 MuJoCo 里搭了一张拼字桌。桌上散着两个大字母 M、R，拼成 MASTERY ROBOT 的 12 个小字母，还有“身心智能”四块字牌。CR5 机械臂带着一只 P3 右手，用拇指和食指把它们一件件捏起来，送进白板上对应的槽里。</p>
+        <p>开头那段特写有个容易让人误会的地方。看上去像有个人拿着相机，跟着手指一路拍到了槽边。那是我事后拿轨迹做的回放。执行时能用的两台相机都跟着手腕走。</p>
+        <div class="views">
+          <figure>
+            <a href="assets/pick-v1/heart-global.jpg" aria-label="放大 Gemini 2 开局画面"><img src="assets/pick-v1/heart-global.jpg" alt="仿真开局，绿色桌面上有白色空拼板、三件蓝色和十五件黄色零件" width="1280" height="720" loading="lazy"></a>
+            <figcaption><strong>Gemini 2 · 开局</strong>抬起手腕，找到整块板和散在桌上的 18 件。</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/pick-v1/heart-wrist.png" aria-label="放大 D405 复核画面"><img src="assets/pick-v1/heart-wrist.png" alt="D405 复核时看到四块黄色字牌，心在左起第二块，手指挡住一部分字母" width="1280" height="720" loading="lazy"></a>
+            <figcaption><strong>D405 · 整板复核</strong>字朝着手腕，指尖也在画面里。上排左起第二块就是“心”。</figcaption>
+          </figure>
+        </div>
+        <p>全景能告诉我东西在哪儿。等捏住一块，问题就变成了它在两根手指之间有没有偏、有没有转。D405 先从近处扫几次，抓起来再确认，到了槽口上方还要看两次。拼完以后，Gemini 2 看整板，D405 再换五个位置逐组复核。</p>
+        <p>两张图前后隔了几分钟。除了图像和深度，程序还要用到相机标定、机械臂的关节位置和每块零件的三维模型。有了这些，才能把画面里的一个角，换算成桌上的一个位置。</p>
+      </section>
+
+      <section id="regrasp">
+        <h2>只剩两件，怎么又把 R 放回桌上了？</h2>
+        <p>早期的 M32 版本只用一台 D405，按固定顺序抓。盯着一块 M，很容易把注意力都放在两根手指能不能夹住它。可手掌有这么宽，旁边还有个 R。指尖够得着，手背和剩下三根手指也得过得去。</p>
+        <p>后来我把候选抓法先放进一个单独的仿真里试。手能不能伸进去，提起来会不会碰邻件，按这个姿势能不能走到槽口，都要看。再用 OMPL 规划一条手臂能走的避碰路线。真正执行时，桌上 18 件依然可以被碰动。</p>
+        <details class="notes">
+          <summary>头 100 板，预检管用吗？</summary>
+          <div>
+            <figure class="archive">
+              <img src="assets/pick-v1/early-check.jpg" alt="早期单色场景，拇指和食指夹着大 M，另外几根手指伸向拼板外侧" width="960" height="540" loading="lazy">
+              <figcaption>早期的单色拼板。M 举起来时，另外三根手指也占地方。</figcaption>
+            </figure>
+            <p>最早那 100 板，基线过了 9 板，带预检的组合方案过了 74 板，记录到接触的板数从 88 降到 2。当时自碰撞还没记全，我只拿这批数找问题。</p>
+            <p>换一批 50 个布局，同样的场景让新旧两版各跑一遍，都是 43 板通过，连失败的 7 板都一样。我把这类难例放回训练，又一起改了预检。下一组 40 板，旧版过 29 板，新版过 38 板。有 10 板只在新版通过，也有 1 板只在旧版通过。</p>
+            <p>换背景又露出了别的问题。木纹桌面过了 45/50，拼色桌面过了 39/50。16 板失败里，10 板没放进去，4 板找不到可行抓法，2 板连轮廓都没拟合好。后来我就按这几个环节分开记。</p>
+            <p>到双相机的 G 版，锁定程序后再换 12 块新板，自由散放过了 5/6，紧邻摆放过了 4/6。没过的三板，一板转角刚过 1.5°，一板拼到 16 件就找不到可行路径，还有一板在零件再次接触时被保护程序叫停。这三种问题，光靠调松手都解决不了。</p>
+          </div>
+        </details>
+        <p>拿第六板倒数第二件来说。开头它在桌子右边。手把黄色 R 拎起来，绕了一圈，居然放到左边的空桌面上。过了一会儿，又回来抓同一个 R。</p>
+        <figure class="film split">
+          <div class="screen">
+            <video id="handoff" width="1080" height="720" controls muted playsinline preload="none" src="assets/pick-v1/letter-r.mp4" poster="assets/pick-v1/letter-r.jpg" aria-label="黄色 R 从右边被拿到左边，暂放后重新抓起，送入 ROBOT 的第一个槽" aria-describedby="r-caption">
+              <a href="assets/pick-v1/letter-r.mp4">单独打开 R 的回放</a>
+            </video>
+          </div>
+          <div class="chapters" role="group" aria-label="R 的两次抓取" hidden>
+            <button type="button" data-seek="3.504" aria-controls="handoff"><span>00:03</span>从右边抓起</button>
+            <button type="button" data-seek="8.472" aria-controls="handoff"><span>00:08</span>放回桌面</button>
+            <button type="button" data-seek="19.944" aria-controls="handoff"><span>00:19</span>换个姿势再抓</button>
+            <button type="button" data-seek="24.816" aria-controls="handoff"><span>00:24</span>放进 R 槽</button>
+          </div>
+          <figcaption id="r-caption">第 17 件 · 整板约 03:19–03:47，按钮标的是片内时间。<a href="assets/pick-v1/letter-r.mp4">单看视频 ↗</a></figcaption>
+        </figure>
+        <p>这一步叫换抓。先把零件放在空位上，松开手，就有机会换捏的位置和手腕朝向。第二次才送到 ROBOT 的第一个槽里。整板只有 18 件，这一板却抓了 19 趟。</p>
+        <p>我还做过另一种动作，两个零件挨得太近，先把它们的间距拉开，给手指腾位置。最后十板里有 <strong>22 次中转换抓，主动拉开间距一次也没用</strong>。这跟开局怎么摆有关，后面会讲。</p>
+      </section>
+
+      <section id="release">
+        <h2>槽深 12 毫米，再往下放一点呢？</h2>
+        <p>我当时的想法很直接。松手以后还要往下掉一截，那就多送进去几毫米。早期试过大约 5 毫米就松手，有完整判定的 9 件里有 4 件落位超差。后来大部分零件改成瞄着 8.5 毫米放，另有三件沿用 11.8 毫米的深插设置。</p>
+        <p>再翻旧的失败记录，有两件把我这个思路卡住了。</p>
+        <div class="pair" aria-label="两个历史失败样本">
+          <div><h3>小 M <span>松手前就偏了</span></h3>
+            <p>底面最浅处已经进了 11.46 毫米。松手前，横向偏了 <strong>1.337 毫米</strong>。落定以后还偏着 <strong>1.309 毫米</strong>，竖着往下几乎没帮上忙。</p></div>
+          <div><h3>A <span>一松手，角度变了</span></h3>
+            <p>入槽 8.60 毫米。横向误差倒是从 0.868 缩到了 0.219 毫米，转角误差却从 <strong>1.05° 增到 1.73°</strong>。只看中心点，我会以为它放得更好了。</p></div>
+        </div>
+        <p>我把 8 块旧板上 144 次放置都拆开看。头 0.24 秒，手指刚开始张开，零件平均横移了 0.741 毫米。等手完全撤开，再到最后一帧，横向位移最大也只有 0.000751 毫米。小 M 在张指前就偏了，A 的转角却是在头 0.24 秒里变大的。</p>
+        <h3>那就把手松慢一点？</h3>
+        <p>我固定住同一版策略和 36 个案例，只改第一次张指花多长时间。</p>
+        <table>
+          <caption>同一批单件仿真 · 34,816 步分支</caption>
+          <thead><tr><th scope="col">张指用时</th><th scope="col">通过数</th><th scope="col">张指时平均<br>横移 / mm</th><th scope="col">最终最大<br>平面误差 / mm</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0.16 秒</th><td>35/36</td><td>0.730</td><td>1.030</td></tr>
+            <tr class="kept"><th scope="row">0.24 秒</th><td>35/36</td><td>0.846</td><td>0.942</td></tr>
+            <tr><th scope="row">0.36 秒</th><td>31/36</td><td>0.966</td><td>0.997</td></tr>
+          </tbody>
+        </table>
+        <p>慢下来反倒少过了 4 件。快一点，平均横移小了，最差那件却偏得更远。我保留了 0.24 秒，转头去查手指松开之前，系统到底让机械臂修了多少。</p>
+      </section>
+
+      <section id="training">
+        <h2>相机看见偏了，手为什么没动？</h2>
+        <p>我翻了那块小 M 所在的整板记录。第一件是小 R，落定时横向偏了约 0.95 毫米。回头看它在槽口上方的两次动作，X、Y 和转角，六个数全是零。</p>
+        <p>旧版在策略前面设了道开关。把手里的偏差换算到接触位置，两次量到的平面偏差分别是 0.244 和 0.186 毫米，都没到 1.08 毫米的触发线，角度也没到 1.38°。留给第二次观测的补偿条件同样没满足。那两次，程序压根没问 PPO 该怎么挪。</p>
+        <p>这才是我得先改的地方。此前我调了不少规划条件和反馈阈值，PPO 的权重却没动。后来我把两次观测都接到放置策略上，观测可靠就让它算，动作仍有限幅。</p>
+        <p>PPO（近端策略优化）是一种强化学习算法。在我这里，仿真先让机械臂试，松手后再打分。下一轮训练根据这些分数，小幅调整策略，让它在相似情况下更倾向于选到效果好的动作。</p>
+        <h3>挑一个抓法，和拿稳以后往哪挪</h3>
+        <p>挑抓法的时候，我用它给候选姿势排队。30 个新布局里能配对比较的有 499 件。按规则排，排第一的抓法有 322 个可行，换成 PPO 是 341 个。细看是多挑对了 33 个，也挑错了原本能过的 14 个。这一步只管先试哪个抓法。</p>
+        <p>另一个策略管放置。手已经捏住零件，到槽上方看一次，降下去再看一次。每次只允许它回答三个数，往 X、Y 各挪多少，在桌面上转几度。路径、下插深度和张指时间仍交给控制器。</p>
+        <p>我也想知道，既然相机已经看出偏差，照着偏差往回挪不就行了？于是我把纠偏关掉、直接补偿、用 PPO 补偿，在能复用同一抓法的 127 件上各试了一次。</p>
+        <table>
+          <caption>早期放置对照 · 180 件中有 53 件无法同抓法配对</caption>
+          <thead><tr><th scope="col">单件通过数</th><th scope="col">关掉纠偏</th><th scope="col">直接补偿</th><th scope="col">PPO</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">常规条件</th><td>126/127</td><td>126/127</td><td>126/127</td></tr>
+            <tr><th scope="row">加入跟踪偏差</th><td class="rust">2/127</td><td>122/127</td><td>122/127</td></tr>
+          </tbody>
+        </table>
+        <p>从 2 到 122，说明有偏差时值得纠。可两列都是 122，<strong>这组对照里，PPO 没赢过直接补偿。</strong>我接下来想试的是，连指尖接触、摩擦、松手后那一下滑动也算进去，策略还能学到什么。</p>
+
+        <h3>我拿松手后的结果给前面两步打分</h3>
+        <p>我先在简化环境练两次纠偏，再把选出来的策略放进 MuJoCo。开练前，我用同一个 R 做了个检查。关掉纠偏，落位偏了约 0.95 毫米。加一点修正，误差降到约 0.56 毫米，奖励也跟着变了。确认了动作能影响分数，我才开始更新权重。</p>
+        <p>这里的一个训练回合只放一件，做两次决策。等零件落定，既要入座、满足接触和安全条件，平面误差还要小于 0.85 毫米，转角误差小于 1.1°。偏得越远、动作越大，得分越低。仿真里的真实位置用来复位、检查接触和打分。做决定时，放置策略拿到的是相机测量和规划器的预测。</p>
+        <details class="notes">
+          <summary>从简化环境到接触仿真，28,568 步是怎么算的？</summary>
+          <div>
+            <p>排序那条线是 400 轮、204,800 次单步选择，按验证结果取第 130 轮。放置这条线在简化环境跑了 640 轮、327,680 个两步回合，选了第 580 轮作为接触仿真的起点。下面只算最终用到的这条物理训练主线。</p>
+            <table class="lineage">
+              <caption>沿保存的模型往前追 · 8 段接续训练</caption>
+              <thead><tr><th scope="col">阶段</th><th scope="col">新增步数</th><th scope="col">累计步数</th><th scope="col">采样进程</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">01 均衡采样</th><td>4,096</td><td>4,096</td><td>4</td></tr>
+                <tr><th scope="row">02 随机扰动</th><td>4,096</td><td>8,192</td><td>4</td></tr>
+                <tr><th scope="row">03 重点样本</th><td>4,096</td><td>12,288</td><td>4</td></tr>
+                <tr><th scope="row">04 小偏差</th><td>2,048</td><td>14,336</td><td>4</td></tr>
+                <tr><th scope="row">05 扩大范围</th><td>4,096</td><td>18,432</td><td>4</td></tr>
+                <tr><th scope="row">06 均衡采样</th><td>4,096</td><td>22,528</td><td>4</td></tr>
+                <tr><th scope="row">07 继续训练</th><td>4,096</td><td>26,624</td><td>4</td></tr>
+                <tr><th scope="row">08 预测偏差</th><td>1,944</td><td>28,568</td><td>9</td></tr>
+              </tbody>
+            </table>
+            <p>每件做两次决策，28,568 步折合 14,284 个单件回合。其他分支各算各的。最后一段开始前，我还用前面保存的 4,096 步做过响应校准，其中能用的有 4,094 步。旧样本只用来校准，没再加到步数里。</p>
+            <p>RTX 5090 服务器上的 9 个 MuJoCo 进程各采 24 步，本机 RTX 4060 Laptop 做一次 PPO 更新。每批 108 个样本，学习率 0.0008，每轮优化 4 遍。9 次更新一共 1,944 步，972 个训练回合里过了 883 个。剩下 89 个，66 个偏位置，20 个偏角度，3 个两样都偏。</p>
+            <p>这段训练还碰上一次服务器重启。我从同一份模型重新开始，对上了中断前收到的 459 步记录和前两次更新。最后只算完整的那一轮。</p>
+          </div>
+        </details>
+        <h3>为什么我没选训练步数最多的版本</h3>
+        <p>跑到 26,624 步以后，我拉出一条分支，一口气多练了 8,192 步。重点样本全过了，可一块“身”原本只偏 0.282°，这次偏到了 1.253°。常规案例反倒少过一个。</p>
+        <p>于是我退回 26,624 步。预测的 X、Y 偏差是两个输入，各自连到第一层的 48 个节点。动作网络里，我只让这 2 × 48 个权重继续学。6 个训练布局，108 个任务，加入正反方向的偏移，再练 1,944 步。直接换成这版，“身”在另一组固定检查里还是偏了 1.152°，刚好越过那条 1.1° 的线。</p>
+        <p>既然原来小偏差时就做得好，我决定把这部分留着。原训练记录里预测的平面偏差最大约 0.41696 毫米，新训练加的扰动半径是 0.520 毫米。我拿这两个数划了一段过渡区。预测偏差不超过 0.417 毫米，沿用原版。达到 0.520 毫米，交给新版。中间的情况，让新版一点点多参与。</p>
+        <figure class="routing">
+          <figcaption><strong>换个零件，看看两版各占多少</strong>过渡区里混合的是两个网络第一层的输出。比如第六板的 A，新版占约 22%。</figcaption>
+          <div class="slider" hidden>
+            <label for="forecast">预测平面偏差 <output id="mm" for="forecast">0.4482 mm</output></label>
+            <input type="range" id="forecast" min="0" max="1" step="0.0001" value="0.4482" aria-describedby="weights">
+            <div class="mixbar" aria-hidden="true"><span></span></div>
+            <div id="weights"><span>26,624 步 <b id="base-share">78%</b></span><span>28,568 步 <b id="new-share">22%</b></span></div>
+            <div class="presets" role="group" aria-label="代入三件的预测值">
+              <button type="button" data-mm="0.0641">第 6 板 · 心</button>
+              <button type="button" data-mm="0.4482">第 6 板 · A</button>
+              <button type="button" data-mm="0.9323">第 9 板 · 心</button>
+            </div>
+            <p class="hint">滑块只演示混合比例。两块“心”来自不同的板。</p>
+          </div>
+        </figure>
+        <p>我把四种方案放回相同的场景，用同样的初始观测、传感器扰动和摩擦条件比较。三组常规各 36 件，三组重点各 5 件。</p>
+        <table class="paired">
+          <caption>六组单件开发对照 · 每行是同样的 123 项</caption>
+          <thead><tr><th scope="col">放置策略</th><th scope="col">常规</th><th scope="col">重点</th><th scope="col">合计</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">初始策略</th><td>107/108</td><td>5/15</td><td>112/123</td></tr>
+            <tr><th scope="row">26,624 步</th><td>107/108</td><td>15/15</td><td>122/123</td></tr>
+            <tr><th scope="row">34,816 步分支</th><td>106/108</td><td>15/15</td><td>121/123</td></tr>
+            <tr class="kept"><th scope="row">两版按偏差组合</th><td>108/108</td><td>15/15</td><td>123/123</td></tr>
+          </tbody>
+        </table>
+        <p>组合以后，那块固定检查里的“身”回到了 0.110°。但 123 项里，每一项都是单独放一个零件。真把 18 件排到一起，后面那只手还得绕过自己刚放下的东西。</p>
+      </section>
+
+      <section id="correction">
+        <h2>回到这块“心”，第二次往哪挪？</h2>
+        <p>这次我顺着第六板最后一件的记录，从槽口上方一直读到张指。D405 先估计零件在手里偏了多少，程序把这个偏差换算到要入槽的位置，再和原先预测的位置比较。连同上次修正、观测可信度、目标槽位和抓法，一起整理成 48 个数，交给放置策略。</p>
+        <div class="views">
+          <figure>
+            <a href="assets/pick-v1/hover.png" aria-label="放大悬停时 D405 的观测"><img src="assets/pick-v1/hover.png" alt="第一次悬停观测，拇指挡住部分黄色心字牌，槽口在画面上沿" width="960" height="540" loading="lazy"></a>
+            <figcaption><strong>03:57.328 · 悬停时</strong>右侧的拇指挡掉了半块字牌，图上方还能看到空槽。</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/pick-v1/lower.png" aria-label="放大下降后 D405 的观测"><img src="assets/pick-v1/lower.png" alt="下降后第二次观测，拇指仍夹着心字牌，作业面更近，手边有散点" width="960" height="540" loading="lazy"></a>
+            <figcaption><strong>03:58.188 · 下降后</strong>隔了 0.86 秒。周围的字靠近了，“心”还捏在手里。</figcaption>
+          </figure>
+        </div>
+        <table class="delta">
+          <caption>黄色“心” · 相对原计划的累计修正，偏航指在桌面上转过的角度</caption>
+          <thead><tr><th scope="col">观察时刻</th><th scope="col">X / mm</th><th scope="col">Y / mm</th><th scope="col">偏航 / °</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">悬停时</th><td>−0.0205</td><td>−0.1056</td><td>−0.7449</td></tr>
+            <tr class="kept"><th scope="row">下降后</th><td>−0.0977</td><td>+0.0988</td><td>−0.4517</td></tr>
+          </tbody>
+        </table>
+        <p>只看 Y 这一列。第一次，目标在原计划的负方向 0.1056 毫米。第二次，目标跑到了正方向 0.0988 毫米。两次目标之间隔着 <strong>0.2044 毫米</strong>。如果把表里两个数直接加起来，就成了 −0.0068 毫米，连最后往哪边偏都算反了。</p>
+        <p>也有第二次不动的。第四板第 11 件“智”，第二次观测的置信度是零，控制器沿用第一次的修正。十板一共 180 件，按理有 360 个纠偏时刻。把存档重新算一遍，359 次调用了放置策略，剩下那一次就在这里。</p>
+        <p>我又按每件放置前的预测偏差，数了一遍两版策略分别用在了哪儿。</p>
+        <ul class="usage">
+          <li><strong>178 件</strong><span>在原策略范围内。第六板的“心”只有 0.0641 毫米。</span></li>
+          <li><strong>1 件</strong><span>在过渡区。第六板的 A 是 0.4482 毫米，新版占约 22%。</span></li>
+          <li><strong>1 件</strong><span>用到完整的新版。第九板也有一块“心”，预测偏差是 0.9323 毫米。</span></li>
+        </ul>
+        <p>同样一个“心”字，换块板就落到了另一头。看完这 180 件，我很难把整板的成绩都算在最后那轮续训头上。</p>
+      </section>
+
+      <section id="boards">
+        <h2>蓝块换成黄块，怎么就认不出来了？</h2>
+        <p>单件对照做完，我带着组合策略，先后拿两批不限开局间距的新布局跑整板，两次都是 7/10。第一批有一块字牌松手后超差，还有两板的 A 没过腕部相机复核。我在抓取前加了一步，先筛字牌的姿态，也把 A 的预测角度放进检查项。</p>
+        <p>第二批有个 T 中转时没能确认抓稳，另两板分别拼到 14 件和 6 件时服务器重启。缺了结尾，这两板照样记作首次未通过。后来在原布局重测通过，也没回填。</p>
+        <p>接下来我要让蓝黄两色混着摆。先做了个很简单的检查，沿用旧的十个布局，手势、几何、深度都不动，只换颜色，重新渲染相机画面。全蓝的时候，D405 的 360 次近距观测都有有效读数。改成全黄，<strong>360 次里一次都没有。</strong></p>
+        <p>原因藏在识别里。我以前只抓蓝件，近景里直接筛了蓝色像素。黄块还在手里，进了这个筛选就没了。我在两台相机的图像副本上统一颜色，保留明暗和深度，原图留着核对。用同样的姿势再看，全黄恢复到 360/360，混色从 192/360 回到 360/360。这一步改的是识别，PPO 没加训练步数。</p>
+        <h3>这十板是怎么挑出来的</h3>
+        <p>12 月 29 日，我把版本固定下来。新一批有个明确条件，开局任意两件的外轮廓间距都得大于 10 毫米。按预先定好的随机顺序，检查了 1,252 个摆法，其中 1,242 个间距不够，没启动机械臂。我取最先符合条件的十个布局，各跑一次。</p>
+        <p>每板 18 件，一共要量 153 对。十板里最近的一对相隔 10.038 毫米，就在第六板。前面提到的“没有推开过邻件”，得连着这个开局条件一起看。</p>
+        <table class="boards">
+          <caption>蓝黄混色 · 十板首次仿真</caption>
+          <thead><tr><th scope="col">板次</th><th scope="col">蓝 / 黄</th><th scope="col">最小间距<br>mm</th><th scope="col">换抓<br>次数</th><th scope="col">原严检</th><th scope="col">事后复核<br>落稳件数</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">01</th><td>4 / 14</td><td>12.675</td><td>4</td><td>通过</td><td>18/18</td></tr>
+            <tr><th scope="row">02</th><td>2 / 16</td><td>10.104</td><td>2</td><td>通过</td><td>18/18</td></tr>
+            <tr><th scope="row">03</th><td>2 / 16</td><td>10.070</td><td>4</td><td>通过</td><td>18/18</td></tr>
+            <tr><th scope="row">04</th><td>10 / 8</td><td>10.052</td><td>4</td><td>通过</td><td>18/18</td></tr>
+            <tr><th scope="row">05</th><td>9 / 9</td><td>13.656</td><td>0</td><td>通过</td><td>18/18</td></tr>
+            <tr class="rejected"><th scope="row">06</th><td>3 / 15</td><td>10.038</td><td>1</td><td>未通过</td><td>18/18</td></tr>
+            <tr><th scope="row">07</th><td>16 / 2</td><td>10.199</td><td>1</td><td>通过</td><td>18/18</td></tr>
+            <tr><th scope="row">08</th><td>3 / 15</td><td>10.532</td><td>2</td><td>通过</td><td>18/18</td></tr>
+            <tr><th scope="row">09</th><td>11 / 7</td><td>11.661</td><td>3</td><td>通过</td><td>18/18</td></tr>
+            <tr><th scope="row">10</th><td>8 / 10</td><td>10.892</td><td>1</td><td>通过</td><td>18/18</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">合计</th><td>68 / 112</td><td>—</td><td>22</td><td>9/10</td><td>180/180</td></tr></tfoot>
+        </table>
+        <p>从前两批的 7 板到这次的 9 板，颜色、间距条件和布局都换过了。要看颜色适配起了多大作用，我更愿意看上面那组只换颜色的对照。</p>
+
+        <figure class="film gallery" id="pieces">
+          <figcaption><strong>第六板的 18 次入槽</strong>按放置顺序剪在一起，略去中间的抓取和搬运。两块小 R 分别是第 8 件和第 17 件。</figcaption>
+          <div class="gallery-grid">
+            <div class="screen">
+              <video id="inserts" width="1080" height="720" controls muted playsinline preload="none" src="assets/pick-v1/inserts.mp4" poster="assets/pick-v1/inserts.jpg" aria-label="第六板 18 次入槽特写，从大 M 到最后一块心，按时间顺序连续播放">
+                <a href="assets/pick-v1/inserts.mp4">单独打开 18 件回放</a>
+              </video>
+            </div>
+            <div class="picker" hidden>
+              <div class="tokens" role="group" aria-label="选一件，从它开始播放">
+                <button type="button" class="yellow" data-seek="0.000" data-at="00:34.128" data-depth="7.835" aria-controls="inserts" aria-label="第 1 件，黄色大M"><span>01</span> 大M</button>
+                <button type="button" class="yellow" data-seek="3.408" data-at="00:44.760" data-depth="8.519" aria-controls="inserts" aria-label="第 2 件，黄色A"><span>02</span> A</button>
+                <button type="button" class="yellow" data-seek="6.816" data-at="00:54.408" data-depth="8.542" aria-controls="inserts" aria-label="第 3 件，黄色S"><span>03</span> S</button>
+                <button type="button" class="yellow" data-seek="10.224" data-at="01:06.168" data-depth="8.513" aria-controls="inserts" aria-label="第 4 件，黄色O"><span>04</span> O</button>
+                <button type="button" class="yellow" data-seek="13.632" data-at="01:15.816" data-depth="8.499" aria-controls="inserts" aria-label="第 5 件，黄色T"><span>05</span> T</button>
+                <button type="button" class="blue" data-seek="17.040" data-at="01:25.440" data-depth="11.752" aria-controls="inserts" aria-label="第 6 件，蓝色Y"><span>06</span> Y</button>
+                <button type="button" class="yellow" data-seek="20.448" data-at="01:37.272" data-depth="8.528" aria-controls="inserts" aria-label="第 7 件，黄色E"><span>07</span> E</button>
+                <button type="button" class="blue" data-seek="23.856" data-at="01:48.168" data-depth="8.442" aria-controls="inserts" aria-label="第 8 件，蓝色R"><span>08</span> R</button>
+                <button type="button" class="yellow" data-seek="27.264" data-at="02:01.392" data-depth="8.520" aria-controls="inserts" aria-label="第 9 件，黄色O"><span>09</span>O</button>
+                <button type="button" class="yellow" data-seek="30.672" data-at="02:11.616" data-depth="11.712" aria-controls="inserts" aria-label="第 10 件，黄色M"><span>10</span>M</button>
+                <button type="button" class="blue" data-seek="34.080" data-at="02:21.240" data-depth="8.517" aria-controls="inserts" aria-label="第 11 件，蓝色T"><span>11</span>T</button>
+                <button type="button" class="yellow" data-seek="37.488" data-at="02:31.272" data-depth="8.466" aria-controls="inserts" aria-label="第 12 件，黄色身"><span>12</span>身</button>
+                <button type="button" class="yellow" data-seek="41.256" data-at="02:43.656" data-depth="8.606" aria-controls="inserts" aria-label="第 13 件，黄色能"><span>13</span>能</button>
+                <button type="button" class="yellow" data-seek="45.024" data-at="02:54.384" data-depth="8.501" aria-controls="inserts" aria-label="第 14 件，黄色B"><span>14</span>B</button>
+                <button type="button" class="yellow" data-seek="48.432" data-at="03:07.104" data-depth="8.091" aria-controls="inserts" aria-label="第 15 件，黄色大R"><span>15</span>大R</button>
+                <button type="button" class="yellow" data-seek="51.840" data-at="03:16.728" data-depth="8.466" aria-controls="inserts" aria-label="第 16 件，黄色智"><span>16</span>智</button>
+                <button type="button" class="yellow" data-seek="55.608" data-at="03:45.384" data-depth="11.780" aria-controls="inserts" aria-label="第 17 件，黄色R"><span>17</span>R</button>
+                <button type="button" class="yellow" data-seek="59.016" data-at="03:58.776" data-depth="8.566" aria-controls="inserts" aria-label="第 18 件，黄色心"><span>18</span>心</button>
+              </div>
+              <p class="readout"><strong id="piece-name">选一件看入槽</strong><span id="piece-note">点字牌连续播放，数字是第几次放置。</span></p>
+            </div>
+          </div>
+          <div class="movie-links"><span>剪辑约 63 秒 · 画面为仿真回放</span><a href="assets/pick-v1/inserts.mp4">单看视频 ↗</a></div>
+        </figure>
+      </section>
+
+      <section id="verdict">
+        <h2>第六板卡在了 0.0134°</h2>
+        <p>整板时钟走到 03:58.776，手指开始张开。松手前最后一帧，“心”的底面最浅处已经进入槽口 8.566 毫米。等手撤开，它又往下落了一截，碰到了槽底。全局相机给了通过，腕部相机却把这一件拦了下来。</p>
+        <div class="ruling">
+          <div><span>腕部估计偏航</span><strong>−1.3634°</strong></div>
+          <div><span>偏航绝对值要求</span><strong>小于 1.35°</strong></div>
+        </div>
+        <p>把负号去掉，1.3634° 比 1.35° 多了 0.0134°。这是<strong>超出门槛的量</strong>。从仿真里读出来的最终姿态偏差约为 1.254°，两种测量本身也有差别。前面训练时的 1.1° 是给单件打分的要求，这里的 1.35° 是腕部相机的复核线。</p>
+        <details class="notes calibration">
+          <summary>再往前查一步，校正前的“心”其实在线内</summary>
+          <div>
+            <p>整板 04:24.884，D405 在最后一个复核位置拍了四块字牌。原始估计里“心”偏了 −1.3413°。每个槽位都有一项事先用标准摆位测好的固定偏差，“心”这格要减去 0.0221°，所以进入判定的是 −1.3634°。</p>
+            <p>如果保留同一套终检门槛，只把校正前后的数值分别代进去呢？我把十板的 180 件都查了一遍，恰好有两件换了判定。</p>
+            <table>
+              <caption>事后对照 · 平面误差 &lt; 0.95 mm，偏航绝对值 &lt; 1.35°</caption>
+              <thead><tr><th scope="col">看哪项</th><th scope="col">原始读数</th><th scope="col">校正后</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">第二板 R 的平移</th><td class="rust">1.069 mm</td><td>0.854 mm</td></tr>
+                <tr><th scope="row">第六板“心”的偏航</th><td>−1.3413°</td><td class="rust">−1.3634°</td></tr>
+              </tbody>
+            </table>
+            <p>拿掉校正，看起来可以救回“心”，却会丢掉第二板的 R。两边各过 179 件，没过的那一件换了。验收时用的是事先固定的校正值，我把那次的判定原样留下来。</p>
+          </div>
+        </details>
+        <p>原验收从抓到放一路查到底，抓取、接触、邻件有没有被动过、轨迹和控制回放、双相机复核、机械臂回零，一项不过整板就不过。180 件里，腕部相机认了 179 件。这就是第六板没过，原成绩停在 <strong>9/10 板</strong> 的原因。</p>
+        <h3>那块“心”到底放稳了吗？</h3>
+        <p>看到这次拒绝以后，我又拿同一批轨迹查了一遍。动作没重跑，原来的判定也保留。这一次我只问一个问题，退手以后，零件有没有一直待在自己的槽里，最后有没有落稳？</p>
+        <ol class="criteria">
+          <li><strong>有没有卡在边上。</strong>从退手结束到回零，每隔 24 毫秒检查一次。看零件上下表面和侧壁的投影有没有越过槽口，连字母中间的孔也要扣掉，底面最浅处得低于槽沿。</li>
+          <li><strong>有没有悬着。</strong>最后一帧必须碰到槽底，底面原点与槽底的高度差绝对值小于 0.15 毫米。</li>
+          <li><strong>有没有继续滑。</strong>最后至少半秒，按相邻两帧算出的平移速度，最大值也要小于每秒 1 毫米。</li>
+        </ol>
+        <p>单看这块“心”，从退手到回零有 1,365 帧。它一直在槽里，最终中心偏了 0.162 毫米，离最近的侧壁还有 1.645 毫米。十板合起来，逐件检查了 1,214,955 个采样点，<strong>180/180 件都落稳了，按这项事后复核是 10/10 板。</strong></p>
+        <p>所以我把两个结果都留着。要问这版程序能不能自己拼完、自己确认再收工，我报 9 板。要问手撤走以后，桌上能收走几块拼好的板，我报 10 板。</p>
+        <p>这十板都是有开局间距限制的仿真，还不足以说换一批也有 95% 的成功率。往真机走，还有个具体的差别。用旧台架上 P3 右手的参考曲线换算一组读数，拇指末节是 −27.3°，仿真里这个关节的下限却在 −9° 左右。V1 到这里，真机只核对了记录，还没有让这只手去拼板。</p>
+      </section>
+      <div class="endnote">
+        <p>Pick Mastery · V1　<span>2026.12.20 – 12.29</span></p>
+        <p>文中的视频取自第六板首次仿真轨迹，开局与复核两张图取自腕部相机。训练、开发对照和整板验收分别计数。</p>
+      </div>
+      <nav class="related" aria-label="延伸阅读">
+        <a href="hand-sim2real.html#thumb">接着看拇指的标定与换算 ↗</a>
+        <a href="libero.html#bowl-log">另一种控制方式，GPT 怎么放黑碗 ↗</a>
+      </nav>
+    </div>
+  </div>
+</article>
+</main>
+<footer class="wrap"><a href="blog.html">← 全部文章</a><a href="#top">回到开头 ↑</a></footer>
+</body>
+</html>

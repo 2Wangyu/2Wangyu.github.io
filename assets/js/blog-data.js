@@ -1,5 +1,18 @@
 export const BLOG_POSTS = [
   {
+    slug: "pick-mastery-v1", date: "2026-12-30",
+    title: "机械臂拼完了 18 块，第六板怎么没过？",
+    category: "机器人", theme: "Pick Mastery V1 · 仿真拼装",
+    cover: "assets/pick-v1/heart.jpg",
+    summary: "黄色的“心”已经落到槽底，腕部相机却没给通过。我把第六板倒回去，从 R 为什么要抓两次，看到 PPO 在松手前到底改了哪三个数。",
+    url: "pick-mastery-v1.html",
+    tags: ["Pick Mastery", "PPO", "MuJoCo", "灵巧手"],
+    content: [{ heading: "Pick Mastery V1 · CR5 与 P3 右手", paragraphs: [
+      "M32 拼字板，蓝黄混色，身心智能。双相机 Gemini 2 和 D405、候选抓取、中转换抓与视觉纠偏。",
+      "强化学习与直接补偿的对照、张指时长、策略训练、十板首次仿真、180 件入槽和腕部复核。"
+    ] }],
+  },
+  {
     slug: "hand-sim2real", date: "2026-12-14",
     title: "从 URDF 到真机，我给灵巧手做了一次标定",
     category: "机器人", theme: "灵巧手 · Sim2Real",

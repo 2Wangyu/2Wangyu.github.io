@@ -33,7 +33,7 @@ test("findPost resolves a valid slug and rejects an unknown slug", () => {
 
 test("archive months select local and external posts independently", async () => {
   const { searchPosts } = await import("../assets/js/blog-store.js");
-  assert.deepEqual(searchPosts(BLOG_POSTS, "2026-12").map(p => p.url), ["hand-sim2real.html", "libero.html", "soda-real.html"]);
+  assert.deepEqual(searchPosts(BLOG_POSTS, "2026-12").map(p => p.url), ["pick-mastery-v1.html", "hand-sim2real.html", "libero.html", "soda-real.html"]);
   assert.deepEqual(searchPosts(BLOG_POSTS, "URDF Sim2Real").map(p => p.url), ["hand-sim2real.html"]);
   assert.deepEqual(searchPosts(BLOG_POSTS, "2026-10-08").map(p => p.url), ["jaka.html"]);
   assert.equal(searchPosts(BLOG_POSTS, "2026-09")[0]?.slug, "juejin-codex-claude-open-source");

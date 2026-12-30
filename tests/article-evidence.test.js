@@ -14,7 +14,7 @@ const runExample = async (name, expression) =>
 
 test("robotics articles match the headings and titles readers see in the index", async () => {
   const plain = text => text.replace(/<[^>]*>|[\s，]/g,"");
-  for (const slug of ["libero","hand-sim2real","jaka","soda-real","soda-pi05"]) {
+  for (const slug of ["pick-mastery-v1","libero","hand-sim2real","jaka","soda-real","soda-pi05"]) {
     const post = BLOG_POSTS.find(p => p.slug === slug);
     assert.equal(post.url, slug + ".html");
     const body = await read(post.url);
