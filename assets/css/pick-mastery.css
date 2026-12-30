@@ -21,9 +21,11 @@ article figcaption strong { display:block; color:var(--ink); font-size:16px; mar
 .kicker,.byline { display:flex; gap:12px; align-items:center; flex-wrap:wrap }
 .kicker { color:var(--pine); font-size:14px; font-weight:660; letter-spacing:.045em }
 .kicker span { color:#8fa6a0 }
-.intro p { font-size:clamp(16px,1.36vw,18px); line-height:1.94; margin-block:14px }
+.intro p { font-size:clamp(16px,1.36vw,18px); line-height:1.94; margin-block:14px; text-wrap:balance }
+.intro .rust { white-space:nowrap }
 .byline { margin-top:24px; color:var(--soft); font-size:14px; gap:9px }
-.screen { min-width:0 }
+.screen { min-width:0; position:relative }
+.load-note { position:absolute; top:12px; left:12px; background:#142c2bee; color:white; border-radius:6px; padding:5px 10px; font:500 14px/1.6 system-ui; pointer-events:none }
 .film { min-width:0 }
 .controls { display:flex; gap:8px; margin-top:13px; flex-wrap:wrap }
 .controls button { padding:8px 17px; font-size:14px }

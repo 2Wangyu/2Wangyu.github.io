@@ -58,10 +58,16 @@
     status.setAttribute("role", "status");
     status.hidden = true;
     controls.after(status);
+    const loading = document.createElement("span");
+    loading.className = "load-note";
+    loading.setAttribute("role", "status");
+    loading.hidden = true;
+    video.after(loading);
 
     let generation = 0;
     let last = null;
     let watchdog;
+    let loadTimer;
     let cachedFile;
     let blobUrl;
     let started = false;
@@ -76,7 +82,13 @@
       frameRequestId = video.requestVideoFrameCallback(followCuts);
     }
 
+    function hideLoading() {
+      clearTimeout(loadTimer);
+      loading.hidden = true;
+    }
+
     function message(text, retry) {
+      hideLoading();
       status.replaceChildren(text);
       status.hidden = !text;
       if (!retry) return;
@@ -153,6 +165,7 @@
     function cancelPending() {
       ++generation;
       clearTimeout(watchdog);
+      hideLoading();
     }
 
     async function jump(button, recover = false) {
@@ -164,6 +177,11 @@
       message("");
       const start = seconds(button);
       const still = button.hasAttribute("data-still");
+      loadTimer = setTimeout(() => {
+        if (generation !== id) return;
+        loading.textContent = name ? "正在载入第 " + (cues.indexOf(button) + 1) + " 件…" : "正在定位画面…";
+        loading.hidden = false;
+      }, 280);
       watchdog = setTimeout(() => {
         if (generation === id) message("定位较慢，可以重试或单看视频。", button);
       }, 7500);
@@ -191,6 +209,7 @@
       } catch (error) {
         if (id !== generation) return;
         clearTimeout(watchdog);
+        hideLoading();
         if (error?.name === "NotAllowedError") message("已定位，点播放器里的播放键继续。");
         else if (error?.name !== "AbortError") message("视频未能定位，请重试或单看视频。", button);
       }

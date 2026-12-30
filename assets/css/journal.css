@@ -85,3 +85,4 @@
  .post-timeline .blog-card__meta{gap:4px 12px}
 }
 .journal .filter-row :is(select,button),.journal .search{min-height:44px}
+.post-timeline a[href="pick-mastery-v1.html"] h2{text-wrap:balance}
