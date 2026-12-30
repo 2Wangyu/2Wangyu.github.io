@@ -39,8 +39,10 @@ test("RUA articles link in order, back to each exact row and across routes", () 
     const number = String(i+1).padStart(2,"0");
     assert.ok(posts[i].startsWith("rua-" + number + "-"));
     assert.ok(story.includes('<link rel="canonical" href="https://2wangyu.github.io/' + posts[i] + '">'));
-    assert.ok(story.includes('href="pick-mastery-rua.html#part-' + number + '"'));
-    assert.ok(story.includes('<a rel="prev" href="' + (posts[i-1] ?? rua.url) + '"'));
+    const back = 'href="pick-mastery-rua.html#part-' + number + '"';
+    assert.ok(story.includes(back + '>系列目录 ↗</a>'));
+    assert.ok(story.includes(back + '>RUA 系列目录 ↗</a>'));
+    assert.ok(story.includes('<a rel="prev" href="' + (posts[i-1] ?? rua.url + "#contents") + '"'));
     if (posts[i+1]) assert.ok(story.includes('<a rel="next" href="' + posts[i+1] + '"'));
     else assert.match(story, /<a href="pick-mastery\.html"><small>两条路线/);
     assert.ok(story.includes('href="' + posts[i] + '" aria-current="page"'));
@@ -52,6 +54,14 @@ test("RUA articles link in order, back to each exact row and across routes", () 
     assert.ok(story.includes("记录说明"));
     assert.ok(plain(story.split('class="prose"')[1].split('class="references"')[0]).length >= 600);
   }
+});
+
+test("RUA keeps the current directory row visible when returning on mobile", async () => {
+  const css = await read("assets/css/pick-routes.css");
+  assert.match(css, /\.directory li:target\s*\{[^}]*outline:/);
+  const versions = [hub, index, ...stories].map(page => page.match(/pick-routes\.css\?v=([^"]+)/)?.[1]);
+  assert.ok(versions.every(v => v && v === versions[0]));
+  assert.ok(index.includes('id="contents"'));
 });
 
 test("Board diagram distinguishes the full set, the six candidates, and two older single-piece accounts", () => {

@@ -135,6 +135,7 @@ footer a { display:inline-flex; align-items:center; min-height:44px }
 .directory header p,.directory li p { color:var(--soft); font-size:15px; line-height:1.8 }
 .directory ol { list-style:none; min-width:0; padding:0 }
 .directory li + li { border-top:1px solid var(--line) }
+.directory li:target { outline:2px solid #aacbc0; outline-offset:6px; border-radius:4px }
 .directory li a { display:grid; grid-template-columns:36px minmax(0,1fr) 20px; gap:18px; align-items:baseline; padding:20px 0 }
 .directory li:first-child a { padding-top:3px }
 .directory li:last-child a { padding-bottom:5px }
@@ -226,7 +227,7 @@ footer a { display:inline-flex; align-items:center; min-height:44px }
   .entry-grid { display:block; padding:0 0 20px }
   .rail { position:static; padding:20px 0; margin:0 0 32px; border-bottom:1px solid var(--line); max-height:none; overflow:visible }
   .rail strong { font-size:15px; margin-bottom:5px }
-  .rail a { min-height:42px }
+  .rail a { min-height:44px }
   .rail .directory-link { margin:0; padding:9px 0 0; border:0 }
   .prose { max-width:700px; margin-inline:auto }
   .prose section + section { margin-top:40px }
@@ -243,6 +244,7 @@ footer a { display:inline-flex; align-items:center; min-height:44px }
   .intro p { line-height:1.82 }
   .pm-meta,.pm-meta time { font-size:13px }
   .pm-meta { gap:7px }
+  .pm-trail a,.pm-meta a { display:inline-flex; align-items:center; min-height:44px; margin-block:-8px }
   .pm-heading figcaption { font-size:13px }
   .actions a { gap:9px }
   .actions a.solid,.actions a.alt { padding:9px 15px; font-size:14px }
@@ -279,6 +281,16 @@ footer a { display:inline-flex; align-items:center; min-height:44px }
   .series-nav div { display:block }
   .series-nav div a { font-size:15px }
   footer.wrap { font-size:13px; gap:5px; flex-wrap:wrap }
+}
+@media(max-width:550px) {
+  .directory li:target { outline-offset:3px }
+  .read-on { grid-template-columns:1fr; gap:0 }
+  .read-on a,.read-on a:last-child { padding:13px 0; text-align:left; gap:3px }
+  .read-on a+a { border-top:1px solid var(--line) }
+}
+@media(max-width:430px) {
+  .plate :is(.txt,.pass,.warn,.inverse) { font-size:22px }
+  .plate .heading { font-size:25px }
 }
 @media(max-width:375px) {
   .board-art { --gap:4px; padding:14px 10px }

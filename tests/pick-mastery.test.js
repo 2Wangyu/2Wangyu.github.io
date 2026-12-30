@@ -48,7 +48,7 @@ test("Series has ten complete articles with working outlines and adjacent links"
     assert.ok(page.includes('href="#contents"'));
     assert.ok(page.includes('href="pick-mastery.html">← 项目总览</a>'));
     assert.ok(page.includes('href="'+post.url+'#part-'+ordinal+'"'));
-    assert.ok(page.includes('<a rel="prev" href="'+(pages[i-1] || post.url)+'"'));
+    assert.ok(page.includes('<a rel="prev" href="'+(pages[i-1] || post.url+"#contents")+'"'));
     if (i + 1 < pages.length) assert.ok(page.includes('<a rel="next" href="'+pages[i+1]+'"'));
     else assert.doesNotMatch(page, /rel="next"/);
     assert.ok(page.includes("本篇记录"));
@@ -58,7 +58,7 @@ test("Series has ten complete articles with working outlines and adjacent links"
 test("Original article bookmarks lead to the relevant section, without arbitrary redirects", () => {
   const links = [...home.matchAll(/<a id="([\w-]+)" href="([^"#]+)#\1">/g)].map(
     ([, id, page]) => ({id, href:page+"#"+id}));
-  for (const name of ["replay","vision","regrasp","release","training","correction","boards","pieces","verdict","heart","handoff","inserts","forecast"]) {
+  for (const name of ["replay","vision","regrasp","release","training","correction","boards","pieces","piece-note","verdict","heart","handoff","inserts","forecast"]) {
     const link = links.find(item => item.id === name);
     assert.ok(link, name);
     assert.ok(stories[pages.indexOf(link.href.split("#")[0])].includes('id="'+name+'"'));
@@ -70,10 +70,11 @@ test("Original article bookmarks lead to the relevant section, without arbitrary
     document:{querySelectorAll:q=>q===".legacy a[id]"?links:[],querySelector:q=>q==="#forecast"?links.find(a=>a.id==="forecast"):null},
     window:{location,addEventListener:(evt,fn)=>{ if (evt==="hashchange") follow=fn; }},
   });
+  location.hash = "#piece-note"; follow();
   location.hash = "#verdict"; follow();
   location.hash = "#https://example.invalid"; follow();
   location.hash = "#contents"; follow();
-  assert.deepEqual(opened,[pages[5]+"#pieces",pages[6]+"#verdict"]);
+  assert.deepEqual(opened,[pages[5]+"#pieces",pages[5]+"#piece-note",pages[6]+"#verdict"]);
 });
 
 test("Only web media is referenced, with a direct link and a still for each simulation", async () => {
@@ -205,7 +206,12 @@ test("Historical and adapted trials remain separate with matching scores and chr
 
 test("Legacy anchors cannot act as widgets or inherit visual graph marks", async () => {
   const css = await read("assets/css/pick-mastery.css");
-  assert.doesNotMatch(css, /(?:^|,)\s*#weights\b/m);
+  // The index reuses these fragment IDs on fallback links. Scope widget styles to their component.
+  for (const [, id] of home.matchAll(/<a id="([\w-]+)" href="[^"#]+#\1">/g)) {
+    assert.doesNotMatch(css, new RegExp("(?:^|[{},])\\s*#" + id + "(?![\\w-])(?=[^{}]*\\{)", "m"), id);
+  }
+  assert.match(css, /\.legacy a\s*\{[^}]*display:\s*none/);
+  assert.match(css, /\.legacy a:target\s*\{[^}]*display:\s*block/);
   assert.ok(home.includes('id="forecast"'));
   assert.ok(stories[4].includes('<input type="range" id="forecast"'));
   for (const page of stories) assert.doesNotMatch(page, /<i>/);

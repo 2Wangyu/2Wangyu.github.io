@@ -170,7 +170,8 @@ footer.wrap { padding-block:14px }
   .tokens { gap:8px }
   .picker .readout { margin:12px 0 0; min-height:52px }
   .pair { padding:19px 20px; gap:18px }
-  .outline a { font-size:14px }
+  .outline a { min-height:44px; font-size:14px }
+  .kicker a,.episode .byline a { display:inline-flex; align-items:center; min-height:44px; margin-block:-8px }
   .outline { gap:0 18px }
   .outline a span { margin-right:6px }
 }
@@ -314,7 +315,7 @@ footer.wrap { padding-block:14px }
 .turn-page a { display:block; line-height:1.6; font-size:17px; font-weight:660; border:0; letter-spacing:-.012em; text-wrap:pretty }
 .turn-page span { display:block; font-size:14px; color:var(--soft); margin-bottom:4px; font-weight:520 }
 .turn-page a:last-child { text-align:right }
-.all-parts { display:block; text-align:center; margin-top:12px; padding:10px 0; font-size:14px }
+.all-parts { display:block; min-height:44px; text-align:center; margin-top:12px; padding:10px 0; font-size:14px }
 @media(max-width:1050px) {
   .phase,.outlook { grid-template-columns:23% minmax(0,1fr); gap:5% }
   .phase li a { grid-template-columns:22px minmax(0,1fr) 94px 20px; gap:12px }
@@ -458,8 +459,8 @@ footer.wrap { padding-block:14px }
 @media print { .contact-trace,.release-trace { print-color-adjust:exact } }
 
 .keep-unit { white-space:nowrap }
-#piece-note { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; margin-top:5px; line-height:1.65; font-size:13px }
-#piece-note span:nth-child(2) { text-align:center }
-#piece-note span:last-child { text-align:right }
-#piece-note b { display:block; white-space:nowrap; font-size:14px; font-weight:600; color:var(--ink) }
-@media (max-width:355px) { #piece-note b { font-size:13px } }
+.picker #piece-note { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; margin-top:5px; line-height:1.65; font-size:13px }
+.picker #piece-note span:nth-child(2) { text-align:center }
+.picker #piece-note span:last-child { text-align:right }
+.picker #piece-note b { display:block; white-space:nowrap; font-size:14px; font-weight:600; color:var(--ink) }
+@media (max-width:355px) { .picker #piece-note b { font-size:13px } }
