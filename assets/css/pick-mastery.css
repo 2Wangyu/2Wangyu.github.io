@@ -289,7 +289,7 @@ footer.wrap { padding-block:14px }
 .story .photo { margin-inline:auto }
 .story .inline-film { max-width:620px; margin:24px auto }
 .story a:not(.all-parts):not(.turn-page a) { font-weight:620 }
-.story p a:not(.all-parts) { text-decoration:underline; text-decoration-color:#76a497; text-decoration-thickness:1px }
+.story p a:not(.all-parts) { display:inline-block; max-width:100%; text-decoration:underline; text-decoration-color:#76a497; text-decoration-thickness:1px }
 .story .positive { color:var(--pine); font-weight:700 }
 .byline time { font-size:inherit }
 .learn-plot { background:#edf2ed; border-radius:16px; padding:24px 26px; display:grid; gap:13px; line-height:1.55 }
