@@ -1,17 +1,24 @@
 export const BLOG_POSTS = [
   {
-    slug: "pick-mastery-v1", date: "2026-12-30",
-    title: "PPO Sim-to-Real 从零搭建机械臂拼装系统",
-    category: "机器人", theme: "Pick Mastery · 10 篇连载", seriesName: "PPO Sim-to-Real",
-    episodes: 10, action: "看全部 10 篇连载",
+    slug: "pick-mastery", date: "2026-12-30",
+    title: "Pick Mastery 机械臂拼板的两条路线",
+    category: "机器人", theme: "PPO 与 RUA · 18 篇", seriesName: "Pick Mastery",
+    episodes: 18, action: "看两条路线 · 18 篇",
     cover: "assets/pick-v1/overview.jpg",
-    summary: "从单件悬停到整板拼装。P3 沿用 V1 的十个布局仿真复测，10/10 板全部落稳，同批 2/10 板通过位姿和双相机严检。v1.1.0 算法适配层已完成，真机尚未部署。",
-    url: "pick-mastery-v1.html",
-    tags: ["PPO", "Sim-to-Real", "MuJoCo", "灵巧手"],
+    summary: "PPO 入槽纠偏。P3 仿真复测，10/10 板全部落稳，同批 2/10 板通过位姿和双相机严检。v1.1.0 算法适配层已完成，真机尚未部署。RUA 用 Codex 选件，旧版小 E、小 S 各有一次真机入槽记录。",
+    url: "pick-mastery.html",
+    tags: ["PPO", "RUA", "Sim-to-Real", "MuJoCo", "灵巧手"],
+    routes: [
+      { slug: "pick-mastery-v1", url: "pick-mastery-v1.html", episodes: 10, title: "PPO Sim-to-Real 从零搭建机械臂拼装系统" },
+      { slug: "pick-mastery-rua", url: "pick-mastery-rua.html", episodes: 8, title: "RUA 从看图选件到退手验收" },
+    ],
     content: [{ heading: "Pick Mastery V1 · CR5 与 P3 右手 · Sim2Real", paragraphs: [
-      "M32 拼字板，蓝黄混色，身心智能。Gemini 2 和 D405 双相机、视觉定位、抓姿预检、中转换抓与路径规划。",
+      "MuJoCo，M32 拼字板，蓝黄混色，身心智能。Gemini 2 和 D405 双相机、视觉定位、抓姿预检、中转换抓与路径规划。",
       "强化学习、直接补偿、两次纠偏、张指时长、PPO 训练、十板首次验收与逐件回放。",
       "P3 联动模型，原布局仿真复测。真机适配层的角度取整与控制时序。落稳与原严检，九通道映射、分段松手、给两个小 R 留位和腕部补偿。角度截断、指腹间距、2 ms 仿真步长、24 ms 状态存档和另一套 CR5 轨迹服务的 30 ms 周期。真机尚未部署。"
+    ] }, { heading: "RUA 视觉装配 · 三相机与四视角", paragraphs: [
+      "同一块 18 件拼板。工件编号、双目与腕部 RGB-D、字牌、字形、试提、抓取模板、邻件避让、持物纠偏。",
+      "旧版小 E 和小 S 单件真机记录。蓝黄等高件，身心智能。Codex 选件、复核手型，FastRUA 异步预选、退手验收与重试计时。",
     ] }],
   },
 
@@ -105,10 +112,15 @@ export const BLOG_POSTS = [
   },
 ];
 
-export const isArticlePage = url => BLOG_POSTS.some(post => post.url === url && url?.endsWith(".html"));
+// A route can be opened directly without becoming a second archive entry.
+export const isArticlePage = url => Boolean(url?.endsWith(".html")) && BLOG_POSTS.some(
+  post => post.url === url || post.routes?.some(route => route.url === url)
+);
 
 export function findPost(posts, slug) {
-  return posts.find((post) => post.slug === slug) ?? null;
+  return posts.find(post => post.slug === slug)
+    ?? posts.flatMap(post => post.routes ?? []).find(route => route.slug === slug)
+    ?? null;
 }
 
 // Keep each half of a bilingual series title together when a line can hold it.

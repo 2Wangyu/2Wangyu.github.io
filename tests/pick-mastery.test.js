@@ -7,6 +7,7 @@ import { searchPosts } from "../assets/js/blog-store.js";
 
 const base = new URL("../", import.meta.url);
 const read = (name, format = "utf8") => readFile(new URL(name, base), format);
+const project = findPost(BLOG_POSTS, "pick-mastery");
 const post = findPost(BLOG_POSTS, "pick-mastery-v1");
 const home = await read(post.url);
 const pages = [...home.matchAll(/<li id="part-(\d\d)"><a href="([^"]+)"/g)].map(m => m[2]);
@@ -19,15 +20,16 @@ test("Pick Mastery is searchable by project, hardware, technique and date", () =
   assert.equal(post.url, "pick-mastery-v1.html");
   assert.ok(isArticlePage(post.url));
   for (const term of ["pick mastery v1", "CR5 P3", "2026-12-30", "M32 PPO", "蓝黄 相机", "PPO Sim-to-Real", "PPO 真机适配", "v1.1.0 适配层", "角度取整 控制时序", "P3 指腹间距", "腕部补偿 30 ms"]) {
-    assert.deepEqual(searchPosts(BLOG_POSTS, term).map(p => p.slug), [post.slug]);
+    assert.deepEqual(searchPosts(BLOG_POSTS, term).map(p => p.slug), [project.slug]);
   }
-  assert.ok(html.includes('poster="' + post.cover + '"'));
+  assert.ok(project.routes.includes(post));
+  assert.ok(html.includes('poster="' + project.cover + '"'));
   assert.match(home, /已写 10 篇/);
   assert.equal(post.episodes, pages.length);
   assert.ok(home.includes('href="'+pages.at(-1)+'">最新 · 第 10 篇'));
   assert.match(home, /v1\.1\.0 算法适配层已完成，真机尚未部署/);
   assert.match(stories.at(-1), /待更新 · 真机部署/);
-  assert.doesNotMatch([post.title,post.summary,html.replace(/<[^>]*>/g,"")].join(" "), /[?？]|为什么|怎么|如何|吗[，。]|到底能/);
+  assert.doesNotMatch([project.title,project.summary,post.title,html.replace(/<[^>]*>/g,"")].join(" "), /[?？]|为什么|怎么|如何|吗[，。]|到底能/);
 });
 
 test("Series has ten complete articles with working outlines and adjacent links", () => {
@@ -44,6 +46,7 @@ test("Series has ten complete articles with working outlines and adjacent links"
     assert.ok(anchors.length>=3 && new Set(anchors).size===anchors.length);
     assert.ok(anchors.every(id => page.includes('<section id="' + id + '"')));
     assert.ok(page.includes('href="#contents"'));
+    assert.ok(page.includes('href="pick-mastery.html">← 项目总览</a>'));
     assert.ok(page.includes('href="'+post.url+'#part-'+ordinal+'"'));
     assert.ok(page.includes('<a rel="prev" href="'+(pages[i-1] || post.url)+'"'));
     if (i + 1 < pages.length) assert.ok(page.includes('<a rel="next" href="'+pages[i+1]+'"'));

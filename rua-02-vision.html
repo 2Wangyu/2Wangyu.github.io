@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9faf7">
+  <title>RUA 02 · 把手伸向眼前这块料 · 余旺</title>
+  <meta name="description" content="色块连在一起，槽边还有阴影。我分别检查工件和空槽，再从同一段静止画面里选一帧。">
+  <link rel="canonical" href="https://2wangyu.github.io/rua-02-vision.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="RUA 02 · 把手伸向眼前这块料">
+  <meta property="og:description" content="色块连在一起，槽边还有阴影。我分别检查工件和空槽，再从同一段静止画面里选一帧。">
+  <meta property="og:url" content="https://2wangyu.github.io/rua-02-vision.html">
+  <link rel="prev" href="rua-01-board.html">
+  <link rel="next" href="rua-03-grasp.html">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
+  <link rel="stylesheet" href="assets/css/pick-routes.css?v=pickrua1">
+  <script defer src="assets/js/pick-routes.js?v=pickrua1"></script>
+</head>
+<body id="top">
+<a class="skip" href="#story">跳到正文</a>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
+  <nav aria-label="主要导航"><a href="index.html#work">项目</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
+  <a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a>
+</div></header>
+<main class="wrap">
+<article class="rua-entry">
+  <header class="pm-heading">
+    <div class="intro">
+      <div class="pm-trail"><a href="pick-mastery.html">Pick Mastery</a><span>/</span><a href="pick-mastery-rua.html">RUA</a><span>/</span>02 · 视觉定位</div>
+      <h1>把手伸向眼前这块料<span>从一片黄色里分出两块字牌</span></h1>
+      <p>我给侧视跟踪写了个小测试。在图里画两块黄色字牌，再在中间添一条浅色的反光。人一眼能看出有两块，按颜色把相连的像素圈起来，却很容易连成一整片。等手把其中一块提走，程序就很难沿着刚才的轮廓继续追。</p>
+      <div class="pm-meta">余旺<span>·</span><time datetime="2026-12-30">2026.12.30</time><span>·</span><a href="pick-mastery-rua.html#part-02">系列目录 ↗</a></div>
+    </div>
+    <figure class="plate vision">
+  <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="chart-title chart-description" viewBox="0 0 520 300" fill="none">
+    <title id="chart-title">侧视跟踪示意 · 在测试场景里加了一条浅色反光</title>
+    <desc id="chart-description">左图的两块方牌因反光连在一起，右图示意分别跟踪。两块料都保留在碰撞检查里。</desc>
+    <defs>
+      <pattern id="graph" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" stroke="#bed3cd" stroke-width=".7" opacity=".52"/></pattern>
+      <marker id="tip" viewBox="0 0 10 10" refX="8.7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#176757"/></marker>
+    </defs>
+    <path fill="#edf4f0" d="M0 0H520V300H0Z"/><path fill="url(#graph)" d="M0 0H520V300H0Z"/>
+    <g stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <text x="135" y="41" class="txt" text-anchor="middle">侧视图里的反光</text><text x="385" y="41" class="txt" text-anchor="middle">跟踪时分开看</text><rect x="25" y="64" width="220" height="170" rx="12" fill="#fafcfb" stroke="#84a79a" stroke-width="1.6" stroke-dasharray="6 6"/><rect x="275" y="64" width="220" height="170" rx="12" fill="#fafcfb" stroke="#84a79a" stroke-width="1.6" /><g transform="translate(88 137) rotate(-7) scale(1.153)"><rect x="-36" y="-31" width="72" height="72" rx="8" fill="#da9e47" stroke="#926224" stroke-width="1.6" /><rect x="-36" y="-36" width="72" height="72" rx="8" fill="#ffd47b" stroke="#926224" stroke-width="1.6" /><text x="0" y="13" class="glyph" text-anchor="middle">身</text></g><g transform="translate(181 147) rotate(4) scale(1.153)"><rect x="-36" y="-31" width="72" height="72" rx="8" fill="#da9e47" stroke="#926224" stroke-width="1.6" /><rect x="-36" y="-36" width="72" height="72" rx="8" fill="#ffd47b" stroke="#926224" stroke-width="1.6" /><text x="0" y="13" class="glyph" text-anchor="middle">智</text></g><path d="M125 140H148" stroke="#f5e4a6" stroke-width="9"/><path d="M39 82H232V213H39Z" stroke="#9d4427" stroke-width="2" stroke-dasharray="6 6"/><g transform="translate(338 137) rotate(-7) scale(1.056)"><rect x="-36" y="-31" width="72" height="72" rx="8" fill="#da9e47" stroke="#926224" stroke-width="1.6" /><rect x="-36" y="-36" width="72" height="72" rx="8" fill="#ffd47b" stroke="#926224" stroke-width="1.6" /><text x="0" y="13" class="glyph" text-anchor="middle">身</text></g><g transform="translate(338 137) rotate(-7)"><path d="M-43 -43H43V46H-43Z" stroke="#176757" stroke-width="2" stroke-dasharray="6 6"/><path d="M0 -27V-56" stroke="#176757" stroke-width="2" marker-end="url(#tip)"/></g><g transform="translate(431 147) rotate(4) scale(1.056)"><rect x="-36" y="-31" width="72" height="72" rx="8" fill="#da9e47" stroke="#926224" stroke-width="1.6" /><rect x="-36" y="-36" width="72" height="72" rx="8" fill="#ffd47b" stroke="#926224" stroke-width="1.6" /><text x="0" y="13" class="glyph" text-anchor="middle">智</text></g><g transform="translate(431 147) rotate(4)"><path d="M-43 -43H43V46H-43Z" stroke="#176757" stroke-width="2" stroke-dasharray="6 6"/><path d="M0 -27V-56" stroke="#176757" stroke-width="2" marker-end="url(#tip)"/></g><text x="135" y="268" class="warn" text-anchor="middle">浅色反光连成一片</text><text x="385" y="268" class="pass" text-anchor="middle">邻件仍算障碍</text>
+    </g>
+  </svg>
+  <figcaption>侧视跟踪示意 · 在测试场景里加了一条浅色反光</figcaption>
+</figure>
+  </header>
+  <div class="entry-grid" id="story">
+    <aside class="rail">
+      <nav id="contents" aria-label="本文目录">
+        <strong>本文目录</strong>
+        <a href="#mask"><span>01</span>黄色只帮我缩小范围</a><a href="#rim"><span>02</span>槽口的黑边也会骗人</a><a href="#burst"><span>03</span>最后只取一帧完整的测量</a>
+      </nav>
+      <a class="directory-link" href="#series-nav">RUA 全部 8 篇 ↓</a>
+    </aside>
+    <div class="prose">
+        <section id="mask">
+          <h2>黄色只帮我缩小范围</h2>
+          <p>工位上事先存着每块料和每个槽的大概位置。有了这份提示，相机可以少找一圈。但哪怕上一次的位置非常准，只要有人重新摆过板，或者刚才抬手带动了旁边一块，旧坐标就不能直接用。</p>
+          <p>我先在新图里找颜色和轮廓，再配上深度。RGB-D 里的 RGB 是彩色图，D 是相机量到的距离。有了桌面作参照，才能把一片黄色换成凸出台面的一块料，量出顶面有多高、边朝哪边。</p>
+          <p>同一块料，侧视跟踪和碰撞检查要分开处理。侧面追踪字牌时，我只取颜色较浓的表面，让淡淡的反光断开。腕部测深和检查碰撞时，仍然保留原来的范围，旁边的料也得算障碍。</p>
+          <p>如果把反光涂得和字牌一样黄，连程序也分不开，两件就先标成看不清。还有一种情况，料还没提，预计抬高后会出现的位置已经有另一片黄色。即使真的提起来，侧面的图也很难分清是谁。我把这道检查放在下手前，先挑容易观察的件。</p>
+        </section>
+        <section id="rim">
+          <h2>槽口的黑边也会骗人</h2>
+          <p>找槽又是另一回事。零件在桌面上凸起来，空槽往板里凹。白板上有阴影移过时，字母槽原有的边会变淡，局部甚至找不到边。只把图像对比度调大，反倒容易描出阴影自己的边。</p>
+          <p>我把找轮廓和查深度分成两步。遇到阴影时，用两种对比度分别找槽沿，检查两边能否对齐，再回到原始深度图确认里面确实空着。为了让边缘看清楚做的过滤，只在找边时用。最后检查空槽还得去看相机原先量到了什么。</p>
+        </section>
+        <section id="burst">
+          <h2>最后只取一帧完整的测量</h2>
+          <p>手停稳后，我把同一段静止时间里拍到的三帧或五帧放在一起。先检查曝光有没有重复、相机有没有变，再比较每帧里的工件和槽。只要新旧高度混进同一组，或者其中一帧明显跑偏，就得重新看。</p>
+          <p>只比中心还不够。想象用笔按住字牌中心，另一只手把字牌转一点。笔尖没动，四个角已经挪了。我把平移和转角在外缘带来的位移合在一起，拿它和槽边允许的余量比较。</p>
+          <p>这一组都过关，我才选工件和槽整体上最接近其他帧的那一张，把同一次曝光的位置、角度和高度一起留下。这里还有个角度的小坑。同一组图里，读数刚好跨过正负 180°。按普通数字相减像是转了将近一圈，沿着圆周看，首尾只差 0.2°。我先把跨过正负 180° 的角度接起来，再比变化。</p>
+        </section>
+        <aside class="decision">
+          <small>用例推演</small><h3>三张图里，只有一张量到的高度偏低</h3>
+          <p>两张图的位置很接近，第三张图的高度和另外两张差得很远。</p>
+          <details><summary>看我的判断</summary><p>重新拍这一组。先检查整组是否一致，过了这一关才选其中一帧。直接删掉不合意的高度，会把一次可疑的观测留给下一步。</p></details>
+        </aside>
+      <aside class="references">
+        <strong>记录说明</strong>
+        <p>反光、阴影和跨过正负 180° 的转角来自侧视跟踪和定位测试。图按问题重新画过，未使用现场照片。</p>
+        <a href="pick-mastery-02-vision.html#vision">PPO · 另一套双相机定位 ↗</a>
+      </aside>
+      <nav class="read-on" aria-label="前后篇">
+        <a rel="prev" href="rua-01-board.html"><small>← 上一篇 · 01</small><strong>先给 18 件排好号</strong></a>
+        <a rel="next" href="rua-03-grasp.html"><small>下一篇 · 03 →</small><strong>小 E 和小 S 的两次入槽</strong></a>
+      </nav>
+      <nav class="series-nav" id="series-nav" aria-label="RUA 全部文章">
+        <a href="pick-mastery-rua.html">RUA 系列目录 ↗</a>
+        <div><a href="rua-01-board.html"><span>01</span>先给 18 件排好号</a>
+<a href="rua-02-vision.html" aria-current="page"><span>02</span>把手伸向眼前这块料</a>
+<a href="rua-03-grasp.html"><span>03</span>小 E 和小 S 的两次入槽</a>
+<a href="rua-04-lift.html"><span>04</span>手合上了，先提一小段</a>
+<a href="rua-05-alignment.html"><span>05</span>手腕到了，字牌还有点偏</a>
+<a href="rua-06-codex.html"><span>06</span>我让 Codex 看图选件</a>
+<a href="rua-07-queue.html"><span>07</span>装这一件时，先看下一件</a>
+<a href="rua-08-verification.html"><span>08</span>退手以后，再记一件</a></div>
+      </nav>
+    </div>
+  </div>
+</article>
+</main>
+<footer class="wrap">
+  <a href="pick-mastery.html">← 项目总览</a>
+  <a href="blog.html">全部文章</a>
+  <a href="#top">回到开头 ↑</a>
+</footer>
+</body>
+</html>

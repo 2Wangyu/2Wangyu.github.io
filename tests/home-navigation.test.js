@@ -56,7 +56,7 @@ const csv = async name => (await file("assets/soda/" + name + ".csv")).toString(
 test("PPO distinguishes the first simulation, P3 re-test and pending deployment", async () => {
   const article = (await file("pick-mastery-09-dynamics.html")).toString();
   const table = plain(article.match(/<table class="standards">([\s\S]*?)<\/table>/)[1]);
-  const cv = cvRows.get("pick-mastery-v1.html");
+  const cv = cvRows.get("pick-mastery.html");
   assert.match(table, /按落稳计整板10\/10板10\/10板/);
   assert.match(table, /按旧严检计整板9\/10板2\/10板/);
   const finalRows = article.split('<table class="board-audit">')[1].split("</table>")[0];
@@ -68,18 +68,19 @@ test("PPO distinguishes the first simulation, P3 re-test and pending deployment"
   assert.ok(cv.includes(flagged.length + "板共" + misses.length + "件腕部终检超差"));
   const card = html.split('id="ppo-project"')[1].split("</article>")[0];
   assert.deepEqual(destinations(card), [
-    "pick-mastery-v1.html", "pick-mastery-09-dynamics.html#criteria", "pick-mastery-10-adapter.html#deployment"
+    "pick-mastery.html", "pick-mastery-v1.html#contents", "pick-mastery-rua.html#contents"
   ]);
-  assert.match(cv, /初始间距大于10mm.*V1首测9\/10板通过严检/);
+  assert.match(cv, /初始间距大于10mm.*V1仿真首测9\/10板通过严检/);
   assert.match(cv, /P3联动模型按原布局仿真复测。每板18件/);
   assert.match(plain(article), /腕部终检179\/180件171\/180件/);
   assert.match(cv, /九通道映射与腕部补偿/);
-  const summary = BLOG_POSTS.find(post => post.slug === "pick-mastery-v1").summary;
+  const summary = BLOG_POSTS.find(post => post.slug === "pick-mastery").summary;
   for (const area of [cv, plain(card), plain(summary)]) {
     assert.match(area, /P3.*仿真复测.*10\/10板[^。]*落稳/);
     assert.match(area, /2\/10板[^。]*通过/);
     assert.match(area, /位姿.*双相机/);
-    assert.match(area, /v1\.1\.0算法适配层已完成，真机尚未部署/);
+    assert.match(area, /PPO.*v1\.1\.0算法适配层已完成，真机尚未部署/);
+    assert.match(area, /RUA.*Codex.*旧版小E、小S各有一次真机入槽记录/);
   }
 });
 

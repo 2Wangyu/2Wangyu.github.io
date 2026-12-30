@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9faf7">
+  <title>Pick Mastery 机械臂拼板的两条路线 · 余旺</title>
+  <meta name="description" content="同一块 18 件拼板。我用 PPO 做仿真入槽纠偏，用 RUA 做视觉决策和装配复核。10 篇 PPO 与 8 篇 RUA 手记，分别记录仿真验收、适配进度和旧件真机结果。">
+  <link rel="canonical" href="https://2wangyu.github.io/pick-mastery.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Pick Mastery 机械臂拼板的两条路线">
+  <meta property="og:description" content="同一块 18 件拼板。我用 PPO 做仿真入槽纠偏，用 RUA 做视觉决策和装配复核。10 篇 PPO 与 8 篇 RUA 手记，分别记录仿真验收、适配进度和旧件真机结果。">
+  <meta property="og:url" content="https://2wangyu.github.io/pick-mastery.html">
+  <meta property="og:image" content="https://2wangyu.github.io/assets/pick-v1/overview.jpg">
+  <meta property="og:image:alt" content="PPO 路线的 MuJoCo 拼板仿真画面">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
+  <link rel="stylesheet" href="assets/css/pick-routes.css?v=pickrua1">
+  <script defer src="assets/js/pick-routes.js?v=pickrua1"></script>
+</head>
+<body id="top">
+<a class="skip" href="#story">跳到正文</a>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
+  <nav aria-label="主要导航"><a href="index.html#work">项目</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
+  <a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a>
+</div></header>
+<main class="wrap">
+<article class="main-project">
+  <header class="pm-heading">
+    <div class="intro">
+      <div class="pm-trail"><a href="index.html#work">机器人项目</a><span>/</span>CR5 机械臂与 P3 灵巧手</div>
+      <h1>Pick Mastery <span>机械臂拼板的两条路线</span></h1>
+      <p>我想让机械臂带着灵巧手，把桌上散放的 18 个零件拼回板里。哪怕手腕到了槽口，只要字牌在指间转了一点，落下去时就可能压住槽沿。</p>
+      <p>围绕这块板，我做了两条路线。一条训练 <strong>PPO</strong> 策略，专门修正入槽前的偏差。另一条是 <strong>RUA</strong>，从看图选件一直管到退手验收。</p>
+      <div class="actions">
+        <a class="solid" href="pick-mastery-v1.html">PPO · 10 篇 <span>→</span></a>
+        <a class="alt" href="pick-mastery-rua.html">RUA · 8 篇 <span>→</span></a>
+      </div>
+      <div class="pm-meta">余旺<span>·</span><time datetime="2026-12-30">2026.12.30</time><span>·</span><a href="#story">先看实验进度 ↓</a></div>
+    </div>
+    <figure class="board" data-scope="all" aria-label="按编号查看拼板范围">
+  <div class="board-art" id="pieces">
+    <div class="majors"><span class="tile first" data-id="00" role="img" aria-label="00 大M"><small>00</small><b>M</b></span><span class="tile first" data-id="01" role="img" aria-label="01 大R"><small>01</small><b>R</b></span></div>
+    <div class="letters"><span class="tile small" data-id="02" role="img" aria-label="02 小M"><small>02</small><b>M</b></span><span class="tile small" data-id="03" role="img" aria-label="03 小A"><small>03</small><b>A</b></span><span class="tile legacy" data-id="04" role="img" aria-label="04 小S"><small>04</small><b>S</b></span><span class="tile small" data-id="05" role="img" aria-label="05 小T"><small>05</small><b>T</b></span><span class="tile legacy" data-id="06" role="img" aria-label="06 小E"><small>06</small><b>E</b></span><span class="tile small" data-id="07" role="img" aria-label="07 小R"><small>07</small><b>R</b></span><span class="tile small" data-id="08" role="img" aria-label="08 小Y"><small>08</small><b>Y</b></span></div>
+    <div class="letters short"><span class="tile small" data-id="09" role="img" aria-label="09 小R"><small>09</small><b>R</b></span><span class="tile small" data-id="10" role="img" aria-label="10 小O"><small>10</small><b>O</b></span><span class="tile small" data-id="11" role="img" aria-label="11 小B"><small>11</small><b>B</b></span><span class="tile small" data-id="12" role="img" aria-label="12 小O"><small>12</small><b>O</b></span><span class="tile small" data-id="13" role="img" aria-label="13 小T"><small>13</small><b>T</b></span></div>
+    <div class="glyphs"><span class="tile first" data-id="14" role="img" aria-label="14 身"><small>14</small><b>身</b></span><span class="tile first" data-id="15" role="img" aria-label="15 心"><small>15</small><b>心</b></span><span class="tile first" data-id="16" role="img" aria-label="16 智"><small>16</small><b>智</b></span><span class="tile first" data-id="17" role="img" aria-label="17 能"><small>17</small><b>能</b></span></div>
+  </div>
+  <figcaption>编号示意 · 高亮表示范围，不代表成功</figcaption>
+  <div class="switch" role="group" aria-label="切换工件范围" hidden>
+    <button type="button" data-mode="all" aria-pressed="true" aria-controls="pieces scope-notes">整板 18 件</button>
+    <button type="button" data-mode="first" aria-pressed="false" aria-controls="pieces scope-notes">首阶段 6 件</button>
+    <button type="button" data-mode="legacy" aria-pressed="false" aria-controls="pieces scope-notes">旧件 2 例</button>
+  </div>
+  <div id="scope-notes" aria-live="polite" aria-atomic="true">
+    <p data-note="all">两枚大字母、十二枚小字母和四块汉字，合起来是 PPO 仿真逐板验收的 18 件。</p>
+    <p data-note="first">RUA 蓝黄等高件的首阶段只选大 M、大 R 和四块汉字。这 6 件是候选范围，逐件验收后才能计入进度。</p>
+    <p data-note="legacy">04 小 S 和 06 小 E 用的是旧版零件。工程记录里各有一次真机入槽，和新板首阶段的 6 件分开看。</p>
+  </div>
+</figure>
+  </header>
+  <div id="story">
+    <section class="sides" aria-labelledby="results">
+      <h2 id="results">两条路线的验证进度</h2>
+      <div class="parallel">
+        <section id="ppo" aria-label="PPO 仿真结果">
+          <div class="section-tag">PPO <span>仿真与算法适配</span></div>
+          <h3><a href="pick-mastery-v1.html">让手里的零件对准槽口 <span>↗</span></a></h3>
+          <p>我在 MuJoCo 里先练抓稳一个大 M，再把 18 件放到同一张桌上。搬到槽口时，腕部相机在悬停和下降后各看一次。PPO 只修正平面位置和转角，路径、下降深度和松手由程序安排。</p>
+          <div class="results-box">
+            <p class="label">P3 联动模型 · 同一批十板仿真复测</p>
+            <ol class="outcomes">
+              <li><b>10/10 板</b>退手后每板 18 件全部落稳</li>
+              <li><b>2/10 板</b>同时通过位姿和双相机严检</li>
+            </ol>
+            <p>沿用 V1 首测的十个布局。V1 严检通过 9 板，P3 只有第 5、8 板过了同一套严检。<strong>v1.1.0 算法适配层已完成，真机尚未部署。</strong></p>
+          </div>
+          <div class="jump"><a href="pick-mastery-09-dynamics.html#criteria">十板判定表 ↗</a><a href="pick-mastery-10-adapter.html#deployment">适配范围 ↗</a></div>
+        </section>
+        <section class="ochre" id="rua" aria-label="RUA 单件记录">
+          <div class="section-tag">RUA <span>视觉决策与装配</span></div>
+          <h3><a href="pick-mastery-rua.html">看图选件，放完再验收 <span>↗</span></a></h3>
+          <p>我让 Codex 看图，从候选清单里选零件和抓法。看不清时可以暂停。程序测位置、查路径、控制手臂。试提后看它有没有离桌，松手后再用新的画面确认原位、目标槽和字形。</p>
+          <div class="results-box">
+            <p class="label">旧版零件 · 工程说明中的真机单件记录</p>
+            <ol class="outcomes">
+              <li><b>小 E</b>一次入槽，模板取自第三次试提</li>
+              <li><b>小 S</b>一次入槽，模板取自第一次试提</li>
+            </ol>
+            <p>两次记录来自旧件。新版首阶段只从大 M、大 R 和四块汉字里选。<strong>目前没有同一块板连续装完 18 件的真机验收记录。</strong></p>
+          </div>
+          <div class="jump"><a href="rua-03-grasp.html#old">小 E 和小 S ↗</a><a href="rua-08-verification.html#result">验收范围 ↗</a></div>
+        </section>
+      </div>
+    </section>
+    <section class="crossread" id="shen">
+      <div>
+        <div class="section-tag">14 <span>同一块“身”</span></div>
+        <h2>从手指松开那一刻看起</h2>
+        <p>在 P3 第一板的仿真记录里，从开始松开“身”到手腕抬起，隔了 1,140 毫秒。这段时间里手指已经松开，手腕还没动。在 RUA 里，我要等整只手退出，再用新拍的画面验收。</p>
+      </div>
+      <div class="pairs">
+        <a href="pick-mastery-10-adapter.html#timing"><small>PPO · 10</small><span>对着控制记录看“身”的松手时序</span><span>↗</span></a>
+        <a href="rua-04-lift.html#follow"><small>RUA · 04</small><span>看底边，确认它跟着手离了桌</span><span>↗</span></a>
+        <a href="rua-08-verification.html#frames"><small>RUA · 08</small><span>等手退开，用三帧画面查入槽</span><span>↗</span></a>
+      </div>
+    </section>
+    <aside class="limits">
+      <strong>阅读说明</strong><p>两边用的是同一份拼板模型。PPO 的视频和整板成绩都来自仿真。RUA 的图按工程流程重画，旧件记录只说明单件入槽。这两组材料不能用来给算法排成功率。</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="wrap">
+  <a href="index.html#work">← 全部项目</a>
+  <a href="blog.html">全部文章</a>
+  <a href="#top">回到开头 ↑</a>
+</footer>
+</body>
+</html>

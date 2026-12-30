@@ -167,8 +167,8 @@ def draw(doc, cv, photo, fingerprint, output):
         description = anchor.find("p")
         start = y
         for sentence in description.findall("span") or [description]:
-            y = paragraph(sentence, details, y, 16.5)
-        y = max(y, start+33)  # reserve space for both title and context
+            y = paragraph(sentence, details, y, 15.5)
+        y = max(y, start+31)  # reserve space for both title and context
         link(anchor.get("href"), LEFT, start-12, RIGHT, y-12)
         y += 6.5
 

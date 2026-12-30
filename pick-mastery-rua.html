@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9faf7">
+  <title>RUA 从看图选件到退手验收 · 余旺</title>
+  <meta name="description" content="Pick Mastery 的 RUA 路线。我从工件编号、视觉定位和小 E、小 S 的旧件真机记录写起，再讲试提、持物纠偏、Codex 选择、异步调度和退手验收。">
+  <link rel="canonical" href="https://2wangyu.github.io/pick-mastery-rua.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="RUA 从看图选件到退手验收">
+  <meta property="og:description" content="Pick Mastery 的 RUA 路线。我从工件编号、视觉定位和小 E、小 S 的旧件真机记录写起，再讲试提、持物纠偏、Codex 选择、异步调度和退手验收。">
+  <meta property="og:url" content="https://2wangyu.github.io/pick-mastery-rua.html">
+  <link rel="next" href="rua-01-board.html">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
+  <link rel="stylesheet" href="assets/css/pick-routes.css?v=pickrua1">
+  <script defer src="assets/js/pick-routes.js?v=pickrua1"></script>
+</head>
+<body id="top">
+<a class="skip" href="#story">跳到正文</a>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
+  <nav aria-label="主要导航"><a href="index.html#work">项目</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
+  <a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a>
+</div></header>
+<main class="wrap">
+<article class="rua-home">
+  <header class="pm-heading">
+    <div class="intro">
+      <div class="pm-trail"><a href="pick-mastery.html">← Pick Mastery</a><span>/</span>RUA 系列</div>
+      <h1>RUA <span>从看图选件到退手验收</span></h1>
+      <p>四块方牌都是黄色，轮廓也一样。我要拿的是“身”，夹起来以后还得确认它没滑，放进槽里又得把手撤开，重新看一遍字。</p>
+      <p>这八篇从给零件编号开始。先讲小 E、小 S 两次真机入槽留下的抓法，再把三相机工位上 Codex 看图、程序测量和机械臂执行的顺序拆开讲。</p>
+      <div class="actions"><a class="solid" href="rua-01-board.html">从第 01 篇开始 →</a><a href="#contents">看目录 ↓</a></div>
+      <div class="pm-meta">余旺<span>·</span><time datetime="2026-12-30">2026.12.30</time><span>·</span><a href="pick-mastery-v1.html">另读 PPO 十篇 ↗</a></div>
+    </div>
+    <div><figure class="plate rua-summary">
+  <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="chart-title chart-description" viewBox="0 0 520 300" fill="none">
+    <title id="chart-title">用 14 号“身”说明三步检查 · 流程示意</title>
+    <desc id="chart-description">示意流程从识别散放的字牌、确认试提后离开桌面，到撤手后重新核对目标槽。</desc>
+    <defs>
+      <pattern id="graph" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" stroke="#bed3cd" stroke-width=".7" opacity=".52"/></pattern>
+      <marker id="tip" viewBox="0 0 10 10" refX="8.7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#176757"/></marker>
+    </defs>
+    <path fill="#edf4f0" d="M0 0H520V300H0Z"/><path fill="url(#graph)" d="M0 0H520V300H0Z"/>
+    <g stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M118 149H207M313 149H402" stroke="#72a398" stroke-width="2" stroke-dasharray="6 6"/><text x="85" y="46" class="heading" text-anchor="middle">选件</text><text x="260" y="46" class="heading" text-anchor="middle">试提</text><text x="435" y="46" class="heading" text-anchor="middle">验收</text><rect x="21" y="92" width="128" height="136" rx="11" fill="#fff" stroke="#8ca99e" stroke-width="1.6" stroke-dasharray="5 6"/><g transform="translate(85 158) rotate(-13) scale(1.222)"><rect x="-36" y="-31" width="72" height="72" rx="8" fill="#da9e47" stroke="#926224" stroke-width="1.6" /><rect x="-36" y="-36" width="72" height="72" rx="8" fill="#ffd47b" stroke="#926224" stroke-width="1.6" /><text x="0" y="13" class="glyph" text-anchor="middle">身</text></g><path d="M204 154V93H316V154M260 93V73" stroke="#153f3b" stroke-width="13"/><g transform="translate(260 144) rotate(0) scale(1.208)"><rect x="-36" y="-31" width="72" height="72" rx="8" fill="#da9e47" stroke="#926224" stroke-width="1.6" /><rect x="-36" y="-36" width="72" height="72" rx="8" fill="#ffd47b" stroke="#926224" stroke-width="1.6" /><text x="0" y="13" class="glyph" text-anchor="middle">身</text></g><rect x="199" y="117" width="13" height="57" rx="4" fill="#79a898" stroke="#153f3b" stroke-width="1.6" /><rect x="308" y="117" width="13" height="57" rx="4" fill="#79a898" stroke="#153f3b" stroke-width="1.6" /><path d="M198 219H322" stroke="#153f3b" stroke-width="2"/><rect x="373" y="99" width="124" height="120" rx="11" fill="#fff" stroke="#8ca99e" stroke-width="1.6" /><rect x="385" y="112" width="100" height="94" rx="8" fill="#e2ece5" stroke="#76a594" stroke-width="1.6" /><g transform="translate(435 157) rotate(0) scale(1.111)"><rect x="-36" y="-31" width="72" height="72" rx="8" fill="#da9e47" stroke="#926224" stroke-width="1.6" /><rect x="-36" y="-36" width="72" height="72" rx="8" fill="#ffd47b" stroke="#926224" stroke-width="1.6" /><text x="0" y="13" class="glyph" text-anchor="middle">身</text></g><text x="85" y="268" class="txt" text-anchor="middle">读字和定位</text><text x="260" y="268" class="txt" text-anchor="middle">底边离桌</text><text x="435" y="268" class="txt" text-anchor="middle">退手后复核</text>
+    </g>
+  </svg>
+  <figcaption>用 14 号“身”说明三步检查 · 流程示意</figcaption>
+</figure></div>
+  </header>
+  <div id="story">
+    <nav id="contents" aria-label="RUA 系列目录">
+      <strong>系列目录 <small>共 8 篇</small></strong>
+      <div><a href="#identify">定位与抓取</a><a href="#moving">试提与纠偏</a><a href="#closing">决策与验收</a></div>
+    </nav>
+    <section class="directory" id="identify">
+      <header><small>01 — 03</small><h2>认出零件，选好抓法</h2><p>从两个小 R 和四块方牌开始，把看见的轮廓变成能下手的位置。</p></header>
+      <ol start="1"><li id="part-01"><a href="rua-01-board.html">
+  <span class="ordinal">01</span>
+  <div><h3>先给 18 件排好号</h3><p>同样的 R 出现在两个单词里。先把桌上那一件、板上那个槽和最后一笔进度对上。</p></div>
+  <span class="go" aria-hidden="true">↗</span>
+</a></li><li id="part-02"><a href="rua-02-vision.html">
+  <span class="ordinal">02</span>
+  <div><h3>把手伸向眼前这块料</h3><p>色块连在一起，槽边还有阴影。我分别检查工件和空槽，再从同一段静止画面里选一帧。</p></div>
+  <span class="go" aria-hidden="true">↗</span>
+</a></li><li id="part-03"><a href="rua-03-grasp.html">
+  <span class="ordinal">03</span>
+  <div><h3>小 E 和小 S 的两次入槽</h3><p>小 E 和小 S 各有一次真机入槽记录。抓 S 时，没参与夹持的中指也得给旁边的工件让路。</p></div>
+  <span class="go" aria-hidden="true">↗</span>
+</a></li></ol>
+    </section>
+    <section class="directory" id="moving">
+      <header><small>04 — 05</small><h2>抓起来，送到槽口</h2><p>以“身”为例，分清离桌、持稳和对准槽口三件事。</p></header>
+      <ol start="4"><li id="part-04"><a href="rua-04-lift.html">
+  <span class="ordinal">04</span>
+  <div><h3>手合上了，先提一小段</h3><p>看手指回读，再看字牌底边。试提、抬高和邻件检查，各拦住一种容易漏掉的失败。</p></div>
+  <span class="go" aria-hidden="true">↗</span>
+</a></li><li id="part-05"><a href="rua-05-alignment.html">
+  <span class="ordinal">05</span>
+  <div><h3>手腕到了，字牌还有点偏</h3><p>夹起来时偏了一点，照搬原路线就可能压住槽沿。我把能看见、能量准和能安全退出分开查。</p></div>
+  <span class="go" aria-hidden="true">↗</span>
+</a></li></ol>
+    </section>
+    <section class="directory" id="closing">
+      <header><small>06 — 08</small><h2>接入模型，记好进度</h2><p>最后把模型的选择、机械臂的动作和逐件验收对到同一块板上。</p></header>
+      <ol start="6"><li id="part-06"><a href="rua-06-codex.html">
+  <span class="ordinal">06</span>
+  <div><h3>我让 Codex 看图选件</h3><p>以“身”和“智”为例，走一遍模型拿到的图、能选的抓法，以及一句“可以继续”失效的条件。</p></div>
+  <span class="go" aria-hidden="true">↗</span>
+</a></li><li id="part-07"><a href="rua-07-queue.html">
+  <span class="ordinal">07</span>
+  <div><h3>装这一件时，先看下一件</h3><p>借用 FastRUA 的队列，把选件和整理报告挪到动作旁边。现场一变，排好的下一件也要重新看。</p></div>
+  <span class="go" aria-hidden="true">↗</span>
+</a></li><li id="part-08"><a href="rua-08-verification.html">
+  <span class="ordinal">08</span>
+  <div><h3>退手以后，再记一件</h3><p>松手、验收通过、整板完成是三件事。最后一件还要回看前面装好的槽，失败后的等待也得算时间。</p></div>
+  <span class="go" aria-hidden="true">↗</span>
+</a></li></ol>
+    </section>
+    <aside class="limits" id="scope"><strong>实测范围</strong>
+      <p>我按 2026 年 12 月 28 日的工程版本整理这八篇。旧版小 E 和小 S 各有一次真机入槽记录。其余流程依据抓取模板、程序和检查用例，配图均为示意。新版蓝黄等高件的首阶段有 6 件可选，目前还没有能核对的 18 件连续真机验收结果。<a href="rua-08-verification.html#result">读第 08 篇的结论 ↗</a></p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="wrap">
+  <a href="pick-mastery.html">← 项目总览</a>
+  <a href="blog.html">全部文章</a>
+  <a href="#top">回到开头 ↑</a>
+</footer>
+</body>
+</html>
