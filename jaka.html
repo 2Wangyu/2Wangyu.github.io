@@ -1,25 +1,43 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>我的第一个机器人项目，从相机标定到灵巧手抓取 · 余旺</title>
-<meta name="description" content="河北师范大学教学项目。我把 Gemini 2、JAKA A5 和自研 P 手接起来，从一颗苹果的深度值讲到手眼标定、抓取求解和连续搬运。"><link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a"><link rel="stylesheet" href="assets/css/jaka.css?v=1229frames"><link rel="icon" href="favicon.svg">
-<link rel="stylesheet" href="assets/css/field-notes.css?v=1229k">
-<script defer src="assets/js/jaka-depth.js?v=1229k"></script>
-</head><body class="paper"><a class="skip" href="#demo">直接看实拍</a>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9faf7">
+  <title>我在河北师大搭的第一套机械臂抓取系统 · 余旺</title>
+  <meta name="description" content="从一颗苹果的位置算到 JAKA A5 的工具中心点和 P 手的九个通道。附河北师范大学工位实拍和深度取样示例。">
+  <link rel="canonical" href="https://2wangyu.github.io/jaka.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="我在河北师大搭的第一套机械臂抓取系统">
+  <meta property="og:description" content="从一颗苹果的位置算到 JAKA A5 的工具中心点和 P 手的九个通道。附河北师范大学工位实拍和深度取样示例。">
+  <meta property="og:url" content="https://2wangyu.github.io/jaka.html">
+  <meta property="og:image" content="https://2wangyu.github.io/assets/jaka/lab.jpg">
+  <meta property="og:image:alt" content="河北师范大学多工位 JAKA A5 与 P 手教学项目实拍">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
+  <link rel="stylesheet" href="assets/css/jaka.css?v=rn1230a">
+  <link rel="stylesheet" href="assets/css/field-notes.css?v=rn1230a">
+  <link rel="stylesheet" href="assets/css/research.css?v=rn1230a">
+
+</head>
+<body id="top" class="edition rn-lab">
+<a class="skip" href="#article">跳到正文</a>
 <header class="bar"><div class="wrap">
-<a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
-<nav aria-label="主要导航"><a href="index.html#work">项目</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
-<a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a></div></header><main><small><a href="blog.html">BLOG</a>　/　河北师范大学教学项目　·　余旺　2026.10.08</small>
-<h1>我的第一个机器人项目<span>从相机标定到灵巧手抓取</span></h1>
-<nav id="contents" aria-label="教学项目目录">
-  <a href="#demo">现场实拍 ↓</a>
-  <a href="#calibration">手眼标定</a>
-  <a href="#vision">识别与点云</a>
-  <a href="#grasp">灵巧手求解</a>
-  <a href="#robot">真机联调</a>
-  <a href="#commands">连续任务</a>
-</nav>
-<p>有一版调试程序里，我特意让机械臂等了 6 秒。手指合上，先别抬。水果掉了，到底是合手前就没对准，还是抬起来才滑脱？动作连起来太快，我看不清。</p>
-<p>这是我在河北师范大学做的教学项目，也是我从零开始做的第一个机器人项目。我们给 JAKA A5 装上公司自研的 P 手，手边固定一台相机。我从选相机、做手眼标定，一路调到了手指怎么合、抓完一个怎么去找下一个。</p>
-<p>拍这段录像时，好几台机械臂在同时干活。第 6 秒，近处的手正往黄色水果上方落。镜头顺着桌边往前走，到第 9 秒，画面中央已经换成了隔壁工位。再看一秒，橙色的水果就被提起来了。</p>
-<figure id="demo">
+  <a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
+  <nav aria-label="主要导航"><a href="index.html#work">项目</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
+  <a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a>
+</div></header>
+
+<main class="rn-shell " id="article">
+
+<header class="rn-opening rn-split">
+  <div class="rn-caption">
+    <div class="rn-label"><a href="blog.html">实验与笔记</a><span>/</span>河北师范大学 · 教学项目</div>
+    <h1>我在河北师大搭的第一套<span>机械臂抓取系统</span></h1>
+    <p>把一颗苹果从桌上拿起来，我先后算了三个位置。相机看到的是苹果中心，手指要落在它两侧，机械臂最后收到的目标点又在手掌后面。</p>
+    <div class="rn-by"><a href="blog.html">余旺</a>　·　<time datetime="2026-10-08">2026.10.08</time></div>
+  </div>
+  <figure id="demo">
 <div class="screen">
   <video controls playsinline muted preload="metadata" width="1280" height="720" poster="assets/jaka/lab.jpg" src="assets/jaka/lab.mp4" aria-label="河北师范大学教学工位，多台 JAKA A5 与 P 手搬运水果" aria-describedby="demo-caption"></video>
   <div role="status" aria-atomic="true" id="film-status"></div>
@@ -32,11 +50,16 @@
 </div>
 <figcaption id="demo-caption">
   <div><span>现场实拍 · 59 秒 · 无声节选</span><a href="assets/jaka/lab.mp4">单独打开视频 ↗</a></div>
-  这段实拍里看不清调试时留的 6 秒等待，也没完整拍到拨开水果和切换指令。下面拿苹果举例，顺着一条抓取指令，看看相机、机械臂和手各做了什么。
+  第 6 秒看近处的黄果。镜头移到邻桌，第 9 秒能看到另一只手把橙色水果提起。
 </figcaption>
 </figure>
-<figure class="lab-figure" id="pipeline">
-<figcaption><span class="lab-tag">一次抓取经过哪些程序</span><strong>从相机里的一块苹果轮廓，到两条不同的指令</strong></figcaption>
+</header>
+<div class="rn-columns">
+<nav class="rn-toc" id="contents" aria-label="教学项目目录"><strong>教学项目目录</strong><a href="#demo">工位实拍</a><a href="#calibration">01 手眼标定</a><a href="#vision">02 分割与深度</a><a href="#grasp">03 抓取手型</a><a href="#robot">04 真机联调</a><a href="#commands">05 连续搬运</a></nav>
+<article class="rn-copy">
+<p>我在河北师范大学做的第一个机器人教学项目，用的是 JAKA A5 机械臂和公司自研的 P 手。我把相机装在手边，手腕转到哪儿，相机就跟着看到哪儿。项目里有好几种演示，我拿搬苹果这一条，把当时接系统的顺序写下来。</p>
+<p>有一版调试程序里，我在合手和抬起之间专门留了 6 秒。靠近、合拢、提起来一气呵成的时候，苹果一掉，光看最后的画面很难分清是哪一步出了问题。等这一小段，前后两件事就能分开看。</p><figure class="lab-figure" id="pipeline">
+<figcaption><span class="lab-tag">一次抓取的两路输出</span><strong>从相机里的一块苹果轮廓，到两条不同的指令</strong></figcaption>
 <div class="flow-spine">
 <a href="#calibration"><strong>拍照与标定</strong><span>彩色图、深度图和这一刻的末端位姿</span></a>
 <a href="#vision"><strong>分割与定位</strong><span>只保留苹果轮廓内的有效深度，转成三维点</span></a>
@@ -44,22 +67,19 @@
 </div>
 <div class="flow-fork">
 <a href="#robot"><strong>JAKA A5</strong><span>换算到工具中心点，检查接近、抓取和撤退位置</span></a>
-<a href="#grasp"><strong>自研 P 手</strong><span>关节角转为硬件通道值，先张手，再合拢</span></a>
+<a href="#grasp"><strong>自研 P 手</strong><span>求出手型，映射到硬件通道，先张开再合拢</span></a>
 </div>
 <a class="flow-return" href="#commands">读反馈、抬起、放置　↺　下一件重新拍照</a>
 <p class="lab-note">两条线表示目标数据分别发给谁。程序把动作按顺序排好，手到位以后才合拢。点图里的任一步，可以跳到对应的开发笔记。</p>
 </figure>
-<section class="lesson" id="calibration"><small>01　/　相机与手眼标定</small>
-<h2>第一道坎，距离就差了 20 厘米</h2>
-<p>一开始用海康工业相机，拍出来的图挺清楚。可我想知道苹果离镜头多远，光有彩色图还差一个深度值。我试了 MoGe-2 和 InfiniDepth。有一次用机械臂位姿估出来的参考距离是 800 毫米，MoGe-2 给了 600 毫米。看深度图，桌上的东西远近分明。换成机械臂要走的距离，差了整整 20 厘米。</p>
-<p>后来换成 Gemini 2，先把彩色图和深度图对齐。相机跟着手走，同一个苹果换个角度拍，相机读到的坐标自然会变。我固定好棋盘格，每拍一张就记下当时的末端位姿。第一批照片角度太像，后来特意拉开高度、位置和转角，再做手眼标定。</p>
-<p>最后我把点云换算到机械臂底座的坐标系里，拿桌面高度做了一次核对。当时差了几毫米。我把它当作整条坐标换算的自检。苹果碰到哪根指头，还要看后面的手型和安装位置。</p><a href="https://juejin.cn/post/7693481478181830692" target="_blank" rel="noopener">掘金原文 · 相机与手眼标定 ↗</a></section>
-<section class="lesson" id="vision"><small>02　/　识别与点云</small>
-<h2>苹果的框里，还有一块桌面</h2>
-<p>最初用 YOLO11s，有些目标怎么调置信度都认不全。我换成 YOLOE 做分割，这样就能沿着苹果的轮廓取深度，尽量排除框里的桌面。</p>
-<p>取多远也有讲究。中心那一个像素刚好没深度怎么办？我先取中心附近、轮廓内有效深度的中位数。附近都没有，再把范围放宽到整个掩膜。这一步先估计距离。苹果有多宽、该从哪边夹，还得结合轮廓、相机参数和点云来算。</p>
-<figure id="depth-demo" class="lab-figure depth-lab" data-depth>
-<figcaption><span class="lab-tag">取深度的小例子 · 示意数据，单位为毫米</span><strong>如果中心像素恰好没有读数</strong></figcaption>
+<h2 id="calibration">01　先让相机和机械臂说同一个位置</h2>
+<p>我先试过海康工业相机。彩色图里能把苹果圈出来，机械臂还缺一个数，就是沿着镜头方向走多远。我也试过 MoGe-2 和 InfiniDepth。早期笔记里有一次对照，按机械臂位姿估的参考距离约 800 毫米，MoGe-2 给了约 600 毫米。这是那一次的记录，后来我改用 Gemini 2 直接取深度。</p>
+<p>我先让彩色图和深度图对齐，再固定一块棋盘格，从不同位置去拍。每拍一张，配上这一刻的末端位姿。最初几张的角度挨得太近，后来把拍摄的高度、位置和转角拉开，再解相机相对手腕的安装关系。</p>
+<p>同一个苹果，手腕一转，在相机坐标里就换了位置。把深度点换算到机械臂底座坐标系以后，桌面应该还在那里。我先拿桌面当参照，再去调抓取。</p><details class="lab-extra"><summary>我把手眼标定和安装版本绑在一起的原因</summary><p>换法兰会改变镜头和工具的相对位置。项目里有一条离线测试，专门检查过期的安装标定能不能拦住抓取定位。这次翻工程记录时，旧安装说明和配置里的有效标记还对不上。现场录像记录的是拍摄时的工位，换装以后得拿对应的标定重新核对。</p></details><p class="origin"><a href="https://juejin.cn/post/7693481478181830692" target="_blank" rel="noopener">掘金原文 · 相机与手眼标定 ↗</a></p>
+<h2 id="vision">02　把识别框里的桌面排除掉</h2>
+<p>最初用 YOLO11s，有些水果调了置信度还是认不全。我换到 YOLOE 做分割。拿到一圈苹果轮廓以后，至少能把框里露出来的桌面排除掉。</p>
+<p>只读中心一个像素也不够。中心偶尔没有深度，我改成先找中心邻域和苹果轮廓的交集，剔除空值和无效读数，取中位数。邻域里一个都没有，再去整个轮廓里找。</p><figure id="depth-demo" class="lab-figure depth-lab" data-depth>
+<figcaption><span class="lab-tag">取深度的小例子 · 示意数据，单位为毫米</span><strong>中心缺值时，取样范围会变</strong></figcaption>
 <div class="depth-body">
 <div class="depth-map" aria-label="示意深度图，方框为中心三乘三区域" role="img"></div>
 <div class="depth-side">
@@ -73,8 +93,7 @@
 </div>
 </div>
 <p class="lab-note">方框圈出优先查找的 3 × 3 区域。切换缺失范围，看哪些数值还可以参与计算。</p>
-</figure>
-<details class="lab-extra"><summary>展开看取深度的几行代码</summary>
+</figure><p>我把上面这张示意表送进教学项目原来的取深度函数。只挖掉中心一点，附近还剩 8 个可用读数，中位数 611 毫米。中心一片都缺失，就退到轮廓内剩下的 12 个数，中位数变成 624.5 毫米。轮廓里全空，程序返回错误，框外的桌面再清楚也不能替苹果报距离。</p><details class="lab-extra"><summary>我把取深度的逻辑简写成这几行</summary>
 <p>我把教学版里取中位数的逻辑简写成下面这样。depth 是整张深度图，mask 标出目标轮廓，near 标出中心邻域，三个数组尺寸相同。</p>
 <pre class="lab-code">valid = mask &amp; np.isfinite(depth) &amp; (depth &gt; 0)
 values = depth[valid &amp; near]
@@ -84,16 +103,13 @@ if not values.size:
     raise ValueError("mask has no valid depth")
 z = float(np.median(values))</pre>
 <p>最后这个异常很有用。桌面虽然有读数，程序也不该拿它补苹果的距离。</p>
-</details><a href="https://juejin.cn/post/7696703662613151779" target="_blank" rel="noopener">掘金原文 · 识别与点云 ↗</a></section>
-<section class="lesson" id="grasp"><small>03　/　灵巧手求解</small>
-<h2>一只五指手，我先算了两根手指</h2>
-<p>如果把苹果想成夹在两指之间，就可以从抓取中心沿开合方向往两边各走半个开口宽度，给拇指和食指各定一个接触点。我把手模型和苹果点云放到一起，看看指尖能不能够到两侧，手掌会不会偏到一边。</p>
-<p>模型算出来的是关节角，P 手接收的是硬件通道值。我得把每个关节的角度范围对应到协议里的取值范围。那版协议一共 9 个通道，两个预留。中指、无名指和小指跟着食指弯，先把这套动作跑通。</p><a href="https://juejin.cn/post/7696485975317970963" target="_blank" rel="noopener">掘金原文 · 灵巧手求解 ↗</a></section>
-<section class="lesson" id="robot"><small>04　/　真机联调</small>
-<h2>苹果的中心、手掌的位置和机械臂的终点</h2>
-<p>后来一抓偏，我就先查刚才发给机械臂的到底是哪个点。苹果在指尖之间，手的基座在后面，控制器用的工具中心点（TCP）又有自己的定义。直接把苹果中心发过去，哪怕机械臂走得很准，手指也可能错过苹果。</p>
-<p>我先用手模型求出手基座该放在哪儿，再按安装关系反推 TCP 的目标位姿。</p>
-<figure class="lab-figure tcp-figure">
+</details><p class="origin"><a href="https://juejin.cn/post/7696703662613151779" target="_blank" rel="noopener">掘金原文 · 识别与点云 ↗</a></p>
+<h2 id="grasp">03　五根手指，先定两处接触点</h2>
+<p>苹果的三维中心有了，我再从轮廓和点云估开口宽度与夹取方向。沿开合方向，从中心往左右各走半个开口，先给拇指和食指各放一个接触点。把两根指头对上以后，手掌伸到哪里、手腕要怎么转，才有了参照。</p>
+<p>项目里我保留了两条转换路径。这份教学配置选的是求解器。先算手基座位置和手指关节角，再换成 P 手能接收的通道值。那版有 9 个通道，两个预留，中指、无名指和小指跟随食指屈曲。</p>
+<p>另一版走规则查表。按开口宽度找手型，把拇指、食指接触点交换一次，再试两个偏转方向，得到四个候选。它直接给出通道值。两条路径都能接进工程，这次没有同一批果实的成功率对照。</p><p class="origin"><a href="https://juejin.cn/post/7696485975317970963" target="_blank" rel="noopener">掘金原文 · 灵巧手求解 ↗</a></p>
+<h2 id="robot">04　苹果中心、手基座和机械臂的目标点</h2>
+<p>手指要围住的是苹果，手掌在它后面，机械臂控制器收到的却是工具中心点 TCP。做预抓时，我先算手基座在底座坐标系里的目标位姿，再把从手基座到 TCP 的安装变换乘进去。</p><figure class="lab-figure tcp-figure">
 <figcaption><span class="lab-tag">俯视示意 · 三个位置</span><strong>机械臂该去的是 C，指尖要围住的是 A</strong></figcaption>
 <svg viewBox="0 0 530 168" role="img" aria-label="苹果中心 A 在两指之间。B 是手基座，C 是控制器使用的工具中心点。示意图不按安装尺寸绘制。">
 <g fill="none" stroke-linejoin="round" stroke-linecap="round">
@@ -108,14 +124,21 @@ z = float(np.median(values))</pre>
 </svg>
 <div class="tcp-key"><span>C　工具中心点</span><span>B　手基座</span><span>A　苹果中心</span></div>
 <p class="lab-note">图上只画出两指，比例和安装方向作了简化。手腕转动时，从 B 到 C 的偏移也跟着旋转。只在底座坐标里加一个固定距离，换个手腕角度就对不上了。</p>
-</figure>
-<p>教学版在下发前，还会把预抓、抓取、撤退三个目标分别送去做工作空间和速度检查。只要有一个目标没过，就先返回错误。</p>
-<p>执行时把靠近、闭合和抬起分开看。开头那 6 秒就留在闭合和抬起之间，等手指反馈读回来，机械臂才往上走。</p><a href="https://juejin.cn/post/7696710972371157042" target="_blank" rel="noopener">掘金原文 · 真机联调 ↗</a></section>
-<section class="lesson" id="commands"><small>05　/　连续任务与小智</small>
-<h2>拨开一堆水果之后，得再看一眼</h2>
-<p>苹果和香蕉挤在一起，手指可能伸不进去。程序会先判断哪些物体挤成一组，规划一次水平拨动。拨完以后，刚才算的苹果位置就过期了。下一步要重新拍照、分割、算抓取姿态，才能继续搬。</p>
-<p>接入小智后又多了个问题。假如手里还拿着苹果，串口收到了搬香蕉的指令，怎么办？我留了一个待执行的位置，只存最新一条。循环搬运时先完成手头这次放置，再切换任务。没有下一条，就回观察位。</p><a href="https://juejin.cn/post/7696542332338864179" target="_blank" rel="noopener">掘金原文 · 连续任务与小智 ↗</a></section>
-<aside>做完这个项目，我再看抓取失败的录像，会先找出动作从哪一刻开始不对。手还没碰到苹果就偏了，先看坐标转换。合上手才出问题，就看手形和反馈。拨完之后抓空了，先确认程序用的是哪一帧图。这样排查，比一上来就换识别模型省事得多。</aside>
-<p>当时我把关节角按范围换成通道值，手能抓起来，就先往下做了。后来单独标定拇指才发现，给屈曲通道同一个数，侧摆一变，两个指节都会跟着变。我把这件事单独写在了<a href="hand-sim2real.html">灵巧手标定笔记</a>里。</p>
-<div class="lesson-footer"><a href="blog.html">← 全部文章</a><a href="#contents">回到目录 ↑</a><a href="libero.html">GPT 操作仿真机械臂 →</a></div></main>
-<script src="assets/js/jaka.js?v=1229frames" defer></script></body></html>
+</figure><p>手腕一转，图里 B 到 C 的偏移也得跟着转。直接在桌面坐标里加一个固定距离，换个朝向就会偏。项目里把预抓、抓取和撤退三个目标分别送去做工作空间和速度检查。</p>
+<p>合指后，程序按当时那版配置等 6 秒，再读手指反馈，然后才进入抬起阶段。等待能让我看清苹果在抬起前的位置。至于现场那段多工位录像，镜头中间换了工位，没拍全这 6 秒。</p><p class="origin"><a href="https://juejin.cn/post/7696710972371157042" target="_blank" rel="noopener">掘金原文 · 真机联调 ↗</a></p>
+<h2 id="commands">05　拨开水果，下一次抓取重新看图</h2>
+<p>桌面上苹果和香蕉挤在一起，两根手指没地方下去。我先把挨在一起的目标分成一组，做一次水平拨动。拨完，刚才算出来的苹果位置就过期了。程序回到拍照和分割，重新算抓取姿态。</p>
+<p>后来接了小智的串口指令。我给正在执行的搬运任务留了一个待执行位置，只保留最新的一条。比如手里还拿着苹果，下一条已经要求搬香蕉，就让这次搬运先完成放置，到了能切换的位置再换任务。</p><p class="origin"><a href="https://juejin.cn/post/7696542332338864179" target="_blank" rel="noopener">掘金原文 · 连续任务与小智 ↗</a></p>
+<h2 id="result">做完这套演示，我按动作顺序查抓取失败</h2>
+<p>手还没碰到目标就偏，我先查相机和 TCP。手已经对准，刚合上就挤偏，再查抓取宽度和手型。拨完东西抓空，就查下一次定位用了哪一帧图。</p>
+<p>现场能看到真机靠近水果、合拢、提起。课堂程序里还有拨动和指令切换，录像没有连续拍完整个流程。后来我把换算手型这件事单独拆出来做了<a href="hand-sim2real.html">灵巧手标定</a>，才看清同一个屈曲值在不同侧摆下会差多少。</p><p><a href="#contents">回到本篇目录 ↑</a></p>
+<aside class="rn-note"><strong>本篇记录</strong><p>河北师范大学现场录像、教学项目的标定说明、抓取与串口调度代码。每节保留一篇掘金原文。示意表使用自设数值，三种缺值状况分别用本地取深度函数复算。</p></aside>
+</article>
+</div>
+</main>
+<footer class="wrap rn-footer"><a href="blog.html">← 全部文章</a><a href="#top">回到开头 ↑</a></footer>
+<script defer src="assets/js/reading.js?v=rn1230a"></script>
+<script defer src="assets/js/jaka-depth.js?v=rn1230a"></script>
+<script defer src="assets/js/jaka.js?v=rn1230a"></script>
+</body>
+</html>

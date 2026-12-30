@@ -3,11 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>瓶子离开桌面后，坐标跟谁走？ · 余旺</title>
-<meta name="description" content="手指没合到底，先分清是没抓住，还是瓶身挡住了手指。">
+<title>双臂开汽水 01 · 瓶子离开桌面，我把坐标系换到了左手 · 余旺</title>
+  <meta name="description" content="同一帧里试了三种初始姿态，最好的轮廓重合度只有 0.669。等真抓住了瓶子，位置还要重新算。">
+  <link rel="canonical" href="https://2wangyu.github.io/soda-grasp.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="双臂开汽水 01 · 瓶子离开桌面，我把坐标系换到了左手">
+  <meta property="og:description" content="同一帧里试了三种初始姿态，最好的轮廓重合度只有 0.669。等真抓住了瓶子，位置还要重新算。">
+  <meta property="og:url" content="https://2wangyu.github.io/soda-grasp.html">
+  <meta property="og:image" content="https://2wangyu.github.io/assets/soda/10.jpg">
+  <meta property="og:image:alt" content="双臂机器人协作开汽水实拍">
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
-<link rel="stylesheet" href="assets/css/soda-series.css?v=1229e">
+<link rel="stylesheet" href="assets/css/soda-series.css?v=rn1230a">
 
 <link rel="stylesheet" href="assets/css/field-notes.css?v=1229k">
 </head>
@@ -37,29 +44,28 @@
     <a class="index-back" href="soda-real.html#series">全部手记 ↗</a>
   </aside>
   <article class="entry-body">
-    <h1>瓶子离开桌面后，坐标跟谁走？</h1>
-    <p class="intro">把实拍停在第 10 秒，瓶子在桌面右边。再过 5 秒，它已经到了两只手之间。右手要找的那个瓶口，左手刚把它挪走了。</p>
-
+<h1>瓶子离开桌面，我把坐标系换到了左手</h1>
+<p class="intro">我把录像停在第 10 秒，瓶子还在桌子右边。接着放 5 秒，它已经被左手带到了两只手中间。右手要找的瓶口，恰好是刚被我挪走的那个点。</p>
 <figure class="watch" id="watch">
 <div class="pair"><a class="frame" href="soda-real.html?t=10&amp;from=1#film" aria-label="回看实拍 00:10，手指包住桌上的瓶身"><img src="assets/soda/10.jpg" width="1280" height="720" alt="手指包住桌上的瓶身"><span class="badge">▶　00:10</span></a><a class="frame" href="soda-real.html?t=15&amp;from=1#film" aria-label="回看实拍 00:15，瓶子被移到双臂之间"><img src="assets/soda/15.jpg" width="1280" height="720" alt="瓶子被移到双臂之间"><span class="badge">▶　00:15</span></a></div>
 <figcaption><span>两帧相隔 5 秒。点图可以从这一刻继续看。</span><a href="soda-real.html?t=10&amp;from=1#film">从 00:10 回看实拍 →</a></figcaption>
 </figure>
-<p>10 月 16 日，最早的任务清单把开汽水分成七段。抓瓶、拿工具、开盖、还工具、取吸管、插吸管，最后收尾。录像里有一步提前做了，开瓶器已经放进了右手。这样左手一拿起瓶子，右手就得知道瓶口去了哪儿。</p>
-<h2>同一张图，我先试着把瓶子套准</h2>
-<p>10 月 17 日存下来的一帧图里，有人握着黄瓶子。我把瓶子的三维模型投回照片，对照它跟真实轮廓重合了多少。这一步叫配准。瓶子被遮住一部分，换一种方法猜它最初的方向，最后就能差很多。</p>
-<p>拿同一张图、同一份深度和同一个瓶子模型，先用点云的主轴估计方向（PCA），再换成按点对几何特征匹配（PPF）。三次都最多保留 24 个候选，后面的精细对齐方法也相同。</p>
+<p>10 月 16 日，我把开汽水拆成七段。真机这条线先让右手拿好开瓶器，好把左手抓瓶和两手配合单独调通。最开始，连左手第一下往哪儿伸都得从一张图里算。</p>
+<h2>我拿一张有人握着瓶子的照片做起点</h2>
+<p>10 月 17 日存的第一帧里，手挡住了黄瓶子的一部分。我把瓶子的三维模型套到画面里，调它的位置和方向，看投回来的轮廓能和瓶子重叠多少。</p>
+<p>同一张彩色图、同一份深度和同一个瓶身模型，我先按点云的长轴猜朝向，记作 PCA。再换成按点对几何特征匹配的 PPF，试了两个采样设置。三次最多都保留 24 个候选，最后的精细对齐保持一致。</p>
 <table id="registration"><caption>同一帧的离线对比</caption><thead><tr><th>初始姿态</th><th>轮廓重合度</th><th>点云误差</th></tr></thead>
 <tbody><tr><td>PCA</td><td>0.632</td><td>4.40 mm</td></tr><tr><td>PPF · 0.12</td><td>0.669</td><td>3.73 mm</td></tr><tr><td>PPF · 0.08</td><td>0.421</td><td>6.60 mm</td></tr></tbody></table>
 <p class="fine">0.12 和 0.08 是 PPF 采样参数。轮廓重合度用交并比（IoU），越大越好。点云误差用均方根误差，越小越好。</p>
-<p>当时给首帧定的轮廓门槛是 0.75。三次里最高只有 0.669，把采样调得更密，反倒跌到了 0.421。还有一次用 0.04，生成候选花了太久，中途停了，表里没给它填零分。</p>
-<p>只凭这一帧，没法断言哪种方法更可靠。10 月 20 日接入的观察步骤会做三次检测再择优。多看两眼能给程序挑选的余地，但这张被手挡住的图，依旧没有通过当时的检查。</p>
-<h2>手指没合到底，算抓住了吗？</h2>
-<p>早先，上位机大约每秒发 20 次手指角度，中间指令到得并不均匀。手里的控制器本来就能根据终点和速度自己走完动作。10 月 26 日改成分两段闭合，每段只发一次终点，确认指令被接收，再看反馈。先让四指弯进来，再合拇指。</p>
-<p>这里有个容易弄反的地方。空手能合到底，握住玻璃瓶却可能合不到那个角度。反过来，所有关节都到了目标角，也可能只握住一把空气。</p>
-<p>调试页让人确认瓶子确实拿稳了，再用实际执行到的手部位姿，算出瓶子相对左手的位置和朝向。一键演示另有自己的确认逻辑。比如 11 月 27 日那次，记录写的是按位置证据确认，握力没有经过验证。</p>
-<h2>把参照物从桌面换成左手</h2>
-<p>桌上那一帧可以告诉我往哪儿伸手。拿起来以后，我关心的是瓶口在掌心的哪个方向、离掌心多远。左手往上抬，瓶口跟着升高。手腕转过一个角度，瓶口也会绕着手腕转。只要瓶子没滑，用左手现在的位置和朝向，就能把瓶口的位置重新算出来。</p>
-<details class="lab-extra"><summary>两次坐标换算，分别用哪一帧？</summary>
+<p>我给首帧定的轮廓门槛是 0.75。最好的这一次只有 0.669。把 PPF 采得更密，反倒降到 0.421。还有一次把参数降到 0.04，生成候选耗时太长，中途停了，没拿到能打分的姿态。</p>
+<p>10 月 20 日，观察步骤改成做三次检测再择优。这样就有不同的候选可以挑。表里被手挡住的这一帧，我仍按没过门槛记。</p>
+<h2>我把“指令收到了”和“手里有瓶子”分开</h2>
+<p>一开始上位机大约每秒发 20 次指关节目标，指令到达的间隔不太均匀。手里的控制器本身就能按终点和速度走完一段。10 月 26 日，我把闭合拆成两次，先四指，后拇指。每段只发一次终点，等设备接收，再查实际反馈。</p>
+<p>空手合到底，读数可以刚好达到目标。手里有一只玻璃瓶，手指倒可能被瓶身挡在半路。光靠指令回执和角度到位，没法区分这两件事。</p>
+<p>在调试页，我先确认瓶子确实拿住了。自动演示另走确认逻辑。比如 11 月 27 日那次，程序按位置证据确认持瓶，日志单独注明了握力没有验证。</p>
+<h2>抬手以后，我换了一个参照物</h2>
+<p>我把确认持瓶那一刻的瓶身和左手位姿一起存下来，先求瓶子在掌心的哪个方向、隔多远。等左手抬起来，再拿它现在的位置和朝向把瓶口换回底座坐标。手腕一转，瓶口就跟着转。</p>
+<details class="lab-extra"><summary>持瓶确认帧和抬升帧的两次坐标换算</summary>
 <p>我把变换写成 T_目标坐标系_来源坐标系。确认持瓶时，手和瓶用同一时刻的位姿，先算出瓶子相对手的位置和朝向。之后追踪手的最新位姿，就能把瓶子再换回底座坐标系。</p>
 <pre class="lab-code"># 确认持瓶的那一刻
 T_hand_bottle = inv(T_base_hand) @ T_base_bottle
@@ -68,15 +74,14 @@ T_hand_bottle = inv(T_base_hand) @ T_base_bottle
 T_base_bottle_now = T_base_hand_now @ T_hand_bottle</pre>
 <p>这是把计算过程简写成的两行矩阵乘法。瓶子在手里一打滑，第一行存下来的关系就变了。</p>
 </details>
-<p>夹偏一点，或是抬起时瓶子在指间转了，估出来的瓶口就会跟着偏。所以到开盖前，还得再看一眼。10 月 29 日那张图里，光是找同一个瓶盖，程序就给出了两个相差 15 厘米的位置。</p>
-    <details class="reference"><summary>这篇核对了哪些记录？</summary><p>10 月 17 日的单帧配准报告及三份拟合结果，10 月 20 日观察步骤、10 月 26 日闭手控制的改动。手和瓶的相对位置依据抓瓶调试说明，自动确认的例子来自 11 月 27 日 16:52 的运行日志。实拍画面和单帧测试取自不同场景。</p></details>
-
-    <div class="endlinks">
+<p>这条换算有个前提，瓶子在手里没滑。抓偏一点、抬起来以后在掌心转一点，算出来的瓶口都会偏。我给开盖前又留了一次观察。10 月 29 日，那一步一下给了我两个相差 15 厘米的位置。</p>
+<details class="reference"><summary>我用到的调试记录</summary><p>10 月 17 日的单帧配准报告及三份拟合结果，10 月 20 日观察步骤、10 月 26 日闭手控制的改动。手和瓶的相对位置依据抓瓶调试说明，自动确认的例子来自 11 月 27 日 16:52 的运行日志。实拍画面和单帧测试取自不同场景。</p></details>
+<div class="endlinks">
       <a href="soda-real.html" rel="prev"><small>← 实拍录像</small><b>从头看 67 秒实拍</b></a>
-      <a href="soda-vision.html" rel="next"><small>下一篇 →</small><b>同一个瓶盖，两个位置差了 15 厘米</b></a>
+      <a href="soda-vision.html" rel="next"><small>下一篇 →</small><b>同一个瓶盖，两次定位差了 15 厘米</b></a>
     </div>
-    <div class="back"><a href="soda-real.html#series">返回系列目录</a><a href="#top">回到篇首 ↑</a></div>
-  </article>
+<div class="back"><a href="soda-real.html#series">返回系列目录</a><a href="#top">回到篇首 ↑</a></div>
+</article>
 </div>
 </main>
 <script src="assets/js/soda-reading.js?v=1229a" defer></script>

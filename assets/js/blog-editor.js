@@ -1,5 +1,5 @@
-import { BLOG_POSTS } from "./blog-data.js?v=ppo1230d";
-import { BLOG_STORAGE_KEY, loadLocalPosts, mergePosts, saveLocalPosts } from "./blog-store.js";
+import { BLOG_POSTS } from "./blog-data.js?v=rn1230a";
+import { BLOG_STORAGE_KEY, loadLocalPosts, mergePosts, saveLocalPosts } from "./blog-store.js?v=rn1230a";
 
 const form = document.querySelector("#blog-editor-form");
 const fields = Object.fromEntries(["slug", "title", "date", "category", "theme", "cover", "summary", "tags", "content"].map((id) => [id, document.querySelector(`#post-${id}`)]));

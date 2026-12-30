@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9faf7">
+  <title>灵巧手 Sim2Real 01 · 从一张手指照片对齐 URDF · 余旺</title>
+  <meta name="description" content="几根手指一并拢，点云就容易配错。我把相机换几个角度，沿关节轴去找能同时对上这几张照片的姿态。">
+  <link rel="canonical" href="https://2wangyu.github.io/hand-01-calibration.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="灵巧手 Sim2Real 01 · 从一张手指照片对齐 URDF">
+  <meta property="og:description" content="几根手指一并拢，点云就容易配错。我把相机换几个角度，沿关节轴去找能同时对上这几张照片的姿态。">
+  <meta property="og:url" content="https://2wangyu.github.io/hand-01-calibration.html">
+  <meta property="og:image" content="https://2wangyu.github.io/assets/p2/follow.jpg">
+  <meta property="og:image:alt" content="P2 左手、电脑上的手模型与操作者的手同框">
+  <link rel="prev" href="hand-sim2real.html">
+  <link rel="next" href="hand-02-curves.html">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
+  <link rel="stylesheet" href="assets/css/field-notes.css?v=rn1230a">
+  <link rel="stylesheet" href="assets/css/hand-notes.css?v=rn1230a">
+  <link rel="stylesheet" href="assets/css/research.css?v=rn1230a">
+
+</head>
+<body id="top" class="edition hand-story">
+<a class="skip" href="#article">跳到正文</a>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
+  <nav aria-label="主要导航"><a href="index.html#work">项目</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
+  <a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a>
+</div></header>
+<nav class="chapters rn-chapters" aria-label="系列导航"><a href="hand-sim2real.html#series">目录</a><a aria-label="第 1 篇 从一张手指照片对齐 URDF" href="hand-01-calibration.html" aria-current="page">对齐</a><a aria-label="第 2 篇 同样的 30°，拇指弯出了两种手型" href="hand-02-curves.html">曲线</a><a aria-label="第 3 篇 接上 P2 左手，复查捏合时的缝隙" href="hand-03-follow.html">跟随</a></nav>
+<main class="rn-shell " id="article">
+
+<header class="rn-opening">
+  <div class="rn-caption">
+    <div class="rn-label"><a href="hand-sim2real.html#series">灵巧手 Sim2Real</a><span>/</span>01 / 03</div>
+    <h1>从一张手指照片对齐 URDF</h1>
+    <p>一开始，我把灵巧手拆成一节一节去做点云匹配。单指伸直还能看出个大概，几根手指一合起来，程序就可能把一节中指配到食指上。我最后把问题缩小到模型里已经给出的那根转轴。</p>
+    <div class="rn-by"><a href="blog.html">余旺</a>　·　<time datetime="2026-12-14">2026.12.14</time></div>
+  </div>
+
+</header>
+
+<article class="rn-copy">
+
+<h2 id="first">把手看成一串能转动的零件</h2>
+<p>我最早想做的事很具体。在 MuJoCo 里调好一只手的抓取姿态，再让 CR6 上的灵巧手照着摆一遍。模型文件叫 URDF，里面记着手掌和每一节手指的连接位置、转轴、关节范围。手指外壳长什么样，另外用 STL 网格描述。</p>
+<p>先只看一根手指。仿真里我能分别给两节指骨设角度，真机却可能用一个通道带动两节。要把仿真接到这只手上，我得先做一次反方向的工作。让真手停在一个姿势，把当时的通道读数和模型里对应的几个角度记在同一行。</p>
+<h2 id="ppf">指节大致对上了，朝向却不对</h2>
+<p>我最早试的是 PPF 点对特征配准。把一节手指的 STL 表面采成点云，拿去和真实手指的点云匹配。先求每节手指的位置和朝向，再用相邻两节的相对姿态估出关节角。</p>
+<p>只有一根手指伸直时，位置大概能找到，旋转还是有偏差。等几根手指并到一起，连指节都可能配错。</p><div class="scroll words"><table><thead><tr><th scope="col">测试场景</th><th scope="col">观察到的结果</th></tr></thead><tbody><tr><td>单根手指伸直</td><td>能匹配到大致位置，但估计的旋转角度有偏差。</td></tr><tr><td>多根手指并拢</td><td>形状相似的指节之间出现误匹配。</td></tr><tr><td>手指大角度弯曲</td><td>指节相互遮挡，可用于匹配的有效点对减少。</td></tr></tbody></table></div><p>最麻烦的是第二种。把中指那一节认成了食指，后面的角度算得再细，调的也是另一根手指。</p><details class="lab-extra"><summary>我对相似指节误匹配的判断</summary><p>PPF 描述一对表面点，只用一个距离和三个夹角。距离取两点间距，角度取两条法向的夹角，以及它们各自与点对连线的夹角。算法在模型里查找与场景点对特征相近的点对，再对候选位姿投票。</p>
+<p>比如把一段指节近似成圆柱，只看得到侧面时，绕长轴转一点，点对特征可能几乎没变。换成旁边一根形状相近的手指，也可能找到一批相似点对。前者难分朝向，后者难分指节。</p>
+<p>手指弯起来，关节边缘又容易被挡住。如果剩下的恰好都是平滑的侧面，这两种情况就更难区分。这是我根据几何形状做的推测。要验证它，可以让手停在原位，换个能看清关节边缘的视角再配一次。</p>
+
+</details>
+<h2 id="urdf">用模型里已经知道的那根轴</h2>
+<p>把整只手合成一个刚体也不行。我在手掌和食指尖各想象一个记号。只转手腕，两点的距离不变，握一下拳就变了。用一个刚体变换没法同时描述这两个动作。</p>
+<p>回到 URDF，父指节的位置确定以后，下一节装在哪里、绕哪根轴转，模型里都写了。原来要给这一节单独估三个方向的位置和三个方向的旋转，现在对于一个单轴关节，我只需要找到沿这根轴转了多少。</p>
+<h2 id="fit">让一组关节角同时对上几张照片</h2>
+<p>我把估角放到标定阶段。零位和满行程先拍，中间再加几档。每换一个手型就存一组通道读数。同一个手型换几个角度拍，换机位的时候手不动。</p>
+<p>我在照片上标出指节特征点，先给模型一组角度，沿关节链算出这些点的位置，再投回照片。比如一个点横着差 3 个像素、竖着差 4 个像素，图上就差 5 个像素。这个例子讲的是图像误差，单位还在像素上。</p>
+<p>侧面贴得很准，换成斜前方可能还偏着。我把几个视角的误差放在一起，让同一组关节角去适应所有视角。求解时给关节设范围，从几组初值出发，用 TRF 调整相机参数和角度，用 Soft L1 降低个别标偏的点对结果的影响。</p>
+<p>对指时，我还会用 KD-Tree 找两片指尖网格上最近的采样点。两个点很近，能帮我发现明显的缝隙。贴到一起的是指腹还是指侧，还得回头看照片。</p>
+<h2 id="samples">三组拍下来的姿态</h2>
+<div class="rn-table"><table><caption>P3 右手 · 从实拍拟合记录取出的拇指角度，单位为度</caption><thead><tr><th scope="col">姿态</th><th scope="col">侧摆 J1</th><th scope="col">屈曲 J3</th><th scope="col">掌指 MCP</th><th scope="col">指间 IP</th></tr></thead><tbody>
+<tr><th scope="row">拇食对指</th><td>69</td><td>43</td><td>4.70</td><td>−43.40</td></tr>
+<tr><th scope="row">拇中对指</th><td>89</td><td>50</td><td>6.00</td><td>−38.20</td></tr>
+<tr><th scope="row">三指配合</th><td>79</td><td>30</td><td>1.40</td><td>−27.30</td></tr>
+</tbody></table></div>
+<p>左边两列是硬件通道，右边两列是沿模型转轴算出的角度，末节的负号沿用了右手模型的方向。最后一行里，屈曲读数给到 30°，靠近手掌的关节只弯了 1.40°。我接着试了一次，把侧摆放回 7°，再查同样的屈曲读数。</p>
+<aside class="rn-note"><strong>本篇记录</strong><p>P3 实拍拟合样本的三个姿态、标定流程记录与关节模型。角度来自拟合，没有把投影误差换算成真机精度。PPF 原理参照 Drost 等人的 Model Globally, Match Locally。</p></aside><nav class="rn-pager" aria-label="系列篇目">
+  <a href="hand-sim2real.html" rel="prev"><span>← 从头看</span>系列目录</a>
+  <a href="hand-02-curves.html" rel="next"><span>下一篇 →</span>同样的 30°，拇指弯出了两种手型</a>
+</nav><a class="rn-home" href="hand-sim2real.html#part-01">第 01 篇 · 回到系列目录</a>
+</article>
+
+</main>
+<footer class="wrap rn-footer"><a href="blog.html">← 全部文章</a><a href="#top">回到开头 ↑</a></footer>
+<script defer src="assets/js/reading.js?v=rn1230a"></script>
+</body>
+</html>

@@ -28,7 +28,7 @@ export function mergePosts(builtInPosts, localPosts) {
 
 function searchableText(post) {
   const body = (post.content ?? []).flatMap((section) => [section.heading, ...(section.paragraphs ?? [])]);
-  return [post.date, post.title, post.category, post.summary, ...(post.tags ?? []), ...body].join(" ").toLocaleLowerCase();
+  return [post.date, post.title, post.category, post.theme, post.summary, ...(post.tags ?? []), ...(post.searchTerms ?? []), ...body].join(" ").toLocaleLowerCase();
 }
 
 export function searchPosts(posts, query) {

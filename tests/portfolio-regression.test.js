@@ -45,7 +45,7 @@ test("each of 40 formal episodes has its own preview and matching clip", () => {
   }
 });
 test("both camera views exist at each selected observation",async()=>{
-  const stages = [...pages.get("libero.html").matchAll(/data-step="(\d+)"/g)];
+  const stages = [...pages.get("libero-video.html").matchAll(/data-step="(\d+)"/g)];
   assert.equal(stages.length,5);
   for(const [,id] of stages) for(const cam of ["agentview","robot0_eye_in_hand"]) {
     assert.ok((await stat(new URL("assets/libero/frames/moka-"+cam+"-"+id+".png",base))).size>1000);

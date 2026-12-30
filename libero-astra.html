@@ -1,14 +1,102 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Astra 的 365 个回合，谁在控制机械臂？ · 余旺</title><link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a"><link rel="stylesheet" href="assets/css/journal.css?v=1214f"><link rel="stylesheet" href="libero-notes.css?v=1229h"><link rel="icon" href="favicon.svg"></head><body class="paper">
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9faf7">
+  <title>LIBERO 03 · 我把 24 道错题交给 Astra · 余旺</title>
+  <meta name="description" content="有的动作由 TurboVLA 接管，有的沿用以前的轨迹。365 回合里的首次、重试和换初态各算一笔。">
+  <link rel="canonical" href="https://2wangyu.github.io/libero-astra.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="LIBERO 03 · 我把 24 道错题交给 Astra">
+  <meta property="og:description" content="有的动作由 TurboVLA 接管，有的沿用以前的轨迹。365 回合里的首次、重试和换初态各算一笔。">
+  <meta property="og:url" content="https://2wangyu.github.io/libero-astra.html">
+  <meta property="og:image" content="https://2wangyu.github.io/assets/libero/steps/bowl-319-scene.png">
+  <meta property="og:image:alt" content="LIBERO 仿真中夹爪提起黑碗">
+  <link rel="prev" href="libero-retry.html">
+  <link rel="next" href="libero-video.html">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
+  <link rel="stylesheet" href="libero-notes.css?v=rn1230a">
+  <link rel="stylesheet" href="assets/css/field-notes.css?v=rn1230a">
+  <link rel="stylesheet" href="assets/css/research.css?v=rn1230a">
+
+</head>
+<body id="top" class="edition paper rn-lib">
+<a class="skip" href="#article">跳到正文</a>
 <header class="bar"><div class="wrap">
-<a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
-<nav aria-label="主要导航"><a href="index.html#work">项目</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
-<a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a></div></header><nav class="chapters" aria-label="实验专题"><span>LIBERO</span><a href="libero.html">复盘</a><a href="libero-sol.html">首测</a><a href="libero-retry.html">补跑</a><a aria-current="page" href="libero-astra.html">Astra</a><a href="libero-video.html">录像</a></nav><main>
-<small>余旺　/　LIBERO　·　03　控制来源</small><h1>Astra 的 365 个回合，谁在控制机械臂？</h1>
-<p class="intro">第 23 题借了第 22 题关抽屉的动作，第 42 题直接重放了同一题的整段轨迹。看到这里，我把 24 个成功回合逐一拆开，先查动作是谁发的。</p><h2>原始任务要求</h2><blockquote>你需要在mastery_skill中，调用benchmark接口。自主跑这些任务的评测。你需要准确识别，自主规划，有效避开障碍物，以完成任务。运行过程中，保存视频。</blockquote><p>使用 GPT-6.2 Astra light，报告记录耗时 26 分 31 秒。首轮从 seed 7、官方初态 0 开始，依据相机画面选点，再用深度换算三维坐标。首轮通过的只有 libero_90-26 和 libero_90-43。任务取自 Sol 的失败集，不适合拿来给两个模型排名。</p>
-<h2>同一批记录，四个分母怎么读</h2>
-<dl><dt>2 / 24 · 8.33%</dt><dd>每项只取第一次官方结果。</dd><dt>24 / 365 · 6.58%</dt><dd>全部有效尝试，失败的重试也算一次。</dd><dt>23 / 24 · 95.83%</dt><dd>仍用原来的摆法，累计有多少项至少完成一次。</dd><dt>24 / 24 · 100%</dt><dd>计入换初态后的结果。第 85 题在初态 0 遇到仿真数值不稳定，初态 2 通过。</dd></dl>
-<h2>什么情况下重新看图</h2><p>接入已有的 TurboVLA 后，策略读取场景相机、腕部相机与机器人状态，连续输出动作。libero_spatial-9 默认每执行 12 步重新看一次，失败。改成 4 步后成功。相同调整用到多道 LIBERO-90 任务时仍然失败。</p>
-<p>我把这段记录整理成了三个排查问题。夹爪合上，物体还在桌上？对照指间距、抓取高度和接近方向。已经提起来又滑落？回看夹持位置和抬升速度。东西送到了还没过？检查格口方向、放置高度和抽屉状态。有些回合同时改了几项，没办法单独算出哪一项贡献最大。</p>
-<h2>24 个成功回合由谁控制</h2><section><div><b>9 项</b>TurboVLA 直接执行</div><div><b>1 项</b>部分复用其动作</div><div><b>14 项</b>定位、程序或历史序列</div></section>
-<p>第 23 题复用第 22 题的关屉动作，再重新定位上屉把手。第 42 和 75 题直接重放同任务已有的完整成功序列。后两项包含在 14 项之内。下面每个编号都能跳到同一任务的 Sol 记录。</p><h3>TurboVLA 直接控制</h3><div class="row"><a href="libero-retry.html#libero_spatial-4">libero_spatial-4　上屉黑碗放到盘上 ↗</a></div><div class="row"><a href="libero-retry.html#libero_spatial-9">libero_spatial-9　柜顶黑碗放到盘上 ↗</a></div><div class="row"><a href="libero-retry.html#libero_object-0">libero_object-0　字母汤罐入篮 ↗</a></div><div class="row"><a href="libero-retry.html#libero_goal-3">libero_goal-3　开上屉放碗 ↗</a></div><div class="row"><a href="libero-retry.html#libero_goal-5">libero_goal-5　推盘到炉前 ↗</a></div><div class="row"><a href="libero-retry.html#libero_10-3">libero_10-3　黑碗入底屉并关屉 ↗</a></div><div class="row"><a href="libero-retry.html#libero_10-9">libero_10-9　黄白杯入微波炉并关门 ↗</a></div><div class="row"><a href="libero-retry.html#libero_90-22">libero_90-22　关底屉 ↗</a></div><div class="row"><a href="libero-retry.html#libero_90-72">libero_90-72　白杯放到盘上 ↗</a></div><h3>部分复用</h3><div class="row"><a href="libero-retry.html#libero_90-23">libero_90-23　关底屉再开上屉 ↗</a></div><h3>重放完整成功动作</h3><div class="row"><a href="libero-retry.html#libero_90-42">libero_90-42　平底锅放到搁板下 ↗</a></div><div class="row"><a href="libero-retry.html#libero_90-75">libero_90-75　书放进右格 ↗</a></div><h3>其余任务，原文未逐一细分控制来源</h3><div class="row"><a href="libero-retry.html#libero_90-5">libero_90-5　布丁盒入上屉并关屉 ↗</a></div><div class="row"><a href="libero-retry.html#libero_90-8">libero_90-8　拉开上屉放碗 ↗</a></div><div class="row"><a href="libero-retry.html#libero_90-16">libero_90-16　把前碗叠到中间碗上 ↗</a></div><div class="row"><a href="libero-retry.html#libero_90-26">libero_90-26　酒瓶入底屉 ↗</a></div><div class="row"><a href="libero-retry.html#libero_90-27">libero_90-27　酒瓶放上酒架 ↗</a></div><div class="row"><a href="libero-retry.html#libero_90-32">libero_90-32　番茄酱入上屉 ↗</a></div><div class="row"><a href="libero-retry.html#libero_90-40">libero_90-40　平底锅放上柜内搁板 ↗</a></div><div class="row"><a href="libero-retry.html#libero_90-43">libero_90-43　白碗放到柜顶 ↗</a></div><div class="row"><a href="libero-retry.html#libero_90-73">libero_90-73　书放进前格 ↗</a></div><div class="row"><a href="libero-retry.html#libero_90-81">libero_90-81　书放进前格 ↗</a></div><div class="row"><a href="libero-retry.html#libero_90-85">libero_90-85　白杯放到收纳盒右侧 ↗</a></div><div class="row"><a href="libero-retry.html#libero_90-89">libero_90-89　右侧的书送到搁板下 ↗</a></div>
-<footer>资料依据　飞书《GPT6.2 astra libero补充实验》实验设置、实验结果与操作说明，本地同名 PDF 第 2–4 页。<br><a href="libero.html">实验总览</a>　<a href="blog.html">所有文章</a>　<a href="#">回到顶部 ↑</a></footer></main><script src="libero-notes.js?v=1229h"></script></body></html>
+  <a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
+  <nav aria-label="主要导航"><a href="index.html#work">项目</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
+  <a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a>
+</div></header>
+<nav class="chapters rn-chapters" aria-label="系列导航"><a href="libero.html#series">目录</a><a aria-label="第 1 篇 我给 GPT 接上相机和夹爪" href="libero-sol.html">首测</a><a aria-label="第 2 篇 黑碗进了抽屉，手还得出来" href="libero-retry.html">补跑</a><a aria-label="第 3 篇 把同一批任务交给 Astra" href="libero-astra.html" aria-current="page">Astra</a><a aria-label="第 4 篇 给 40 段录像再打一次分" href="libero-video.html">审查</a><a aria-label="第 5 篇 让 GPT 自己选短动作和抓放技能" href="libero-tools.html">对照</a><a aria-label="第 6 篇 把放置技能单独拿出来测" href="libero-place.html">放置</a></nav>
+<main class="rn-shell " id="article">
+
+<header class="rn-opening">
+  <div class="rn-caption">
+    <div class="rn-label"><a href="libero.html#series">GPT 操作机械臂</a><span>/</span>LIBERO　03 / 06</div>
+    <h1>我把 24 道错题交给 Astra</h1>
+    <p>我给 Astra 的要求里写了自主规划和保存录像。复盘时，我发现 LIBERO-90 的第 23 号任务用上了第 22 号任务的一段动作。我又翻了一遍记录，给能查清的回合补上了动作来源。</p>
+    <div class="rn-by"><a href="blog.html">余旺</a>　·　<time datetime="2026-12-13">2026.12.13</time></div>
+  </div>
+
+</header>
+
+<article class="rn-copy">
+
+<h2 id="first">先从同一个官方初态开始</h2>
+<p>我挑了 Sol 首轮没过的 24 项，让 GPT-6.2 Astra light 也从 seed 7、官方初态 0 开始。第一遍根据图像选点，深度用来把像素换成空间位置。一次过的是 <code>libero_90-26</code> 和 <code>libero_90-43</code>，一项把酒瓶放进底屉，一项把白碗放到柜顶。</p><details><summary>当时交给 Astra 的任务原文</summary><blockquote>你需要在mastery_skill中，调用benchmark接口。自主跑这些任务的评测。你需要准确识别，自主规划，有效避开障碍物，以完成任务。运行过程中，保存视频。</blockquote></details>
+<h2 id="feedback">把重新看图的间隔从 12 步缩到 4 步</h2>
+<p>后面的尝试里，Astra 调了机器上已有的 TurboVLA。这套策略拿到固定相机、腕部相机和机器人状态，能自己连续给出一段动作。Astra 还可以调整这一段走多长。</p>
+<p>柜顶黑碗放到盘子上的 <code>libero_spatial-9</code>，默认走 12 步再更新一次画面，没过。改成 4 步再看，通过了。我再去翻 LIBERO-90 的记录，同样的改法用到好几题，还是失败。</p>
+<p>夹爪合上后物体还留在桌面，我会先查下探高度和指间距。提起来又掉了，才去看夹持位置和抬升。已经送到格口的，就把注意力放在朝向和放下的高度。多看几次图，解决不了所有这些偏差。</p>
+<h2 id="counts">24 个任务，365 次尝试</h2>
+<p>补充报告把这轮耗时记为 26 分 31 秒。我按任务和回合分开算，才发现同一批运行能写出四个不同的比例。</p><div class="rn-table"><table><caption>Astra · 同一批任务的四种统计</caption><thead><tr><th scope="col">统计范围</th><th scope="col">通过数</th><th scope="col">统计方法</th></tr></thead><tbody>
+<tr><th scope="row">只看第一回</th><td>2/24</td><td>每题取首次结果。</td></tr>
+<tr><th scope="row">所有回合</th><td>24/365</td><td>每一次重新开始都进分母。</td></tr>
+<tr><th scope="row">固定原初态</th><td>23/24</td><td>初态 0 上每项至少成功一次。</td></tr>
+<tr><th scope="row">计入换初态</th><td>24/24</td><td><code>libero_90-85</code> 换到官方初态 2 才通过。</td></tr>
+</tbody></table></div>
+<p>多出来的一项又是收纳盒旁的白杯。Sol 改了积分步长，Astra 改了初态。要复查原来那种摆法，我就保留 23/24。要看这份题单最后有没有做完，才把换过初态的那一回算上。</p>
+<h2 id="control">逐项分清最后一回的动作来源</h2>
+<p>在 <code>libero_90-23</code> 里，机械臂得先关底屉再开上屉。Astra 沿用了 <code>libero_90-22</code> 的关屉动作，然后重新定位上屉把手。<code>libero_90-42</code> 和 <code>libero_90-75</code> 都有同任务的成功动作序列，这次直接从头重放了一遍。</p>
+<p>24 个成功回合里，可以定位到 9 项由 TurboVLA 直接控制，1 项部分复用，2 项重放完整序列。其余 12 项没有逐一拆清来源。拿这份成绩跟 Sol 的 130 题首测排名，题目和动作来源都对不上。下面点题号能看同一道题在 Sol 补跑时的调整。也可以<a href="libero.html#paired">按任务核对三份记录</a>。</p><h3>TurboVLA 直接控制</h3>
+<div class="row"><a href="libero-retry.html#libero_spatial-4">libero_spatial-4　上屉黑碗放到盘上 ↗</a></div>
+<div class="row"><a href="libero-retry.html#libero_spatial-9">libero_spatial-9　柜顶黑碗放到盘上 ↗</a></div>
+<div class="row"><a href="libero-retry.html#libero_object-0">libero_object-0　字母汤罐入篮 ↗</a></div>
+<div class="row"><a href="libero-retry.html#libero_goal-3">libero_goal-3　开上屉放碗 ↗</a></div>
+<div class="row"><a href="libero-retry.html#libero_goal-5">libero_goal-5　推盘到炉前 ↗</a></div>
+<div class="row"><a href="libero-retry.html#libero_10-3">libero_10-3　黑碗入底屉并关屉 ↗</a></div>
+<div class="row"><a href="libero-retry.html#libero_10-9">libero_10-9　黄白杯入微波炉并关门 ↗</a></div>
+<div class="row"><a href="libero-retry.html#libero_90-22">libero_90-22　关底屉 ↗</a></div>
+<div class="row"><a href="libero-retry.html#libero_90-72">libero_90-72　白杯放到盘上 ↗</a></div>
+<h3>部分复用</h3>
+<div class="row"><a href="libero-retry.html#libero_90-23">libero_90-23　关底屉再开上屉 ↗</a></div>
+<h3>重放完整成功动作</h3>
+<div class="row"><a href="libero-retry.html#libero_90-42">libero_90-42　平底锅放到搁板下 ↗</a></div>
+<div class="row"><a href="libero-retry.html#libero_90-75">libero_90-75　书放进右格 ↗</a></div>
+<h3>其余任务，原文未逐一细分控制来源</h3>
+<div class="row"><a href="libero-retry.html#libero_90-5">libero_90-5　布丁盒入上屉并关屉 ↗</a></div>
+<div class="row"><a href="libero-retry.html#libero_90-8">libero_90-8　拉开上屉放碗 ↗</a></div>
+<div class="row"><a href="libero-retry.html#libero_90-16">libero_90-16　把前碗叠到中间碗上 ↗</a></div>
+<div class="row"><a href="libero-retry.html#libero_90-26">libero_90-26　酒瓶入底屉 ↗</a></div>
+<div class="row"><a href="libero-retry.html#libero_90-27">libero_90-27　酒瓶放上酒架 ↗</a></div>
+<div class="row"><a href="libero-retry.html#libero_90-32">libero_90-32　番茄酱入上屉 ↗</a></div>
+<div class="row"><a href="libero-retry.html#libero_90-40">libero_90-40　平底锅放上柜内搁板 ↗</a></div>
+<div class="row"><a href="libero-retry.html#libero_90-43">libero_90-43　白碗放到柜顶 ↗</a></div>
+<div class="row"><a href="libero-retry.html#libero_90-73">libero_90-73　书放进前格 ↗</a></div>
+<div class="row"><a href="libero-retry.html#libero_90-81">libero_90-81　书放进前格 ↗</a></div>
+<div class="row"><a href="libero-retry.html#libero_90-85">libero_90-85　白杯放到收纳盒右侧 ↗</a></div>
+<div class="row"><a href="libero-retry.html#libero_90-89">libero_90-89　右侧的书送到搁板下 ↗</a></div>
+<aside class="rn-note"><strong>本篇记录</strong><p>Astra 补充实验第 2 至 4 页与 24 项首末判定表。保留换初态、策略接管、复用轨迹等条件。</p></aside><nav class="rn-pager" aria-label="系列篇目">
+  <a href="libero-retry.html" rel="prev"><span>← 上一篇</span>黑碗进了抽屉，手还得出来</a>
+  <a href="libero-video.html" rel="next"><span>下一篇 →</span>给 40 段录像再打一次分</a>
+</nav><a class="rn-home" href="libero.html#part-03">第 03 篇 · 回到系列目录</a>
+</article>
+
+</main>
+<footer class="wrap rn-footer"><a href="blog.html">← 全部文章</a><a href="#top">回到开头 ↑</a></footer>
+<script defer src="assets/js/reading.js?v=rn1230a"></script>
+<script defer src="libero-notes.js?v=rn1230a"></script>
+</body>
+</html>

@@ -1,16 +1,4 @@
-/* Teaching notes share the site's masthead, with their own single-column text flow. */
-html {scroll-padding-top:88px;scroll-behavior:auto}
-.paper main {width:min(800px,90%);margin:auto;padding:clamp(30px,4vw,56px) 0 60px;font-size:17px;line-height:1.9}
-main a,main small {color:var(--pine);font-weight:600}
-main a:hover {text-decoration:underline;text-underline-offset:4px}
-main small {font-size:14px;letter-spacing:.035em;display:block}
-main h1 {font-size:clamp(28px,3.8vw,42px);line-height:1.35;letter-spacing:-.025em;margin:17px 0 22px;text-wrap:pretty}
-main h1 span {display:block;font-size:.62em;margin-top:7px;color:var(--pine);letter-spacing:normal}
-main p {margin:15px 0;overflow-wrap:anywhere}
-#contents,.lesson-footer {display:flex;align-items:center;flex-wrap:wrap;gap:6px 20px;font-size:14px}
-#contents {border-block:1px solid var(--line);padding:8px 0;margin-bottom:22px}
-#contents a,.lesson-footer a {padding:6px 0;border:0}
-#demo {margin:24px 0 32px}
+/* Film controls for the four recorded views of the teaching project. */
 .screen {position:relative}
 .screen video {display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:calc(100svh - 168px);object-fit:contain;background:#142827;border-radius:14px}
 #film-status:not(:empty) {position:absolute;top:10px;left:10px;max-width:calc(100% - 20px);padding:6px 10px;border-radius:7px;background:#0d302cee;color:#fff;font-size:14px;line-height:1.45;pointer-events:none}
@@ -22,24 +10,13 @@ main p {margin:15px 0;overflow-wrap:anywhere}
 .cues button:hover {border-color:var(--pine)}
 .cues button[aria-pressed="true"] {background:var(--pine);border-color:var(--pine);color:white}
 .cues button[aria-pressed="true"] time {color:inherit}
-.paper main>section.lesson {display:block;padding:28px 0 32px;border-top:1px solid var(--line);margin:0}
-main .lesson h2 {font-size:clamp(21px,3vw,27px);line-height:1.45;margin:8px 0 14px;letter-spacing:-.02em;text-wrap:pretty}
-.lesson small,.lesson a {font-size:14px}
-main aside {padding:20px 24px;background:#e8f3ec;border-radius:14px;margin-bottom:28px}
-.lesson-footer {justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+
 @media(max-width:680px) {
-  html {scroll-padding-top:72px}
-  .paper main {font-size:16px}
-  #contents {display:grid;grid-template-columns:repeat(3,1fr);gap:3px 8px;text-align:center}
-  #contents a {padding:8px 0}
-  #contents a:nth-child(-n+3) {border-bottom:1px solid var(--line)}
   .cues {grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0}
   .screen video {max-height:calc(100svh - 188px)}
-  main aside {padding:16px}
-  .lesson-footer {gap:8px 14px}
 }
 @media(max-width:360px) {
-  .cues button,.cues time,#contents a {font-size:12px}
+  .cues button,.cues time {font-size:12px}
 }
 /* Every chapter shows the frame at its start, even before the first seek has loaded. */
 .cues button{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;padding:0 0 8px;overflow:hidden;background:white}
@@ -53,7 +30,5 @@ main aside {padding:20px 24px;background:#e8f3ec;border-radius:14px;margin-botto
 @media(min-width:681px) and (min-height:561px) {
   .screen video {max-height:calc(100svh - 267px)}
 }
-@media print {
-  body.paper main>section.lesson {display:block!important}
-  #contents,.lesson-footer,.cues {display:none}
-}
+
+@media print { .cues {display:none} }

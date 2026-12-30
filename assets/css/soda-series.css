@@ -326,3 +326,16 @@ html {scroll-padding-top:90px;scroll-behavior:auto}
   .side,.endlinks,.back,.chapters,.toc-jump,.return-read,.badge {display:none}
   .story figure,.proof,.episode,.story table,.direction,.outcomes {break-inside:avoid}
 }
+
+/* The seven steps are the task plan. The film covers one portion of it. */
+.soda-overview { max-width:790px; margin:40px 0 0 }
+.soda-overview h2 { margin-bottom:14px; font-size:clamp(22px,2.3vw,28px) }
+.soda-overview p { margin-top:12px; text-wrap:pretty }
+.hub .cover-head h1 span { color:var(--pine) }
+@media(max-width:392px) { .story.hub .cover-head h1 span { display:block } }
+.story .entry-body h1,.story .cover-head h1 { text-wrap:balance }
+.story .entry-body p,.story .lead-in { text-wrap:pretty }
+@media(max-width:680px) {
+  .soda-overview { margin-top:28px }
+  .soda-overview p { font-size:16px; line-height:1.9 }
+}

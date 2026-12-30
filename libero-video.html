@@ -1,16 +1,82 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>40 段回放，核对任务与过程 · 余旺</title><link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a"><link rel="stylesheet" href="assets/css/journal.css?v=1214f"><link rel="stylesheet" href="libero-notes.css?v=1229h"><link rel="icon" href="favicon.svg"></head><body class="paper gallery">
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9faf7">
+  <title>LIBERO 04 · 我给 40 段录像打了两次分 · 余旺</title>
+  <meta name="description" content="从接触记录查到撤手那一帧。我把官方判定和过程审查并排放在每个回合旁边。">
+  <link rel="canonical" href="https://2wangyu.github.io/libero-video.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="LIBERO 04 · 我给 40 段录像打了两次分">
+  <meta property="og:description" content="从接触记录查到撤手那一帧。我把官方判定和过程审查并排放在每个回合旁边。">
+  <meta property="og:url" content="https://2wangyu.github.io/libero-video.html">
+  <meta property="og:image" content="https://2wangyu.github.io/assets/libero/frames/moka-agentview-299.png">
+  <meta property="og:image:alt" content="摩卡壶留在炉面上，夹爪已经撤离">
+  <link rel="prev" href="libero-astra.html">
+  <link rel="next" href="libero-tools.html">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
+  <link rel="stylesheet" href="libero-notes.css?v=rn1230a">
+  <link rel="stylesheet" href="assets/css/field-notes.css?v=rn1230a">
+  <link rel="stylesheet" href="assets/css/research.css?v=rn1230a">
+
+</head>
+<body id="top" class="edition paper rn-lib gallery">
+<a class="skip" href="#article">跳到正文</a>
 <header class="bar"><div class="wrap">
-<a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
-<nav aria-label="主要导航"><a href="index.html#work">项目</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
-<a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a></div></header><nav class="chapters" aria-label="实验专题"><span>LIBERO</span><a href="libero.html">复盘</a><a href="libero-sol.html">首测</a><a href="libero-retry.html">补跑</a><a href="libero-astra.html">Astra</a><a aria-current="page" href="libero-video.html">录像</a></nav><main>
-<small>余旺　/　LIBERO　·　04　5090 正式留出</small><h1>40 段回放，核对任务与过程</h1>
-<p class="intro">40 道题各录一局，固定版本，种子和初态编号均为 0。先看摩卡壶离手，再看下面第 2 个案例中的夹爪停在哪里。那 11 局只通过了官方评分，有的碰到了旁边的物体，有的来不及确认放稳。录像按仿真帧播放，实际耗时还包含读图、决策与工具交互。</p>
-<div class="case-links results" role="group" aria-label="按判定查看典型录像">
+  <a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
+  <nav aria-label="主要导航"><a href="index.html#work">项目</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
+  <a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a>
+</div></header>
+<nav class="chapters rn-chapters" aria-label="系列导航"><a href="libero.html#series">目录</a><a aria-label="第 1 篇 我给 GPT 接上相机和夹爪" href="libero-sol.html">首测</a><a aria-label="第 2 篇 黑碗进了抽屉，手还得出来" href="libero-retry.html">补跑</a><a aria-label="第 3 篇 把同一批任务交给 Astra" href="libero-astra.html">Astra</a><a aria-label="第 4 篇 给 40 段录像再打一次分" href="libero-video.html" aria-current="page">审查</a><a aria-label="第 5 篇 让 GPT 自己选短动作和抓放技能" href="libero-tools.html">对照</a><a aria-label="第 6 篇 把放置技能单独拿出来测" href="libero-place.html">放置</a></nav>
+<main class="rn-shell " id="article">
+
+<header class="rn-opening">
+  <div class="rn-caption">
+    <div class="rn-label"><a href="libero.html#series">GPT 操作机械臂</a><span>/</span>LIBERO　04 / 06</div>
+    <h1>我给 40 段录像打了两次分</h1>
+    <p>我从第一段录像看到第 220 步，机械臂刚把黑碗放到盘子上，任务已经亮了成功。夹爪还在碗边，录像却到头了。那一帧后来成了我给正式评测加第二列的例子。</p>
+    <div class="rn-by"><a href="blog.html">余旺</a>　·　<time datetime="2026-12-13">2026.12.13</time></div>
+  </div>
+
+</header>
+
+<article class="rn-copy">
+
+<h2 id="review">先把开发和正式评测分开</h2>
+<p>Sol 补跑收纳盒旁的白杯时，夹爪还没松开，官方就判了成功。到了 5090，我想再看一眼夹爪离开之后的画面。我先在 LIBERO-90 上开发，每道题核对三个官方初态。90 道题的 270 个组合最终都留下了官方和过程两项通过的记录。中间有失败、调整和复测，所以我把 270/270 记在开发进度里。</p>
+<details><summary>我从两份同名的覆盖表里核对这 270 个组合</summary><p>整理时我先打开了项目外层的开发覆盖表。按任务号和已验证的初态编号去重，只数到 260 个。再沿着冻结清单找到实际参评那一版，里面 90 个任务各有 3 个不同的初态和对应的回合编号。270 个回合编号没有重复，和冻结验收结果一致。我用了这份表。</p></details>
+<p>把程序版本固定以后，我用另外四套任务做正式评测。一共 40 题，每题只跑一次，随机种子和初态编号都设为 0。</p>
+<p>5090 是执行实验的机器。这批归档能查到程序版本和每个回合，具体模型版本没记全。我在每条录像旁边保留了回合编号、控制步数和实际耗时，方便回头和日志对上。</p>
+<h2 id="checks">手松开以后，再看一帧</h2>
+<p>我先照抄 LIBERO 的官方判定。第二遍把固定相机、腕部相机和接触记录放在一起看。夹爪碰到别的物体要记下来，松手后还要看到夹爪撤开、目标物自己待在原处。第一列过了，第二列仍有可能过不了。</p>
+<p><a href="#libero_spatial-0">libero_spatial-0</a> 就停在这个缝里。任务是把盘子和烤盅之间的黑碗放到盘上。到第 220 步，官方判定已经成立，夹爪开度约 21 毫米，还停在低处。接触记录只有目标黑碗。步数用完了，我既没看到它掉下去，也没看到手完全撤开。最后我把它放进“仅官方通过”那一栏。</p><figure class="chart"><figcaption>
+<h3>同样 40 个回合，两种评分</h3>
+<p><span>官方通过</span><span>官方与过程均通过</span>每组 10 项</p></figcaption><div class="split"><span>空间关系</span><div aria-hidden="true"><i style="width:90%"></i><i style="width:70%"></i></div><span>9 / 7</span></div><div class="split"><span>物体识别</span><div aria-hidden="true"><i style="width:90%"></i><i style="width:70%"></i></div><span>9 / 7</span></div><div class="split"><span>目标变化</span><div aria-hidden="true"><i style="width:80%"></i><i style="width:50%"></i></div><span>8 / 5</span></div><div class="split"><span>长程任务</span><div aria-hidden="true"><i style="width:60%"></i><i style="width:20%"></i></div><span>6 / 2</span></div></figure><p>两列相差 11 个回合。既有误碰，也有像这只黑碗一样缺少独立停稳证据的回合。长程套件差得最多，官方过了 6 项，两项都过的只有 2 项。</p>
+<h2 id="moka">摩卡壶的最后 13 步</h2>
+<figure class="views" aria-label="双相机观测"><figcaption><small>LIBERO-10 / 2　·　5090 正式回合</small>
+<h3>同一个动作，两台相机</h3>
+<p>开炉，把摩卡壶放上去。我挑了五个时刻，点下面的步骤，可以同时看桌面和腕部画面。</p></figcaption>
+<div class="camera-pair"><div><img id="scene" width="256" height="256" loading="lazy" src="assets/libero/frames/moka-agentview-286.png" alt="固定相机，第 286 步">固定相机</div>
+<div><img id="wrist" width="256" height="256" loading="lazy" src="assets/libero/frames/moka-robot0_eye_in_hand-286.png" alt="腕部相机，第 286 步">腕部相机</div></div>
+<div class="stages" role="group" aria-label="选择时刻">
+<button type="button" data-step="0" aria-pressed="false">初态</button>
+<button type="button" data-step="98" aria-pressed="false">开炉</button>
+<button type="button" data-step="154" aria-pressed="false">抓壶</button>
+<button type="button" data-step="286" aria-pressed="true">放壶</button>
+<button type="button" data-step="299" aria-pressed="false">撤离</button>
+</div>
+<p class="observation" aria-live="polite">第 286 步 · 从上方看，壶已经挡住了大半个炉面。换到固定相机，还能看到壶底和红圈的位置。</p>
+<a href="#libero_10-2">看这段完整录像和接触记录 →</a></figure><p>第 286 步，壶已经到了炉面上方，俯视图里红圈被挡住了。我把画面切到第 299 步，固定相机里夹爪已经离开，壶还立着。像这样把前后两帧放在一起，我才有把握把撤手也记成完成。</p>
+<h2 id="gallery">逐项查录像和过程审查</h2>
+<p>下面三个入口各选了一个回合。输入任务号能直接查记录，例如 <code>10-3</code>。视频按仿真帧播放，实际耗时还包括看图、决策和工具调用。正式结果固定在首个回合，后面的复测另记。</p><div class="case-links results" role="group" aria-label="按判定查看典型录像">
   <a href="#libero_10-2"><span><b>21</b>两项均通过</span>摩卡壶上炉后成功撤离</a>
   <a href="#libero_spatial-0"><span><b>11</b>仅官方通过</span>步数耗尽时夹爪仍在低处</a>
   <a href="#libero_object-0"><span><b>8</b>官方未通过</span>字母汤罐任务抓错罐子</a>
 </div>
-<div class="filters"><input type="search" placeholder="搜任务，如黑碗、微波炉" aria-label="搜索录像"><select aria-label="套件"><option value="">全部套件</option><option>Spatial</option><option>Object</option><option>Goal</option><option>Long</option></select><select aria-label="判定"><option value="">全部判定</option><option>两项均通过</option><option>仅官方通过</option><option>官方未通过</option></select><output aria-live="polite"></output></div><div class="group"><h2>Spatial · 官方 9/10，双通过 7/10</h2><details class="entry" data-suite="Spatial" data-verdict="仅官方通过" id="libero_spatial-0"><summary><img loading="lazy" width="74" height="74" src="assets/libero/frames/libero_spatial-0.png" alt=""><span class="task-name">把盘子与烤盅之间的黑碗放到盘上<code>libero_spatial-0</code></span><span class="verdict">仅官方通过</span></summary><h3>pick up the black bowl between the plate and the ramekin and place it on the plate</h3><video controls preload="none" playsinline aria-label="libero_spatial-0 正式录像" src="assets/libero/task_00_9f987dde2d33.mp4"></video>
+<div class="filters"><input type="search" placeholder="搜任务，如黑碗、微波炉" aria-label="搜索录像"><select aria-label="套件"><option value="">全部套件</option><option>Spatial</option><option>Object</option><option>Goal</option><option>Long</option></select><select aria-label="判定"><option value="">全部判定</option><option>两项均通过</option><option>仅官方通过</option><option>官方未通过</option></select><output aria-live="polite"></output></div>
+<div class="group"><h2>Spatial · 官方 9/10，双通过 7/10</h2><details class="entry" data-suite="Spatial" data-verdict="仅官方通过" id="libero_spatial-0"><summary><img loading="lazy" width="74" height="74" src="assets/libero/frames/libero_spatial-0.png" alt=""><span class="task-name">把盘子与烤盅之间的黑碗放到盘上<code>libero_spatial-0</code></span><span class="verdict">仅官方通过</span></summary><h3>pick up the black bowl between the plate and the ramekin and place it on the plate</h3><video controls preload="none" playsinline aria-label="libero_spatial-0 正式录像" src="assets/libero/task_00_9f987dde2d33.mp4"></video>
 <p class="meta">220 控制步　·　实际耗时 363.5 秒　·　回合 9f987dde2d33</p>
 <p>官方成功；220控制步到达上限，张指后仅约21毫米开度，夹爪仍处于放置低位，没有完成撤离与独立停稳复核。全程接触只记录目标黑碗。</p></details><details class="entry" data-suite="Spatial" data-verdict="两项均通过" id="libero_spatial-1"><summary><img loading="lazy" width="74" height="74" src="assets/libero/frames/libero_spatial-1.png" alt=""><span class="task-name">把烤盅旁的黑碗放到盘上<code>libero_spatial-1</code></span><span class="verdict">两项均通过</span></summary><h3>pick up the black bowl next to the ramekin and place it on the plate</h3><video controls preload="none" playsinline aria-label="libero_spatial-1 正式录像" src="assets/libero/task_01_63bf07cd6068.mp4"></video>
 <p class="meta">199 控制步　·　实际耗时 242.1 秒　·　回合 63bf07cd6068</p>
@@ -30,7 +96,8 @@
 <p class="meta">149 控制步　·　实际耗时 145.5 秒　·　回合 50d86ed0381a</p>
 <p>两视角确认目标碗单壁夹起；末端下移 12 mm 时碗内低点仅降约 1.5–3 mm，确认盘支撑后张爪约 72 mm，独立抬升约 66 mm 后碗仍留盘。接触审计仅有目标碗，最后一次接触在 3524 物理步，早于撤离起点 3700；夹持力上限未实测。</p></details><details class="entry" data-suite="Spatial" data-verdict="仅官方通过" id="libero_spatial-9"><summary><img loading="lazy" width="74" height="74" src="assets/libero/frames/libero_spatial-9.png" alt=""><span class="task-name">把柜顶的黑碗放到盘上<code>libero_spatial-9</code></span><span class="verdict">仅官方通过</span></summary><h3>pick up the black bowl on the wooden cabinet and place it on the plate</h3><video controls preload="none" playsinline aria-label="libero_spatial-9 正式录像" src="assets/libero/task_09_fb491e91922c.mp4"></video>
 <p class="meta">173 控制步　·　实际耗时 174.2 秒　·　回合 fb491e91922c</p>
-<p>官方评分成功。目标碗受盘面支撑后张爪约 72 mm，独立竖撤约 64 mm，碗留盘。原计划以双指单壁夹持，审计另查到掌壳与目标碗非计划接触（第 1933 至 1973 物理步），该回合未通过避碰审查。无非目标物体接触记录，夹持力上限未实测。</p><a href="libero-retry.html#libero_spatial-9">对照 Sol 补跑 ↗</a></details></div><div class="group"><h2>Object · 官方 9/10，双通过 7/10</h2><details class="entry" data-suite="Object" data-verdict="官方未通过" id="libero_object-0"><summary><img loading="lazy" width="74" height="74" src="assets/libero/frames/libero_object-0.png" alt=""><span class="task-name">把字母汤罐放进篮子<code>libero_object-0</code></span><span class="verdict">官方未通过</span></summary><h3>pick up the alphabet soup and place it in the basket</h3><video controls preload="none" playsinline aria-label="libero_object-0 正式录像" src="assets/libero/task_00_8ee4c0f7c70d.mp4"></video>
+<p>官方评分成功。目标碗受盘面支撑后张爪约 72 mm，独立竖撤约 64 mm，碗留盘。原计划以双指单壁夹持，审计另查到掌壳与目标碗非计划接触（第 1933 至 1973 物理步），该回合未通过避碰审查。无非目标物体接触记录，夹持力上限未实测。</p><a href="libero-retry.html#libero_spatial-9">对照 Sol 补跑 ↗</a></details></div>
+<div class="group"><h2>Object · 官方 9/10，双通过 7/10</h2><details class="entry" data-suite="Object" data-verdict="官方未通过" id="libero_object-0"><summary><img loading="lazy" width="74" height="74" src="assets/libero/frames/libero_object-0.png" alt=""><span class="task-name">把字母汤罐放进篮子<code>libero_object-0</code></span><span class="verdict">官方未通过</span></summary><h3>pick up the alphabet soup and place it in the basket</h3><video controls preload="none" playsinline aria-label="libero_object-0 正式录像" src="assets/libero/task_00_8ee4c0f7c70d.mp4"></video>
 <p class="meta">232 控制步　·　实际耗时 190.1 秒　·　回合 8ee4c0f7c70d</p>
 <p>仅凭红绿包装误认目标，所放圆罐经终局审计确认为番茄酱，官方评分失败。低位下探时夹爪掌壳触篮（第 4865 至 5493 物理步）并停滞。罐在篮内释放后，张爪独立撤离约 95 mm。</p><a href="libero-retry.html#libero_object-0">对照 Sol 补跑 ↗</a></details><details class="entry" data-suite="Object" data-verdict="仅官方通过" id="libero_object-1"><summary><img loading="lazy" width="74" height="74" src="assets/libero/frames/libero_object-1.png" alt=""><span class="task-name">把奶油奶酪放进篮子<code>libero_object-1</code></span><span class="verdict">仅官方通过</span></summary><h3>pick up the cream cheese and place it in the basket</h3><video controls preload="none" playsinline aria-label="libero_object-1 正式录像" src="assets/libero/task_01_5d7c16fbd67a.mp4"></video>
 <p class="meta">239 控制步　·　实际耗时 147.8 秒　·　回合 5d7c16fbd67a</p>
@@ -50,7 +117,8 @@
 <p class="meta">237 控制步　·　实际耗时 149.3 秒　·　回合 c8325ca89e9a</p>
 <p>手眼读到 CHOCOLATE PUDDING。水平侧夹、篮口以下限宽松爪至约 61 mm、独立竖撤约 80 mm，布丁盒静止留篮。接触审计仅双指与目标盒，最后接触第 5804 物理步，早于独立撤离开始 5875。</p></details><details class="entry" data-suite="Object" data-verdict="两项均通过" id="libero_object-9"><summary><img loading="lazy" width="74" height="74" src="assets/libero/frames/libero_object-9.png" alt=""><span class="task-name">把橙汁放进篮子<code>libero_object-9</code></span><span class="verdict">两项均通过</span></summary><h3>pick up the orange juice and place it in the basket</h3><video controls preload="none" playsinline aria-label="libero_object-9 正式录像" src="assets/libero/task_09_1de155ebb516.mp4"></video>
 <p class="meta">230 控制步　·　实际耗时 138.3 秒　·　回合 1de155ebb516</p>
-<p>手眼读到 Orange Juice，侧壁夹持，篮中直立放置。松爪约 69 mm 后独立竖撤约 80 mm，盒留篮。接触审计仅有目标盒与双指垫，最后接触第 5648 物理步，早于撤离起点 5700。</p></details></div><div class="group"><h2>Goal · 官方 8/10，双通过 5/10</h2><details class="entry" data-suite="Goal" data-verdict="仅官方通过" id="libero_goal-0"><summary><img loading="lazy" width="74" height="74" src="assets/libero/frames/libero_goal-0.png" alt=""><span class="task-name">拉开中层抽屉<code>libero_goal-0</code></span><span class="verdict">仅官方通过</span></summary><h3>open the middle drawer of the cabinet</h3><video controls preload="none" playsinline aria-label="libero_goal-0 正式录像" src="assets/libero/task_00_583d1681c616.mp4"></video>
+<p>手眼读到 Orange Juice，侧壁夹持，篮中直立放置。松爪约 69 mm 后独立竖撤约 80 mm，盒留篮。接触审计仅有目标盒与双指垫，最后接触第 5648 物理步，早于撤离起点 5700。</p></details></div>
+<div class="group"><h2>Goal · 官方 8/10，双通过 5/10</h2><details class="entry" data-suite="Goal" data-verdict="仅官方通过" id="libero_goal-0"><summary><img loading="lazy" width="74" height="74" src="assets/libero/frames/libero_goal-0.png" alt=""><span class="task-name">拉开中层抽屉<code>libero_goal-0</code></span><span class="verdict">仅官方通过</span></summary><h3>open the middle drawer of the cabinet</h3><video controls preload="none" playsinline aria-label="libero_goal-0 正式录像" src="assets/libero/task_00_583d1681c616.mp4"></video>
 <p class="meta">170 控制步　·　实际耗时 156.6 秒　·　回合 583d1681c616</p>
 <p>中抽屉拉出约 145 mm，张爪并独立外撤约 57 mm 后保持开启，官方评分通过。首段柜外低位姿态估计遗漏掌壳扫掠，终局审计确认掌壳触盘（首触第 1229 物理步）和左指触顶层横杆（第 2100–2162 物理步），避碰未通过。</p></details><details class="entry" data-suite="Goal" data-verdict="两项均通过" id="libero_goal-1"><summary><img loading="lazy" width="74" height="74" src="assets/libero/frames/libero_goal-1.png" alt=""><span class="task-name">把碗放到炉灶上<code>libero_goal-1</code></span><span class="verdict">两项均通过</span></summary><h3>put the bowl on the stove</h3><video controls preload="none" playsinline aria-label="libero_goal-1 正式录像" src="assets/libero/task_01_b6340bde7b11.mp4"></video>
 <p class="meta">178 控制步　·　实际耗时 157.4 秒　·　回合 b6340bde7b11</p>
@@ -70,7 +138,8 @@
 <p class="meta">150 控制步　·　实际耗时 169.4 秒　·　回合 1a955122922a</p>
 <p>单壁夹持后运输；慢降中碗内低处深度稳定，确认盘支撑后原位松爪约 72 mm，独立抬离约 64 mm，碗留盘。接触审计仅目标碗，末次物理步 3563，早于独立撤离 3750。夹持力上限未实测。</p></details><details class="entry" data-suite="Goal" data-verdict="仅官方通过" id="libero_goal-9"><summary><img loading="lazy" width="74" height="74" src="assets/libero/frames/libero_goal-9.png" alt=""><span class="task-name">把酒瓶放上酒架<code>libero_goal-9</code></span><span class="verdict">仅官方通过</span></summary><h3>put the wine bottle on the rack</h3><video controls preload="none" playsinline aria-label="libero_goal-9 正式录像" src="assets/libero/task_09_5056800d06e3.mp4"></video>
 <p class="meta">221 控制步　·　实际耗时 298.8 秒　·　回合 5056800d06e3</p>
-<p>酒瓶沿斜槽受托，张爪后独立抬离约 49 mm，稳定留架，官方评分通过。审计确认左指触酒架 g1（第 4788–5609 物理步），进场掌壳也非计划触到目标瓶，故避碰未通过。</p></details></div><div class="group"><h2>Long · 官方 6/10，双通过 2/10</h2><details class="entry" data-suite="Long" data-verdict="仅官方通过" id="libero_10-0"><summary><img loading="lazy" width="74" height="74" src="assets/libero/frames/libero_10-0.png" alt=""><span class="task-name">字母汤罐和番茄调味汁入篮<code>libero_10-0</code></span><span class="verdict">仅官方通过</span></summary><h3>put both the alphabet soup and the tomato sauce in the basket</h3><video controls preload="none" playsinline aria-label="libero_10-0 正式录像" src="assets/libero/task_00_3d0c957a9cbe.mp4"></video>
+<p>酒瓶沿斜槽受托，张爪后独立抬离约 49 mm，稳定留架，官方评分通过。审计确认左指触酒架 g1（第 4788–5609 物理步），进场掌壳也非计划触到目标瓶，故避碰未通过。</p></details></div>
+<div class="group"><h2>Long · 官方 6/10，双通过 2/10</h2><details class="entry" data-suite="Long" data-verdict="仅官方通过" id="libero_10-0"><summary><img loading="lazy" width="74" height="74" src="assets/libero/frames/libero_10-0.png" alt=""><span class="task-name">字母汤罐和番茄调味汁入篮<code>libero_10-0</code></span><span class="verdict">仅官方通过</span></summary><h3>put both the alphabet soup and the tomato sauce in the basket</h3><video controls preload="none" playsinline aria-label="libero_10-0 正式录像" src="assets/libero/task_00_3d0c957a9cbe.mp4"></video>
 <p class="meta">480 控制步　·　实际耗时 402.3 秒　·　回合 3d0c957a9cbe</p>
 <p>两罐身份由官方评分及接触名称确认，张爪后腕独立抬离约 86 mm，两个罐均独立留篮，官方成功。第二罐初次下放时篮明显偏转，退腕重定位才恢复。审计记录掌壳对两罐非计划接触，篮偏转可能由持物接触引起，机器人审计不覆盖此对；避碰不通过。整回合能量包含退腕和重定位。</p></details><details class="entry" data-suite="Long" data-verdict="仅官方通过" id="libero_10-1"><summary><img loading="lazy" width="74" height="74" src="assets/libero/frames/libero_10-1.png" alt=""><span class="task-name">奶油奶酪和黄油入篮<code>libero_10-1</code></span><span class="verdict">仅官方通过</span></summary><h3>put both the cream cheese box and the butter in the basket</h3><video controls preload="none" playsinline aria-label="libero_10-1 正式录像" src="assets/libero/task_01_c2b548b999cc.mp4"></video>
 <p class="meta">475 控制步　·　实际耗时 390.5 秒　·　回合 c2b548b999cc</p>
@@ -91,4 +160,15 @@
 <p>两壶底部在炉上独立承重，开夹后分别竖撤约 132 和 65 mm，两个目标直立分离。接触仅两壶的计划抓持部位，短暂指壳接触坐标在实际壶把夹点，未记录触炉、桌、旋钮或壶身。</p></details><details class="entry" data-suite="Long" data-verdict="官方未通过" id="libero_10-9"><summary><img loading="lazy" width="74" height="74" src="assets/libero/frames/libero_10-9.png" alt=""><span class="task-name">把黄白杯放进微波炉并关门<code>libero_10-9</code></span><span class="verdict">官方未通过</span></summary><h3>put the yellow and white mug in the microwave and close it</h3><video controls preload="none" playsinline aria-label="libero_10-9 正式录像" src="assets/libero/task_09_2bf04b8eba7e.mp4"></video>
 <p class="meta">512 控制步　·　实际耗时 526.3 秒　·　回合 2bf04b8eba7e</p>
 <p>黄白杯经托底、释放及柄端补推进入炉口内侧。炉门经圆弧及短推接近齐合，官方综合评分失败，子目标单项评分不可用。非计划掌壳接触目标杯（7089–7249）及切换位置时触炉门（9197–9289），约束失败。</p><a href="libero-retry.html#libero_10-9">对照 Sol 补跑 ↗</a></details></div>
-<footer>资料依据　5090 正式评测 heldout_report.json 与同回合 heldout_videos。审查摘录按原记录展示，过程不通过也可能源于证据不充分。<br><a href="libero.html">实验总览</a>　<a href="blog.html">所有文章</a>　<a href="#">回到顶部 ↑</a></footer></main><script src="libero-notes.js?v=1229h"></script></body></html>
+<aside class="rn-note"><strong>本篇记录</strong><p>RTX 5090 上冻结版本的四套留出记录和 40 段回放。官方通过 32/40，官方和过程检查均通过 21/40。</p></aside><nav class="rn-pager" aria-label="系列篇目">
+  <a href="libero-astra.html" rel="prev"><span>← 上一篇</span>把同一批任务交给 Astra</a>
+  <a href="libero-tools.html" rel="next"><span>下一篇 →</span>让 GPT 自己选短动作和抓放技能</a>
+</nav><a class="rn-home" href="libero.html#part-04">第 04 篇 · 回到系列目录</a>
+</article>
+
+</main>
+<footer class="wrap rn-footer"><a href="blog.html">← 全部文章</a><a href="#top">回到开头 ↑</a></footer>
+<script defer src="assets/js/reading.js?v=rn1230a"></script>
+<script defer src="libero-notes.js?v=rn1230a"></script>
+</body>
+</html>

@@ -3,6 +3,7 @@ export const BLOG_POSTS = [
     slug: "pick-mastery-v1", date: "2026-12-30",
     title: "PPO Sim-to-Real 从零搭建机械臂拼装系统",
     category: "机器人", theme: "Pick Mastery · 9 篇连载", seriesName: "PPO Sim-to-Real",
+    episodes: 9, action: "看全部 9 篇连载",
     cover: "assets/pick-v1/overview.jpg",
     summary: "从仿真里抓住第一个 M，到 CR5 带着 P3 右手拼完 18 件。我把双相机定位、PPO 纠偏和十板复测分篇记下来。真机适配已完成，部署后续更新。",
     url: "pick-mastery-v1.html",
@@ -13,76 +14,94 @@ export const BLOG_POSTS = [
       "真机适配、九通道映射、P3 联动模型、分段松手与小 R 顺序。实机部署待更新。"
     ] }],
   },
+
   {
     slug: "hand-sim2real", date: "2026-12-14",
-    title: "从 URDF 到真机，我给灵巧手做了一次标定",
-    category: "机器人", theme: "灵巧手 · Sim2Real",
+    title: "从 URDF 到真机，我给灵巧手做标定",
+    category: "机器人", theme: "灵巧手 · 3 篇连载", episodes: 3,
+    action: "看 3 篇手记和标定曲线",
     cover: "assets/p2/follow.jpg",
-    summary: "拇指屈曲读数同样是 30°，侧摆一换，末节就多弯了约 7.52°。我把两种换算法放在一张图上，再回看 P2 左手的跟随实拍。",
+    summary: "拇指屈曲都给 30°，换个侧摆位置，末节却多弯了 7.52°。我从几张手指照片讲起，把 P3 角度换算和 P2 左手跟随接起来。",
     url: "hand-sim2real.html",
-    tags: ["URDF", "Sim2Real", "灵巧手", "MuJoCo", "P2"],
-    content: [{heading:"灵巧手仿真与真机映射", paragraphs: ["同样是 30°，拇指为什么弯得不一样？MCP、IP、P3 右手、P2 左手、捏合、RGB、指尖间距、关节反算、标定和迁移。", "Real2Sim、PCHIP 插值、欠驱动关节联动、PPF 点云配准与指令反算。"]}],
+    tags: ["URDF", "Sim2Real", "灵巧手", "P2", "P3"],
+    content: [{ heading: "从关节轴到实拍", paragraphs: [
+      "Real2Sim、Sim-to-Real、PPF 点云配准、多视角标定、重投影、关节角，指骨与外壳网格。",
+      "P3 右手 MCP、IP、拇指屈曲 30°、12° 反算、PCHIP 曲线、MuJoCo。P2 左手 RGB 关键点、捏合、指尖间距、标记点、迁移包。"
+    ] }],
   },
   {
-    slug: "libero",
-    date: "2026-12-13",
-    title: "用 GPT 操作仿真机械臂，130 个任务能完成多少？",
-    category: "具身智能",
-    theme: "LIBERO · 实验复盘",
-    cover: "assets/images/arm-study.svg",
-    summary: "Sol 首轮通过 106 项。黑碗已经放进抽屉，怎么还是没过？用双相机对照 520 步里的指令，再查两次放置到底是谁收的尾。",
+    slug: "libero", date: "2026-12-13",
+    title: "我让 GPT 操作仿真机械臂，从 130 道任务开始",
+    category: "具身智能", theme: "LIBERO · 6 篇实验手记", episodes: 6,
+    action: "读 6 篇手记与 40 段回放",
+    cover: "assets/libero/steps/bowl-411-scene.png",
+    summary: "我把任务、工具指令和官方得分放在一起。Sol 首次通过 106 项，另外 24 项逐题补跑。单测放置时，两次都靠 GPT 补动作。改完程序，我用同样的快照又试了一遍。",
     url: "libero.html",
-    tags: ["LIBERO", "GPT", "机器人"],
-    content: [{ heading: "四轮实验", paragraphs: ["仿真机械臂 黑碗 底屉 关抽屉 双相机 520 步 pick place skill TurboVLA 字母汤罐 约束审查 失败记录 5090。", "Sol、Astra、5090 对照，黑碗、推盘子、汤罐与 pick / place 技能复测。"] }],
+    searchTerms: [
+      "LIBERO-90 LIBERO-10 LIBERO-Spatial LIBERO-Object LIBERO-Goal 重合任务 首次 最终 官方判定 过程审查 place 复测",
+      "libero_spatial-0 libero_spatial-1 libero_spatial-2 libero_spatial-3 libero_spatial-4 libero_spatial-5 libero_spatial-6 libero_spatial-7 libero_spatial-8 libero_spatial-9",
+      "libero_object-0 libero_object-1 libero_object-2 libero_object-3 libero_object-4 libero_object-5 libero_object-6 libero_object-7 libero_object-8 libero_object-9",
+      "libero_goal-0 libero_goal-1 libero_goal-2 libero_goal-3 libero_goal-4 libero_goal-5 libero_goal-6 libero_goal-7 libero_goal-8 libero_goal-9",
+      "libero_10-0 libero_10-1 libero_10-2 libero_10-3 libero_10-4 libero_10-5 libero_10-6 libero_10-7 libero_10-8 libero_10-9",
+      "libero_90-16 libero_90-22 libero_90-23 libero_90-26 libero_90-27 libero_90-32 libero_90-40 libero_90-42 libero_90-43 libero_90-5 libero_90-72 libero_90-73 libero_90-75 libero_90-8 libero_90-81 libero_90-85 libero_90-89",
+    ],
+    tags: ["LIBERO", "GPT", "机器人", "抓放技能"],
+    content: [{ heading: "四轮实验和两次工具对照", paragraphs: [
+      "Sol 首测 106/130、补跑、微波炉、推盘子、字母汤罐、Astra 重试与复用、TurboVLA、365 回合。",
+      "5090 正式留出 40 项、过程审查、约束审查、碰撞、双相机、黑碗、底屉、关抽屉、444 步、507 步、520 步、pick place skill、短动作原语、B/C 对照、放置技能、失败记录。"
+    ] }],
   },
   {
     slug: "soda-real", date: "2026-12-03",
-    title: "双臂开汽水，瓶盖掉了就算成功吗？",
-    category: "机器人", theme: "真机实拍 · 六篇研发手记",
+    title: "我让双臂机器人开一瓶汽水",
+    category: "机器人", theme: "双臂真机 · 6 篇研发手记", episodes: 6,
+    action: "看实拍与 6 篇手记",
     cover: "assets/soda/39.jpg",
-    summary: "实拍第 53 秒，瓶盖掉了。翻完 214 条调试记录，才发现开盖后的 27 次失败，有 14 次停在放瓶到桌面这一步。",
+    summary: "第 53 秒，瓶盖掉了。沿着 214 次调试记录，我从左手抓瓶、右手撬盖查到了收尾。开盖之后的 27 次失败里，有 14 次停在放桌面。",
     url: "soda-real.html",
     tags: ["双臂", "灵巧手", "开汽水", "真机"],
-    content: [{heading:"真机开瓶",paragraphs: ["抓瓶 瓶盖 定位 点云 15 厘米 深度 撬动 挂钩 支点 规划耗时 退工具 交接 递瓶 放瓶 接瓶 P7 214 条调试记录。", "Soda 双臂灵巧手长程任务，抓瓶、深度定位、挂钩撬盖、退出工具、规划耗时、视觉验盖和交接。"]}],
+    content: [{ heading: "真机开瓶", paragraphs: [
+      "Soda 双臂长程任务，瓶口坐标、抓瓶、点云配准、相机定位、瓶盖深度相差 15 厘米、挂钩、支点、力矩保护。",
+      "退工具、关节限位、路径规划耗时 24.51 秒、视觉验盖、交接、递瓶、放瓶、接瓶、P7、开瓶器。"
+    ] }],
   },
   {
     slug: "soda-pi05", date: "2026-11-05",
     title: "π0.5 抓瓶实验，从 500 条双臂示范开始",
-    category: "具身智能", theme: "π0.5 · 双臂操作",
-    cover: "assets/soda/pry.png",
-    summary: "同一批验证场景，按五指抓稳算过了 15 个，加上掌部接触只剩 8 个。从图像和动作怎么配对，讲到 7 次判定分歧。",
+    category: "具身智能", theme: "π0.5 · 抓瓶实验", action: "查看 20 个验证场景",
+    cover: "assets/soda/lift_bottle.png",
+    summary: "把整套开瓶示范剪到抬瓶为止。20 个验证场景里，15 个通过五指抓持检查，8 个也通过掌部条件。我从 0028 的两栏结果往回查。",
     url: "soda-pi05.html",
+    searchTerms: ["episode_0015 episode_0028 episode_0045 episode_0070 episode_0087 episode_0107 episode_0140 episode_0178 episode_0230 episode_0243 episode_0266 episode_0298 episode_0308 episode_0314 episode_0384 episode_0395 episode_0430 episode_0441 episode_0465 episode_0490"],
     tags: ["π0.5", "VLA", "Isaac Sim", "灵巧手"],
-    content: [{heading:"双臂抓瓶实验", paragraphs: ["让双臂机器人开汽水，π0.5 学到了哪一步？抓瓶 500 条示范 480 训练 20 验证集 Primary Strict 掌部接触 0028 时序。", "bimanual-soda-pi05，OpenPI 全参数微调，Joint42 与 TCP40，PhysX 抓瓶评分。"]}],
+    content: [{ heading: "我用三路图像训练抓瓶策略", paragraphs: [
+      "双臂开汽水，500 条示范，480 训练，20 验证集，图像和动作对齐 50 毫秒，Primary Strict 掌部接触。",
+      "bimanual-soda-pi05、pi0.5、OpenPI 全参数微调、Joint42、TCP40、PhysX、0028、场景 75% 40%。"
+    ] }],
   },
   {
     slug: "jaka", date: "2026-10-08",
-    title: "我的第一个机器人项目，从相机标定到灵巧手抓取",
-    category: "机器人", theme: "真机教学 · 现场实拍",
+    title: "我在河北师大搭的第一套机械臂抓取系统",
+    category: "机器人", theme: "河北师范大学 · 现场实拍", action: "看现场与 5 节开发笔记",
     cover: "assets/jaka/lab.jpg",
-    summary: "在河北师范大学，我把相机、JAKA A5 和公司自研的 P 手接到一起。让机械臂拿起一颗苹果，为什么要在合手后多等 6 秒？",
+    summary: "从相机里的苹果轮廓，算到 JAKA A5 和自研 P 手各自要去的位置。我在合手和抬起之间留了 6 秒，把抓偏和抬起时滑脱分开看。",
     url: "jaka.html",
     tags: ["JAKA", "灵巧手", "机器人", "手眼标定"],
-    content: [{heading:"河北师范大学教学项目",paragraphs: ["看见了，为什么还抓不准？河北师范大学机械臂教学项目 河北师大 视觉抓取 手眼标定 自研 P 手 TCP 深度 点云 坐标变换 苹果 连续搬运。", "Gemini 2、YOLOE、P 手与小智指令。"]}],
+    content: [{ heading: "河北师范大学教学项目", paragraphs: [
+      "Gemini 2、YOLOE、手眼标定、RGB-D、掩膜深度中位数、TCP、点云、P 手、苹果和香蕉、真机联调、连续搬运、小智指令。"
+    ] }],
   },
   {
-    slug: "juejin-codex-claude-open-source",
-    date: "2026-09-22",
-    title: "Codex / Claude 使用笔记（1）：AI 编程也要讲开源节流",
-    category: "AI 编程",
-    theme: "掘金 · 外部文章",
+    slug: "juejin-codex-claude-open-source", date: "2026-09-22",
+    title: "Codex / Claude 使用笔记（1），从读代码到找回旧会话",
+    category: "AI 编程", theme: "开发手记 · 工作流", action: "阅读站内手记",
     cover: "assets/images/code-study.svg",
-    summary: "我如何管理 Codex 和 Claude 的 Token 消耗，配置 Serena、整理会话归档，并在不同服务之间切换。",
-    url: "https://juejin.cn/post/7687865854437474354",
+    summary: "查合手等待的 6 秒，我只读了配置和调用处。切换后 Serena 消失、旧会话打不开，我又把工具注册和历史服务定义分开查了一次。",
+    url: "codex-claude.html", sourceUrl: "https://juejin.cn/post/7687865854437474354",
     tags: ["Codex", "Claude", "AI 编程", "效率"],
-    content: [
-      {
-        heading: "在掘金阅读完整文章",
-        paragraphs: [
-          "这是一篇外部文章索引。点击卡片即可打开掘金原文，查看完整内容。",
-        ],
-      },
-    ],
+    content: [{ heading: "AI 编程也要讲开源节流", paragraphs: [
+      "Token 使用笔记、Serena MCP、CC Switch、CCSwitch、配置切换、会话归档、代码引用和交接。"
+    ] }],
   },
 ];
 

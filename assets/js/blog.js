@@ -1,5 +1,5 @@
-import { BLOG_POSTS, isArticlePage, setPostTitle } from "./blog-data.js?v=ppo1230d";
-import { loadLocalPosts, mergePosts, searchPosts } from "./blog-store.js?v=1214f";
+import { BLOG_POSTS, isArticlePage, setPostTitle } from "./blog-data.js?v=rn1230a";
+import { loadLocalPosts, mergePosts, searchPosts } from "./blog-store.js?v=rn1230a";
 
 function element(tagName, className, text) {
   const node = document.createElement(tagName);
@@ -64,7 +64,7 @@ export function createBlogCard(post) {
   media.append(cover);
 
   const body = element("div", "blog-card__body");
-  body.append(meta, copy, renderTags(post.tags), element("span", "blog-card__arrow", isExternal ? "去掘金阅读 ↗" : post.slug === "pick-mastery-v1" ? "看全部 9 篇连载 →" : post.slug === "soda-real" ? "看实拍与六篇手记 →" : post.slug === "hand-sim2real" ? "试试标定曲线 →" : post.slug === "jaka" ? "看现场与开发笔记 →" : "阅读实验复盘 →"));
+  body.append(meta, copy, renderTags(post.tags), element("span", "blog-card__arrow", isExternal ? "打开外部文章 ↗" : (post.action ?? "阅读全文") + " →"));
   link.append(media, body);
   return link;
 }
@@ -107,7 +107,7 @@ if (typeof document !== "undefined") {
         p.date.startsWith(archive.value) && (!tags.value || p.tags?.includes(tags.value)));
       renderTimeline(root, matches);
       empty.hidden = matches.length > 0;
-      count.textContent = '共 ' + matches.length + ' 篇';
+      count.textContent = '共 ' + matches.length + ' 个主题';
       reset.setAttribute("aria-pressed", String(!(tags.value || archive.value || searchInput.value)));
     }
     function showAll() {

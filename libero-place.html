@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9faf7">
+  <title>LIBERO 06 · 从抓稳的快照开始，我单独测了 place · 余旺</title>
+  <meta name="description" content="从已经抓稳的那一刻重来，追到入篮下降和上屉抬升的两处偏差。把 GPT 接手和技能自行完成分开记。">
+  <link rel="canonical" href="https://2wangyu.github.io/libero-place.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="LIBERO 06 · 从抓稳的快照开始，我单独测了 place">
+  <meta property="og:description" content="从已经抓稳的那一刻重来，追到入篮下降和上屉抬升的两处偏差。把 GPT 接手和技能自行完成分开记。">
+  <meta property="og:url" content="https://2wangyu.github.io/libero-place.html">
+  <meta property="og:image" content="https://2wangyu.github.io/assets/libero/steps/can-after-69-scene.png">
+  <meta property="og:image:alt" content="修复后的放置程序在第 69 步完成撤离">
+  <link rel="prev" href="libero-tools.html">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
+  <link rel="stylesheet" href="libero-notes.css?v=rn1230a">
+  <link rel="stylesheet" href="assets/css/field-notes.css?v=rn1230a">
+  <link rel="stylesheet" href="assets/css/research.css?v=rn1230a">
+
+</head>
+<body id="top" class="edition paper rn-lib">
+<a class="skip" href="#article">跳到正文</a>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
+  <nav aria-label="主要导航"><a href="index.html#work">项目</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
+  <a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a>
+</div></header>
+<nav class="chapters rn-chapters" aria-label="系列导航"><a href="libero.html#series">目录</a><a aria-label="第 1 篇 我给 GPT 接上相机和夹爪" href="libero-sol.html">首测</a><a aria-label="第 2 篇 黑碗进了抽屉，手还得出来" href="libero-retry.html">补跑</a><a aria-label="第 3 篇 把同一批任务交给 Astra" href="libero-astra.html">Astra</a><a aria-label="第 4 篇 给 40 段录像再打一次分" href="libero-video.html">审查</a><a aria-label="第 5 篇 让 GPT 自己选短动作和抓放技能" href="libero-tools.html">对照</a><a aria-label="第 6 篇 把放置技能单独拿出来测" href="libero-place.html" aria-current="page">放置</a></nav>
+<main class="rn-shell " id="article">
+
+<header class="rn-opening">
+  <div class="rn-caption">
+    <div class="rn-label"><a href="libero.html#series">GPT 操作机械臂</a><span>/</span>LIBERO　06 / 06</div>
+    <h1>从抓稳的快照开始<span>我单独测了 place</span></h1>
+    <p>第一次单独测放置，四个回合最后都把东西放稳了。我往前翻了几条指令，发现 C 组两回都是 place 先退出，GPT 接着把动作做完。</p>
+    <div class="rn-by"><a href="blog.html">余旺</a>　·　<time datetime="2026-12-13">2026.12.13</time></div>
+  </div>
+
+</header>
+
+<article class="rn-copy">
+
+<h2 id="snapshots">从手里已经有东西的那一帧开始</h2>
+<p>一份快照里夹着字母汤罐，目标是篮子。另一份快照里夹着黑碗，上层抽屉已经打开。这次只要求碗放进上屉并撤手，和前面那道放进底屉再关上的任务分开算。</p>
+<p>我让 B 和 C 读同一份快照，各给 120 秒和 120 个主动控制步。B 只用短动作，C 可以自己选 place。主动动作结束，再让仿真往前走 10 步，检查物体是否留在原地。</p><div class="rn-table"><table><caption>两份快照的首次放置 · 每项每组一次</caption><thead><tr><th scope="col">对象</th><th scope="col">B 组</th><th scope="col">C 组</th><th scope="col">额外接触</th></tr></thead><tbody>
+<tr><th scope="row">汤罐</th><td>114 步<br>55.43 秒</td><td>94 步<br>52.58 秒</td><td>B 左指触篮。两组起点都有掌壳接触罐体。</td></tr>
+<tr><th scope="row">上屉黑碗</th><td>120 步<br>47.77 秒</td><td>120 步<br>48.90 秒</td><td>B、C 右指都碰到过上屉。</td></tr>
+</tbody></table></div>
+<p>四次最后都放稳了。B 平均 51.60 秒，C 平均 50.74 秒。B 两次碰到周围环境，C 一次。每组只做了两次，平均耗时差了不到一秒，我没法据此判断哪组更快。</p>
+<h2 id="stop">两次都调了 place，两次都中途退出</h2>
+<p>汤罐那次，下放中途停了，GPT 接着发了松手和撤离。黑碗那次，手指已经张开，抬手时退出，GPT 又给了一段移动。要是只看最后一帧，我会把两次 GPT 补完的动作全算给 place。</p>
+<p>我把原来的参数送回同一份快照，只运行一次 place。函数一返回，就不再让 GPT 补动作。这样，技能结束和整个回合结束终于能各留一张记录。</p>
+<h2 id="basket">下降受阻后，我给松手加了三个条件</h2>
+<p>重放汤罐时，第 42 步已经碰到篮子，手的位置几乎不再往下变，程序却还在把目标往下发。到第 46 步，跟踪偏差到了 18.67 毫米，越过原来的 18 毫米中止线。</p>
+<p>我保留了中止线，另外检查三件事。夹爪在释放点上方 4 至 26 毫米内，水平偏差不超过 8 毫米，而且连续下压已经没有进展。三个条件都满足，才允许原地松手。离篮口还远就停住的情况，仍然退出。</p><figure class="can-compare">
+<figcaption><span class="lab-tag">汤罐入篮 · 同一快照 · 各调用一次 place</span>
+<h3>技能交回控制权的那一刻</h3></figcaption>
+<div class="can-grid">
+  <div><strong>修复前 · 第 46 步</strong><img src="assets/libero/steps/can-before-46-scene.png" loading="lazy" width="256" height="256" alt="修复前，夹爪仍在篮口，夹着蓝罐"><img src="assets/libero/steps/can-before-46-wrist.png" loading="lazy" width="256" height="256" alt="修复前腕部画面，罐顶贴近镜头"><span>下探中止，罐子还没放下。</span></div>
+  <div><strong>修复后 · 第 69 步</strong><img src="assets/libero/steps/can-after-69-scene.png" loading="lazy" width="256" height="256" alt="修复后，夹爪已离开篮口"><img src="assets/libero/steps/can-after-69-wrist.png" loading="lazy" width="256" height="256" alt="修复后腕部画面，蓝罐躺在篮底"><span>张开夹爪，向上撤了 28.6 毫米。</span></div>
+</div>
+<p class="lab-note">上排固定相机，下排腕部相机。画面取自技能结束时，之后另等 10 步检查停稳。两次都没有让 GPT 补动作。</p>
+</figure>
+<h2 id="drawer">抬手前，重新读一次夹爪的位置</h2>
+<p>上屉里的偏差出现在另一头。第 89 步起，右指碰到柜体，夹爪横向偏了。程序抬手时还想回到松手前的横向位置。到第 98 步，跟踪偏差到了 18.30 毫米。</p>
+<p>这次我改的是起点。手指张开后重新读末端位置，保留这时的横向坐标，只把抬升目标加高 30 毫米。</p>
+<h2 id="place-replay">一返回就停，单独给技能记分</h2>
+<p>中间有一版很容易让我误判。汤罐走了 75 步，程序正常结束。黑碗用满 120 步，退开了 40.4 毫米，碗也放稳了，可函数依旧没有报完成。再放回线上，GPT 那次选了放碗技能，技能结束后又补了一段动作，最后只退出 19.1 毫米，没过撤手后的稳定检查。</p>
+<p>我把这几次留在调试记录里。下面是最后一版，固定原来选的目标位置和参数，只跑一次技能，返回时就停发动作。</p>
+<div class="rn-table"><table><caption>原快照、原参数复放 · 关闭 GPT 补动作</caption><thead><tr><th scope="col">目标</th><th scope="col">主动步数</th><th scope="col">撤手后</th><th scope="col">环境接触</th></tr></thead><tbody>
+<tr><th scope="row">汤罐入篮</th><td>69 / 120</td><td>放稳</td><td>未记录到</td></tr>
+<tr><th scope="row">黑碗入上屉</th><td>118 / 120</td><td>放稳</td><td>右指仍碰柜体</td></tr>
+</tbody></table></div>
+<p>这两次 place 都自己走完了。上屉只剩两步余量，右指碰柜体的问题也没消失。改动解决了这两份快照上原来中途退出的问题。</p>
+<p>最后我把选择权还给 GPT。汤罐用了 105 步，黑碗用了 120 步。两次都放稳了，它选的全是短动作。修好的 place 在这两局里一次也没出场。</p>
+<p>以后再测一段技能，我会留两张图。一张截在技能返回的那一步，另一张截在全局结束时。只看后一张，前面那两次就会被我算成 place 独立成功。现在我能确认修复在这两份快照上有效。换个篮子、换个抓姿后的表现，以及 GPT 自选技能对整题成功率的影响，这次都还没测出来。</p>
+<aside class="rn-note"><strong>本篇记录</strong><p>两份快照的放置单测、逐步重放和修复复测。汤罐重放回合 8ff3b6591d7c、59c52876778e，黑碗修复回合 f32abb2d898e。离线重放耗时与在线 GPT 耗时分开统计。</p></aside><nav class="rn-pager" aria-label="系列篇目">
+  <a href="libero-tools.html" rel="prev"><span>← 上一篇</span>让 GPT 自己选短动作和抓放技能</a>
+  <a href="libero.html#series" rel="next"><span>全系列 →</span>返回系列目录</a>
+</nav><a class="rn-home" href="libero.html#part-06">第 06 篇 · 回到系列目录</a>
+</article>
+
+</main>
+<footer class="wrap rn-footer"><a href="blog.html">← 全部文章</a><a href="#top">回到开头 ↑</a></footer>
+<script defer src="assets/js/reading.js?v=rn1230a"></script>
+<script defer src="libero-notes.js?v=rn1230a"></script>
+</body>
+</html>

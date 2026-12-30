@@ -3,11 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>上方明明是空的，开瓶器为什么退不出？ · 余旺</title>
-<meta name="description" content="一条看着最短的退路，算到第 14 毫米就走不通了。">
+<title>双臂开汽水 04 · 开瓶器向上退了 14 毫米，规划停了 · 余旺</title>
+  <meta name="description" content="瓶口上方有空间，右臂关节却快到限位。我把退出方向改到了手柄这一侧。">
+  <link rel="canonical" href="https://2wangyu.github.io/soda-retreat.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="双臂开汽水 04 · 开瓶器向上退了 14 毫米，规划停了">
+  <meta property="og:description" content="瓶口上方有空间，右臂关节却快到限位。我把退出方向改到了手柄这一侧。">
+  <meta property="og:url" content="https://2wangyu.github.io/soda-retreat.html">
+  <meta property="og:image" content="https://2wangyu.github.io/assets/soda/55.jpg">
+  <meta property="og:image:alt" content="双臂机器人协作开汽水实拍">
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
-<link rel="stylesheet" href="assets/css/soda-series.css?v=1229e">
+<link rel="stylesheet" href="assets/css/soda-series.css?v=rn1230a">
 
 <link rel="stylesheet" href="assets/css/field-notes.css?v=1229k">
 </head>
@@ -37,38 +44,38 @@
     <a class="index-back" href="soda-real.html#series">全部手记 ↗</a>
   </aside>
   <article class="entry-body">
-    <h1>上方明明是空的，开瓶器为什么退不出？</h1>
-    <p class="intro">撬盖之后，瓶口上面一片空。可在一次路径规划里，机械臂连把开瓶器向上挪两厘米都做不到。</p>
-
+<h1>开瓶器向上退了 14 毫米，规划停了</h1>
+<p class="intro">盖子离开以后，我给开瓶器留的退路是竖直向上。瓶口上方一片空，结果规划器在这段路上连两厘米都没走完。</p>
 <figure class="watch" id="watch">
 <div class="pair"><a class="frame" href="soda-real.html?t=55&amp;from=4#film" aria-label="回看实拍 00:55，开瓶器停在瓶口附近"><img src="assets/soda/55.jpg" width="1280" height="720" alt="开瓶器停在瓶口附近"><span class="badge">▶　00:55</span></a><a class="frame" href="soda-real.html?t=58&amp;from=4#film" aria-label="回看实拍 00:58，开瓶器向手柄侧撤出"><img src="assets/soda/58.jpg" width="1280" height="720" alt="开瓶器向手柄侧撤出"><span class="badge">▶　00:58</span></a></div>
 <figcaption><span>左图看工具和瓶口的位置，右图看两者分开后的空间。</span><a href="soda-real.html?t=58&amp;from=4#film">从 00:58 回看实拍 →</a></figcaption>
 </figure>
-<p>11 月 13 日前的方案是沿竖直方向抬起开瓶器。按那次的起始姿态，在规划里往上走约 14 毫米，右臂第 4 个关节就逼近了 −145° 的限位。求解器没法给下一步找到一组合适的关节角。</p>
-<p>日志里有个很重要的细节，<code>motor_commands_sent</code> 的值是 <code>false</code>。那次失败留在规划器里，手臂没有真的撞到限位。</p>
-<h2>试着从旁边出去</h2>
-<p>把手放在桌上，保持手腕角度不变，试着只抬高手背。手肘、肩膀都得配合。机器人也一样。瓶口上面有空位，并不能保证每个关节都还有活动余量。</p>
-<p>后来改成沿瓶盖所在的平面，向开瓶器手柄一侧退。这样能保持挂钩相对瓶口的高度。离线检查时，沿新方向试到 40 毫米，原来快到限位的关节角度基本没变。</p>
+<h2>我先查了最后一个有解的位置</h2>
+<p>在 11 月 13 日前的方案里，右臂带着开瓶器沿竖直方向升高。翻到规划记录 187cf5b0，工具往上挪了约 14 毫米，右臂第 4 个关节已经逼近 −145° 的限位。下一步末端位置给定以后，求解器找不到满足条件的一组关节角。</p>
+<p>我还单独查了失败文件。<code>motor_commands_sent</code> 记录为 <code>false</code>。这 14 毫米是规划时试算出来的，这次没有把失败的路径发到真机上。</p>
+<h2>沿着盖面退，给第 4 个关节留出余量</h2>
+<p>开瓶器要离开瓶口，钩子和盖沿分开就够了。沿瓶盖平面往手柄这一侧退，钩子相对瓶口的高度可以保持不变。我换了这个方向，再拿当时的起始姿态做离线检查。</p>
 <div class="direction" id="paths">
   <div><b>竖直向上 ↑</b><strong>约 14 mm</strong><span>原路径在规划中遇到关节限位</span></div>
   <div><b>沿盖面侧移 ↖</b><strong>40 mm 内</strong><span>新路径离线检查，J4 角度基本不变</span></div>
 </div>
-<p class="fine">14 毫米是向上试算遇阻的位置，40 毫米是我沿侧向检查到的距离。两条路走的方向不同，后一个数字也没有探到侧向极限。</p><h2>挂钩走到哪一步，决定了怎么退</h2>
-<p>到 11 月 23 日，调试记录里又出现了另一类误停。工具才走到盖顶就失败了，回退逻辑却拿最后抽出工具的那条预览线，判断当前姿态是不是偏离了路线。它根本还没到过那里，当然对不上。</p>
-<p>改法是记住这一次真正执行过哪些动作。失败时先查挂钩在哪儿，再决定能退哪一段。</p>
+<p>侧向一直试到 40 毫米，原来逼近限位的那个关节角度基本没变。14 毫米是向上遇阻的位置，40 毫米只是这次向侧面检查到的距离。两条路径的终点不同，我没有把这两个数相减来算提升。</p>
+<h2>走到哪一步，就从那一步退</h2>
+<p>11 月 23 日又碰到一次误停。工具才到盖顶，回退逻辑已经拿最后抽出工具的预览线来比。起点离那条线很远，程序判了偏离。实际这一次，钩子根本没走到最后那段。</p>
+<p>我把已经执行过的动作记下来。需要退回时，先查钩子还在盖子上方、盖沿外面，还是已经探到盖沿下面。</p>
 <dl class="cases">
 <dt>刚碰到盖顶</dt><dd>先核对钩子仍在盖沿外，再沿瓶轴退到下压前的位置。没有走过的撬动路径不参与回退。</dd>
 <dt>钩子可能还扣着</dt><dd>按相反顺序退回已经走过的撬动、上探和内探动作。先卸掉负载，等钩子回到外侧再抬。</dd>
 <dt>到了工具脱离阶段</dt><dd>这时才用侧向抽出的路径。工具让出视野，等手臂静止，再取一帧画面检查瓶口。</dd>
-</dl><p>以前看回放，我只在意最后停在哪里。现在还会倒回去看挂钩有没有钻进过盖沿。退路取决于它走过的那几步。再往前想，假如起手时就把退出这段也算一遍，能不能在两手还没靠近之前发现关节余量不够？</p>
-    <details class="reference"><summary>这篇核对了哪些记录？</summary><p>11 月 13 日退出方向变更说明，规划记录 187cf5b0 的失败文件与求解器日志，以及 11 月 23 日按失败阶段处理回退的改动。14 毫米和 40 毫米来自当时的路径分析。</p></details>
-
-    <div class="endlinks">
-      <a href="soda-pry.html" rel="prev"><small>← 上一篇</small><b>手腕转了，怎么把整瓶汽水提起来了？</b></a>
-      <a href="soda-planning.html" rel="next"><small>下一篇 →</small><b>两只手都不动，程序在等什么？</b></a>
+</dl>
+<p>这次我留下了两道检查。开盖之前，把退出姿态放进整段路径里一起试算。执行中途退出，就按本次真正走过的动作撤回。前一件事让后面的计时多出了一段，也让我重新看了一遍“规划耗时”。</p>
+<details class="reference"><summary>我用到的调试记录</summary><p>11 月 13 日退出方向变更说明，规划记录 187cf5b0 的失败文件与求解器日志，以及 11 月 23 日按失败阶段处理回退的改动。14 毫米和 40 毫米来自当时的路径分析。</p></details>
+<div class="endlinks">
+      <a href="soda-pry.html" rel="prev"><small>← 上一篇</small><b>手腕转了，两只手却一起提起了瓶子</b></a>
+      <a href="soda-planning.html" rel="next"><small>下一篇 →</small><b>我把 24.51 秒的规划记录拆成了五段</b></a>
     </div>
-    <div class="back"><a href="soda-real.html#series">返回系列目录</a><a href="#top">回到篇首 ↑</a></div>
-  </article>
+<div class="back"><a href="soda-real.html#series">返回系列目录</a><a href="#top">回到篇首 ↑</a></div>
+</article>
 </div>
 </main>
 <script src="assets/js/soda-reading.js?v=1229a" defer></script>

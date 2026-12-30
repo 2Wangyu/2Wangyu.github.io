@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9faf7">
+  <title>灵巧手 Sim2Real 03 · 接上 P2 左手，复查捏合时的缝隙 · 余旺</title>
+  <meta name="description" content="从镜头里的手到上位机，再到桌面上的左手。把 14 秒实拍、19 个采样点和一次模型表面检查分开看。">
+  <link rel="canonical" href="https://2wangyu.github.io/hand-03-follow.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="灵巧手 Sim2Real 03 · 接上 P2 左手，复查捏合时的缝隙">
+  <meta property="og:description" content="从镜头里的手到上位机，再到桌面上的左手。把 14 秒实拍、19 个采样点和一次模型表面检查分开看。">
+  <meta property="og:url" content="https://2wangyu.github.io/hand-03-follow.html">
+  <meta property="og:image" content="https://2wangyu.github.io/assets/p2/follow.jpg">
+  <meta property="og:image:alt" content="P2 左手、电脑上的手模型与操作者的手同框">
+  <link rel="prev" href="hand-02-curves.html">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
+  <link rel="stylesheet" href="assets/css/field-notes.css?v=rn1230a">
+  <link rel="stylesheet" href="assets/css/hand-notes.css?v=rn1230a">
+  <link rel="stylesheet" href="assets/css/research.css?v=rn1230a">
+
+</head>
+<body id="top" class="edition hand-story">
+<a class="skip" href="#article">跳到正文</a>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
+  <nav aria-label="主要导航"><a href="index.html#work">项目</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
+  <a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a>
+</div></header>
+<nav class="chapters rn-chapters" aria-label="系列导航"><a href="hand-sim2real.html#series">目录</a><a aria-label="第 1 篇 从一张手指照片对齐 URDF" href="hand-01-calibration.html">对齐</a><a aria-label="第 2 篇 同样的 30°，拇指弯出了两种手型" href="hand-02-curves.html">曲线</a><a aria-label="第 3 篇 接上 P2 左手，复查捏合时的缝隙" href="hand-03-follow.html" aria-current="page">跟随</a></nav>
+<main class="rn-shell " id="article">
+
+<header class="rn-opening rn-split">
+  <div class="rn-caption">
+    <div class="rn-label"><a href="hand-sim2real.html#series">灵巧手 Sim2Real</a><span>/</span>03 / 03</div>
+    <h1>接上 P2 左手<span>复查捏合时的缝隙</span></h1>
+    <p>我把自己的手、上位机和 P2 左手放进同一个画面。实拍能看出手指跟随的大致顺序。想看清拇指和食指捏合时还差多少，我又做了几组离线检查。</p>
+    <div class="rn-by"><a href="blog.html">余旺</a>　·　<time datetime="2026-12-14">2026.12.14</time></div>
+  </div>
+  <figure id="p2-left" class="follow-film">
+  <video id="p2-player" controls playsinline muted preload="metadata" width="720" height="1280" poster="assets/p2/follow.jpg" src="assets/p2/follow.mp4" aria-label="P2 左手跟随人手张开和握拳" aria-describedby="p2-caption"></video>
+  <figcaption id="p2-caption"><strong>14 秒实拍 · P2 左手</strong>
+    <p>右边是我的手，中间是上位机，左边是桌上的机械手。第 8 秒左右我握拳，再把手摊开。</p>
+    <div class="hand-cues" hidden><button type="button" data-p2="0" aria-controls="p2-player">00:00 张手</button><button type="button" data-p2="8" aria-controls="p2-player">00:08 握拳</button></div>
+    <span class="p2-status" role="status"></span>
+    <a href="assets/p2/follow.mp4">单独打开视频 ↗</a>
+  </figcaption>
+</figure>
+</header>
+
+<article class="rn-copy">
+
+<h2 id="calibration">先给镜头前这只手定个参照</h2>
+<p>前两篇标的是机械手。到了摄像头这里，换了操作者、镜头角度或者手离镜头的距离，图像里的指尖位置也跟着变。这次我要先给自己的手找一个参照。</p><p>在矢量 V2 模式下，我先按 <kbd>C</kbd>，张开左手，让手腕和五根手指完整入镜。想补一个闭合参考时，再让拇指和食指轻触，稳住约一秒，按 <kbd>P</kbd>。这一步可选，只对本次运行有效。画面里的黄圈表示算法估计两指接触。标定时真机同步暂停，跟踪中断后也要手动恢复。</p><p>上位机把摄像头给出的人手关键点转到以手掌为参照的坐标系。做拇食捏合，我会看一支从拇指尖指向食指尖的向量。长度告诉我离多远，方向告诉我食指在拇指的哪一边。程序还会检查末节朝向和深度，免得两根手指在屏幕上叠起来就判成捏住。</p>
+<h2 id="depth">留住平面位置，只把食指往后挪</h2>
+<p>我做了一组离线对照。给程序的二维关键点不动，只改食指尖的合成深度。镜头里两根指头看起来挨在一起，深度一换，结果就变了。</p><div class="rn-table"><table><caption>同一组平面关键点 · 合成输入</caption><thead><tr><th scope="col">深度偏移</th><th scope="col">程序判定</th><th scope="col">模型标记点距离</th></tr></thead><tbody>
+<tr><th scope="row">0 毫米</th><td>捏合</td><td>约 2.4 毫米</td></tr>
+<tr><th scope="row">42 毫米</th><td>捏合</td><td>约 2.4 毫米</td></tr>
+<tr><th scope="row">90 毫米</th><td>分开</td><td>约 93.5 毫米</td></tr>
+</tbody></table></div>
+<p>这三个数是我送进去的测试条件。它们能看出深度参与了判断，具体在哪个位置切换，还和手的朝向、弯曲程度有关。</p>
+<h2 id="points">捏合时，两个标记点还隔着 2.4 毫米</h2>
+<p>我又把一段合成的张开、捏合、松开动作拆成 19 个采样点。第 9 到第 12 个点，距离一直在 2.4 毫米。这里量的是模型上两个固定标记点。</p><section id="pinch" aria-label="P2 离线回放"><strong>把一次捏合慢放来看</strong>
+<p>拖动滑块，看拇指和食指的模型标记点怎样靠近、分开。</p>
+<div style="display:flex;align-items:center;justify-content:center;gap:0;height:72px;background:#f0f6f3;border-radius:12px" aria-hidden="true"><span style="width:18px;height:18px;border-radius:50%;background:#13695f"></span><span id="p2-gap" style="border-top:2px dashed #6f9186;width:1.4%"></span><span style="width:18px;height:18px;border-radius:50%;background:#bc642b"></span></div>
+<input aria-label="回放采样点" id="p2-sample" type="range" min="0" max="18" value="9" style="width:100%;margin:18px 0;accent-color:#156b63">
+<output id="p2-read" for="p2-sample">第 10 / 19 个采样点 · 捏合 · 2.4 mm</output>
+<small>用合成关键点序列做的离线测试，每隔 5 帧取一个点。虚线表示标记点间距，圆点大小仅作示意。</small></section><script>
+(()=>{
+ const mm=[106.2,91.9,91.9,120.7,122.7,113.3,69.3,40.9,2.4,2.4,2.4,2.4,35.2,66.1,115.3,121.7,121.8,121.8,121.2];
+ const slider=document.getElementById('p2-sample');
+ function update(){
+  const i=Number(slider.value);
+  document.getElementById('p2-gap').style.width=mm[i]*0.6+'%';
+  document.getElementById('p2-read').textContent='第 '+(i+1)+' / 19 个采样点 · '+(i<5?'张开':i<8?'靠近':i<12?'捏合':'松开')+' · '+mm[i].toFixed(1)+' mm';
+ }
+ slider.addEventListener('input',update);update();
+})();
+</script><p>如果把 2.4 毫米当成指腹之间的空隙，再往里压，就可能让两根手指的模型穿到一起。标记点固定在指节上，先靠近的可能是指腹边缘。</p>
+<h2 id="surface">去掉标记球，只量指腹和外壳</h2>
+<p>我另外选了一组对捏姿态，先换成真机能接收的整数指令，再沿曲线算回关节角。这次只留两指末端的外壳和指腹网格。沿分离方向算间隙下界，再找最近的一对网格顶点作上界。</p><div class="scroll words"><table><tr><td>测量对象</td><td>离线结果</td></tr><tr><td>连续回放中的两个标记点</td><td>捏合时约 2.4 mm</td></tr><tr><td>单独测试姿态下的外壳和指腹</td><td>约 0.104 至 0.147 mm</td></tr></table></div><p>在这一个测试姿态下，模型表面已经很接近，还留了一点缝。两行用的输入不同，不能拿来相减做补偿。至于真手何时接触、接触后用了多大力，这段视频和几何计算都没有量到。</p>
+<h2 id="urdf">换台电脑，先把模型和参数配成一套</h2>
+<p>我最初打算把“标定”目录直接发过去。打开一看，里面有两只手的标定数据，却没有 P2 的 URDF 和网格。只拿这份目录，对方连模型都显示不出来。我重新整理了二代左手的迁移包。</p><ol><li><strong>先把模型显示出来。</strong> P2 左手包里保留了原始 URDF 和 28 个 STL。独立查看器用 <code>left_portable.urdf</code>，它按相对路径找模型。两份 URDF 的网格路径统一成文件名后，核对过的 XML 结构一致。</li>
+<li><strong>再核对这套参数属于哪只手。</strong> 我用原始 <code>freedom_left_hand.urdf</code> 按映射程序的换行规则计算 SHA-256，分别和标定台数据、上位机配置核对，两处都匹配。相对路径版改过文件内容，不能替代原件做这一步。</li>
+<li><strong>最后才是角度换算。</strong> P2 左手有 7 个主动轴。协议数组有 9 个位置，按从 0 开始的下标，3 和 5 保持锁定。<code>forward</code> 把设备端的度数换成仿真关节的弧度，<code>inverse</code> 再按标定关系反算设备指令。</li></ol><p>迁移包能单独加载模型、复算手型。要把镜头前的动作再带到真机上，还需要 RGB 跟踪和设备通信。我把这两部分留在上位机里。</p>
+<p>回到开头的实拍，我能看到人手握拳、模型弯曲、机械手再张开。下一次要量跟随误差，我会把同一时刻的目标、设备反馈和独立测量存到一起。这次留下的深度测试、标记点间距和网格间隙，都不能代替真机误差。</p>
+<aside class="rn-note"><strong>本篇记录</strong><p>P2 左手实拍、矢量 V2 跟随记录、19 点离线回放和独立网格检查。滑块下的采样点来自合成动作，不对应录像帧。</p></aside><nav class="rn-pager" aria-label="系列篇目">
+  <a href="hand-02-curves.html" rel="prev"><span>← 上一篇</span>同样的 30°，拇指弯出了两种手型</a>
+  <a href="hand-sim2real.html#series" rel="next"><span>全系列 →</span>返回系列目录</a>
+</nav><a class="rn-home" href="hand-sim2real.html#part-03">第 03 篇 · 回到系列目录</a>
+</article>
+
+</main>
+<footer class="wrap rn-footer"><a href="blog.html">← 全部文章</a><a href="#top">回到开头 ↑</a></footer>
+<script defer src="assets/js/reading.js?v=rn1230a"></script>
+<script defer src="assets/js/hand-follow.js?v=rn1230a"></script>
+</body>
+</html>

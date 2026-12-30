@@ -3,11 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>瓶盖开了，为什么还报失败？ · 余旺</title>
-<meta name="description" content="同一天两次递瓶，都是到了人面前才分出成败。">
+<title>双臂开汽水 06 · 开完瓶，我又查了 27 次收尾失败 · 余旺</title>
+  <meta name="description" content="我把递给人和放回桌面分开统计，才发现 14 次停在放桌面这一步。">
+  <link rel="canonical" href="https://2wangyu.github.io/soda-handover.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="双臂开汽水 06 · 开完瓶，我又查了 27 次收尾失败">
+  <meta property="og:description" content="我把递给人和放回桌面分开统计，才发现 14 次停在放桌面这一步。">
+  <meta property="og:url" content="https://2wangyu.github.io/soda-handover.html">
+  <meta property="og:image" content="https://2wangyu.github.io/assets/soda/64.jpg">
+  <meta property="og:image:alt" content="双臂机器人协作开汽水实拍">
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
-<link rel="stylesheet" href="assets/css/soda-series.css?v=1229e">
+<link rel="stylesheet" href="assets/css/soda-series.css?v=rn1230a">
 
 <link rel="stylesheet" href="assets/css/field-notes.css?v=1229k">
 </head>
@@ -37,25 +44,30 @@
     <a class="index-back" href="soda-real.html#series">全部手记 ↗</a>
   </aside>
   <article class="entry-body">
-    <h1>瓶盖开了，为什么还报失败？</h1>
-    <p class="intro">录像最后一帧，汽水递到了人面前，五根手指还握着瓶身。最难从画面判断的事，恰好是接下来这一下，到底该不该松手？</p>
-
+<h1>开完瓶，我又查了 27 次收尾失败</h1>
+<p class="intro">实拍最后，左手已经把汽水送到人面前，五根手指仍握着瓶子。镜头在这里停了。我去找运行记录，把检测到人、等人接瓶、张手和撤回四件事分开看。</p>
 <figure class="watch" id="watch">
 <a class="frame" href="soda-real.html?t=64&amp;from=6#film" aria-label="回看实拍 01:04，左手把瓶子向前送。镜头在松手前结束。"><img src="assets/soda/64.jpg" width="1280" height="720" alt="左手把瓶子向前送。镜头在松手前结束。"><span class="badge">▶　01:04</span></a>
 <figcaption><span>录像拍到的是持瓶前送。接下来讲的松手和后撤，要看各自的运行记录。</span><a href="soda-real.html?t=64&amp;from=6#film">从 01:04 回看实拍 →</a></figcaption>
 </figure>
-<h2>11 月 19 日，汽水递到了，手却没松</h2>
-<p>我把当天中午和傍晚的两次运行排在一起。视觉都看到了瓶盖脱落，右手都移到了拍照位，程序也都检测到了人。到第 80 秒左右，光看画面应该很难猜出哪次会失败。</p><table class="compare" id="handover"><caption>11 月 19 日的两次递瓶</caption>
+<h2>11 月 19 日，我把中午和傍晚的交接放在一起</h2>
+<p>中午的 15b805 和傍晚的 4768de 都看到了瓶盖脱落，右臂都让出了拍照位置，程序也都检测到了人。两次都在第 80 秒附近把瓶子递到面前。</p>
+<table class="compare" id="handover"><caption>11 月 19 日的两次递瓶</caption>
 <thead><tr><th scope="col">事件</th><th scope="col">12:11 开始</th><th scope="col">17:12 开始</th></tr></thead><tbody><tr><th scope="row">开盖检查通过</th><td>58.11 秒</td><td>53.07 秒</td></tr><tr><th scope="row">递到人面前</th><td>79.52 秒</td><td>80.49 秒</td></tr><tr><th scope="row">开始等人接瓶</th><td>79.56 秒</td><td>80.52 秒</td></tr><tr><th scope="row">开始张手</th><td>—</td><td>83.83 秒</td></tr><tr><th scope="row">开始撤回</th><td>—</td><td>85.51 秒</td></tr><tr><th scope="row">交接结果</th><td>80.46 秒 失败</td><td>89.18 秒 完成</td></tr></tbody></table>
-<p class="fine">秒数从各自运行开始算。“—”表示日志没有进入该步骤。交接结果取自松手与撤回步骤的结束事件。</p><p>中午这次，开始等人接瓶不到一秒，程序就报了错。日志里写的是“持瓶臂载荷估计无效”。左臂已经把瓶子递到人面前，却没法从关节反馈算出手里还托着多大重量。光知道人站在那里，哪敢松手？</p>
+<p class="fine">秒数从各自运行开始算。“—”表示日志没有进入该步骤。交接结果取自松手与撤回步骤的结束事件。</p>
+<p>中午那次，程序开始等人接瓶不到一秒，就报了“持瓶臂载荷估计无效”。我翻到这一步，左臂没能从关节反馈估出手里还托着多大重量。程序只知道人已经站在那儿，没得到接稳的证据，停在了松手之前。</p>
 <p>到了傍晚，松手时的视觉确认和受力确认都通过了。记录里这才有了张手、撤回两步。从开始等人到开始张手，等了 3.31 秒。<a href="soda-real.html#run-clock">把傍晚这趟从抓瓶看到撤回 →</a></p>
-<h2 id="table-stop">11 月 27 日，换成放桌上，还是会失败</h2>
-<p>上一篇拆时间的那次，跑到第 86.57 秒，系统确认瓶盖已经离开了。接下来左手要去桌面放置位，到第 104.08 秒，这个步骤报错。左臂偏离预定位置 11.30°，还没走到松手那一步。</p>
-<p>11 月 28 日，程序把预计瓶底落桌的位置和允许继续下降的最远位置分开，回撤也从实际接触的位置开始算。交给人时另有个问题。手指已经张开，瓶子可能还在掌边。29 日的改动又加了一个确认，等瓶子离开手部观察区域再退。</p>
-<h2>四次交接，先算好的路都没用上</h2>
-<p>为了省时间，程序可以在开盖前根据预计的结束姿态，提前规划后面的递瓶路线。等盖子开了，再对一次两臂实际停在哪里。如果起点变了，这条预先算好的路线就得重算。</p>
-<p>我把开盖步骤和整次演示都通过的 5 条记录翻出来看。11 月 29 日到 12 月 1 日的 4 条，全都记着预规划失效。其中 3 条是右臂离开了预设起点，1 条是左臂。程序用当时的反馈重新规划，接着才完成了后面的动作。</p>
-<p>这和第一篇里的瓶口坐标其实是同一个问题。抓瓶前算好的瓶口位置，手一抬就变了。开盖前算好的递瓶路线，手腕转完也可能用不上。上一段结束时机器人实际停在哪里，才是下一段的起点。</p><h2 id="results">把 214 条调试记录分开看</h2><p>归档里有自动演示，也有单步调试。我逐条对过开盖步骤（P3）和整次运行的状态。先挑出 33 条开盖步骤通过的，再往右看它们最后停在哪里。</p><div class="outcomes" aria-label="开盖步骤通过的 33 条记录"><div><b>5</b>整次完成</div><div><b>27</b>后续失败</div><div><b>1</b>人工中止</div></div><p>我起初把这 27 条统称为“交接失败”。逐条查了最后报错的步骤，才发现有 14 次跑的是桌面放置，任务里根本不需要人来接。</p>
+<h2 id="table-stop">11 月 27 日，放回桌面也停在松手之前</h2>
+<p>我又拿出上一篇拆时间的 226c22。第 86.57 秒，程序确认瓶盖已经离开。第 104.08 秒，左臂去桌面放置位时报错，日志里写着“左臂偏离递瓶位 11.30°”，手还没有张开。</p>
+<p>28 日，我把瓶底预计落桌的位置和允许继续下降的最远位置分开。回撤时也从真正接触的位置起算。递给人的分支还有一种情况，手指已经张开，瓶子却还靠在手边。29 日又加了一次确认，等瓶子离开手部观察区域再退。</p>
+<h2>开盖之前算好的四条路，最后都重算了</h2>
+<p>我想省掉递瓶前的等待，先按预计的开盖结束姿态，把交接路线规划好。等开盖完成，再对一下两只手实际停在哪里。</p>
+<p>把开盖和整次流程都完成的 5 条记录找出来，11 月 29 日至 12 月 1 日占 4 条。四次预先算好的路都失效了。3 次是右臂离开了预计起点，1 次是左臂。程序按当时的反馈重新规划，才把后面做完。</p>
+<p>绕了一圈，还是第一篇抓瓶时那件事。前面一动，原来的坐标就得复查。这回需要更新的从瓶口换成了两条手臂的起点。</p>
+<h2 id="results">把 214 条调试记录按最后一步分开</h2>
+<p>12 月 3 日归档时有 201 条自动模式记录、13 条单步记录。我先看开盖步骤 P3，再看整次运行。开盖通过的 33 条里，收尾结果分成了三种。</p>
+<div class="outcomes" aria-label="开盖步骤通过的 33 条记录"><div><b>5</b>整次完成</div><div><b>27</b>后续失败</div><div><b>1</b>人工中止</div></div>
+<p>这 27 次里，有 14 次停在放回桌面。要是把它们都归在递瓶交接里，光是这 14 次就要查错地方。</p>
 <figure class="lab-figure" id="where-stopped">
   <figcaption><span class="lab-tag">开盖通过、后续失败的 27 次</span><strong>程序最后停在哪一步</strong></figcaption>
   <dl class="stop-counts">
@@ -67,17 +79,21 @@
   <p class="lab-note">每条记录按唯一报错步骤归类。横条长度以最多的 14 次为基准。</p>
   <a class="data-link" href="assets/soda/p7-breakdown.csv" download>下载四类记录计数（CSV）↓</a>
 </figure>
-<p>表里前两行合计 21 次，在程序里共用一个步骤名 p7_plan_handover。它从规划一直管到移动。比如 11 月 27 日那次，路已经算出来了，是左臂没走到目标位。只按名字去改规划器，就查错地方了。</p>
-<p>开盖的判据也换过。33 条里有 31 条通过视觉验盖，另 2 条只依据工具脱离时的力信号。那 2 条后来都失败了。</p><table class="matrix"><caption>开盖步骤 × 整次运行（条）</caption><thead><tr><th>开盖步骤</th><th>完成</th><th>失败</th><th>中止</th><th>运行中</th><th>合计</th></tr></thead><tbody><tr><th scope="row">通过</th><td>5</td><td>27</td><td>1</td><td>0</td><td>33</td></tr><tr><th scope="row">失败</th><td>0</td><td>48</td><td>0</td><td>0</td><td>48</td></tr><tr><th scope="row">中止</th><td>0</td><td>0</td><td>7</td><td>0</td><td>7</td></tr><tr><th scope="row">跳过</th><td>4</td><td>1</td><td>0</td><td>0</td><td>5</td></tr><tr><th scope="row">待执行</th><td>0</td><td>95</td><td>25</td><td>1</td><td>121</td></tr><tr><th scope="row">合计</th><td>9</td><td>171</td><td>33</td><td>1</td><td>214</td></tr></tbody></table><p class="fine">“运行中”是归档时的状态。中止和跳过单列。<a href="assets/soda/stage-counts.csv" download>下载交叉统计 CSV</a></p><p>再换个方向，从“整次完成”这列往下看，一共有 9 条，其中 4 条直接跳过了开盖。所以，9 条完成不等于开了 9 瓶。这 214 条横跨不同版本、起点和单步调试。要算整套系统的成功率，我会先固定版本和起点，要求每次跑完同样的流程。</p>
-<p>下次再拍这段演示，我会让镜头多留几秒。把对方接稳、机械手张开、瓶子离手和两臂撤回一起拍下来。看完最后这几秒，才好回答开头的问题。</p>
-    <details class="reference"><summary>这篇核对了哪些记录？</summary><p>12 月 3 日归档的 214 条运行索引和对应状态文件，其中自动模式 201 条、单步模式 13 条。11 月 19 日两次交接分别是 15b805、4768de。11 月 27 日的桌面放置是 226c22。四次重规划依据 11 月 29 日至 12 月 1 日的事件顺序。这里的“完成”仅指各次配置要求的步骤，不能推出已经连续跑通取工具、插吸管等全部七段。</p></details>
-
-    <div class="endlinks">
-      <a href="soda-planning.html" rel="prev"><small>← 上一篇</small><b>两只手都不动，程序在等什么？</b></a>
+<p>前两行加起来有 21 次，它们在代码里共用 <code>p7_plan_handover</code> 这个步骤名。它从规划一直管到移动。27 日那次已经有了路，左臂没走到放置位。只按步骤名归因给规划器，就查错了地方。</p>
+<p>开盖判据也换过。33 条里，31 条有视觉验盖，另外 2 条只依据工具脱离时的力信号。那 2 条后来都失败了。</p>
+<table class="matrix"><caption>开盖步骤 × 整次运行（条）</caption><thead><tr><th>开盖步骤</th><th>完成</th><th>失败</th><th>中止</th><th>运行中</th><th>合计</th></tr></thead><tbody><tr><th scope="row">通过</th><td>5</td><td>27</td><td>1</td><td>0</td><td>33</td></tr><tr><th scope="row">失败</th><td>0</td><td>48</td><td>0</td><td>0</td><td>48</td></tr><tr><th scope="row">中止</th><td>0</td><td>0</td><td>7</td><td>0</td><td>7</td></tr><tr><th scope="row">跳过</th><td>4</td><td>1</td><td>0</td><td>0</td><td>5</td></tr><tr><th scope="row">待执行</th><td>0</td><td>95</td><td>25</td><td>1</td><td>121</td></tr><tr><th scope="row">合计</th><td>9</td><td>171</td><td>33</td><td>1</td><td>214</td></tr></tbody></table>
+<p class="fine">“运行中”是归档时的状态。中止和跳过单列。<a href="assets/soda/stage-counts.csv" download>下载交叉统计 CSV</a></p>
+<p>再看整次完成这一列，一共有 9 条，4 条跳过了开盖。真正同时满足开盖通过、按当次配置走到结束的有 5 条。这里混着不同版本、起点和单步调试，我只拿它定位失败集中在哪段。</p>
+<h2>我会让下一段录像多留几秒</h2>
+<p>这一轮，程序已经能把左手持瓶、右手撬盖和后面的交接接起来。录像记录了开盖和前送，运行日志另外留下了确认接瓶、松手和撤回的完整顺序。最初任务单上的取工具、还工具和插吸管，没在这批真机记录里从头连到尾。</p>
+<p>下次拍摄我会把镜头留到瓶子真正离手、两臂撤回。这样再看最后那几秒，就能把画面和交接记录放在一起了。</p>
+<details class="reference"><summary>我用到的调试记录</summary><p>12 月 3 日归档的 214 条运行索引和对应状态文件，其中自动模式 201 条、单步模式 13 条。11 月 19 日两次交接分别是 15b805、4768de。11 月 27 日的桌面放置是 226c22。四次重规划依据 11 月 29 日至 12 月 1 日的事件顺序。这里的“完成”仅指各次配置要求的步骤，不能推出已经连续跑通取工具、插吸管等全部七段。</p></details>
+<div class="endlinks">
+      <a href="soda-planning.html" rel="prev"><small>← 上一篇</small><b>我把 24.51 秒的规划记录拆成了五段</b></a>
       <a href="soda-real.html#series" rel="next"><small>全系列 →</small><b>返回六篇目录</b></a>
     </div>
-    <div class="back"><a href="soda-real.html#series">返回系列目录</a><a href="#top">回到篇首 ↑</a></div>
-  </article>
+<div class="back"><a href="soda-real.html#series">返回系列目录</a><a href="#top">回到篇首 ↑</a></div>
+</article>
 </div>
 </main>
 <script src="assets/js/soda-reading.js?v=1229a" defer></script>

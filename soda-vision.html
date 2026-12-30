@@ -3,11 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>同一个瓶盖，两个位置差了 15 厘米 · 余旺</title>
-<meta name="description" content="程序选中的盖沿附近，49 个像素都没读到深度。">
+<title>双臂开汽水 02 · 同一个瓶盖，两次定位差了 15 厘米 · 余旺</title>
+  <meta name="description" content="把目标投回原图。选中的盖沿附近，49 个像素都没读到深度。">
+  <link rel="canonical" href="https://2wangyu.github.io/soda-vision.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="双臂开汽水 02 · 同一个瓶盖，两次定位差了 15 厘米">
+  <meta property="og:description" content="把目标投回原图。选中的盖沿附近，49 个像素都没读到深度。">
+  <meta property="og:url" content="https://2wangyu.github.io/soda-vision.html">
+  <meta property="og:image" content="https://2wangyu.github.io/assets/soda/15.jpg">
+  <meta property="og:image:alt" content="双臂机器人协作开汽水实拍">
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
-<link rel="stylesheet" href="assets/css/soda-series.css?v=1229e">
+<link rel="stylesheet" href="assets/css/soda-series.css?v=rn1230a">
 
 <link rel="stylesheet" href="assets/css/field-notes.css?v=1229k">
 </head>
@@ -37,20 +44,17 @@
     <a class="index-back" href="soda-real.html#series">全部手记 ↗</a>
   </aside>
   <article class="entry-body">
-    <h1>同一个瓶盖，两个位置差了 15 厘米</h1>
-    <p class="intro">10 月 29 日的一张示教图里，开瓶器已经贴近瓶口。程序却选中了一个离相机将近 59 厘米的盖沿。挂钩附近的深度，明明只有 44 厘米左右。</p>
-
+<h1>同一个瓶盖，两次定位差了 15 厘米</h1>
+<p class="intro">我把左手持瓶后的画面存了下来。开瓶器已经挨着瓶口，程序选中的盖沿却离相机将近 59 厘米，挂钩附近的深度只有 44 厘米左右。我先回头核对了存下来的原图和拟合报告。</p>
 <figure class="watch" id="watch">
 <a class="frame" href="soda-real.html?t=15&amp;from=2#film" aria-label="回看实拍 00:15，瓶子移到了两臂之间，瓶口已经倾斜。"><img src="assets/soda/15.jpg" width="1280" height="720" alt="瓶子移到了两臂之间，瓶口已经倾斜。"><span class="badge">▶　00:15</span></a>
 <figcaption><span>实拍里的瓶身已经倾斜。下面重查的是 10 月 29 日另一帧示教数据。</span><a href="soda-real.html?t=15&amp;from=2#film">从 00:15 回看实拍 →</a></figcaption>
 </figure>
-<p>有两条路能找瓶盖。一条是直接看红色的盖子，结合深度图算位置。另一条是把整瓶的三维模型和画面套在一起，再按模型上瓶盖的位置往上推。</p>
-<p>10 月 29 日那帧数据里，直接拟合的瓶盖中心沿相机深度方向约 443 毫米，整瓶推出来的中心约 592 毫米。加上左右和上下的偏差，两个中心在三维空间里相差 151.6 毫米。</p>
-<h2>先查是不是拿错了帧</h2>
-<p>第一件事是对记录。归档清单的校验值能对上，保存的观测和单独导出的报告也一致。换句话说，那个离谱的位置在保存前就已经出现了。</p>
-<p>旧逻辑把整瓶推算的位置当成参照。直接看瓶盖得到的位置只要和它相差超过 50 毫米，程序就会怀疑直接检测读到了背景。这帧差了 151.6 毫米，于是直接检测先出局了。</p>
-<p>我往下翻了几个字段，发现被留下来的那个候选也有问题。整瓶的几何检查通过了，可它推算出的瓶盖没通过深度复核。</p>
-<h2>把坐标投回相机，看那儿到底有没有东西</h2>
+<p>我有两条路找瓶盖。一条直接对着红盖做拟合。另一条先把整只瓶子对上，再沿瓶身模型推算瓶盖。10 月 29 日 22:38 的这份记录里，直接拟合得到的瓶盖中心深度约 443 毫米，从整瓶推出来约 592 毫米。把左右、上下的偏差也算进去，两个中心相距 151.6 毫米。</p>
+<h2>我先核对原图和拟合报告</h2>
+<p>归档清单里的校验值能对上，保存下来的观测和单独导出的报告也一致。那两个位置在保存以前就已经不同了。</p>
+<p>旧逻辑先信整瓶模型。直接拟合出来的瓶盖中心只要和它相差超过 50 毫米，程序就会怀疑直接检测读到了背景。我把保留下来的那一路也翻出来看，整瓶的几何检查过了，推算出的盖子却没通过深度复核。</p>
+<h2>把两个候选放回同一幅图</h2>
 <p>我把当时算出的盖沿目标标成 A，开瓶器的挂钩检测点标成 B。再回到同一帧深度图，以 A、B 为中心，各取 7 × 7 个像素。</p>
 <figure class="proof depth" id="camera">
   <div class="lens" role="group" aria-label="切换 10 月 29 日示教图的显示范围">
@@ -67,22 +71,20 @@
   <div class="patches"><div class="patch"><b>A · 旧盖沿目标</b><div class="samples" aria-hidden="true"><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span></div><strong>0 / 49 个有效点</strong><span>没有有效深度</span></div><div class="patch"><b>B · 挂钩检测点</b><div class="samples" aria-hidden="true"><span style="--alpha:0.375">439</span><span style="--alpha:0.440">440</span><span style="--alpha:0.440">440</span><span style="--alpha:0.440">440</span><span style="--alpha:0.440">440</span><span style="--alpha:0.505">441</span><span style="--alpha:0.570">442</span><span style="--alpha:0.375">439</span><span style="--alpha:0.375">439</span><span style="--alpha:0.440">440</span><span style="--alpha:0.440">440</span><span style="--alpha:0.440">440</span><span style="--alpha:0.440">440</span><span style="--alpha:0.505">441</span><span style="--alpha:0.310">438</span><span style="--alpha:0.375">439</span><span style="--alpha:0.375">439</span><span style="--alpha:0.375">439</span><span style="--alpha:0.375">439</span><span style="--alpha:0.440">440</span><span style="--alpha:0.440">440</span><span style="--alpha:0.245">437</span><span style="--alpha:0.310">438</span><span style="--alpha:0.375">439</span><span style="--alpha:0.375">439</span><span style="--alpha:0.375">439</span><span style="--alpha:0.375">439</span><span style="--alpha:0.440">440</span><span style="--alpha:0.245">437</span><span style="--alpha:0.245">437</span><span style="--alpha:0.310">438</span><span style="--alpha:0.310">438</span><span style="--alpha:0.375">439</span><span style="--alpha:0.375">439</span><span style="--alpha:0.440">440</span><span style="--alpha:0.245">437</span><span style="--alpha:0.245">437</span><span style="--alpha:0.310">438</span><span style="--alpha:0.310">438</span><span style="--alpha:0.375">439</span><span style="--alpha:0.375">439</span><span style="--alpha:0.440">440</span><span style="--alpha:0.180">436</span><span style="--alpha:0.245">437</span><span style="--alpha:0.245">437</span><span style="--alpha:0.310">438</span><span style="--alpha:0.310">438</span><span style="--alpha:0.310">438</span><span style="--alpha:0.375">439</span></div><strong>49 / 49 个有效点</strong><span>中位数 439 mm</span></div></div>
   <figcaption>原图上的标记按日志坐标添加。A 在 (633, 337)，B 在 (683, 327)。格子里是深度读数，单位为毫米。“·”表示没有读数。</figcaption>
 </figure>
-<p>A 点已经落在红盖外面，附近 49 个像素一个深度值都没有。B 点附近的读数则集中在 439 毫米上下。传感器没读到距离，只能说明这片像素没有可用的深度证据。我回头查起那个一开始就被当成标准的整瓶模型。</p>
-<p>这里有两个不同的问题。151.6 毫米量的是两种算法算出的<strong>瓶盖中心</strong>之间的距离。A、B 是我拿来排查<strong>挂钩怎么对准盖沿</strong>的两个位置，不能拿这两个点的像素间距去换算那 15 厘米。</p>
-<p>那次示教最终只留下了诊断记录，没有更新正式参考，也没有让机械臂照着这个目标去走。</p>
-<h2>把判断的顺序倒过来</h2>
-<p>10 月 30 日，感知这一步加上了回放。重抓一瓶，连倾斜角度都可能变了。把同一帧留住，换完算法再算一遍，才知道改动影响了哪个结果。</p>
-<p>后来两条路都得拿当前画面来核对。直接拟合也好，从整瓶推算也好，先看它落没落在红盖区域，深度对不对。过不了这两关，结果只留给调试用。还有多个候选时，才比较轮廓重合度、内点比例和拟合误差。</p>
-<p>回到这张图，旧流程先选了一个参照，再拿它淘汰另一个候选。现在我先逐个问，当前帧里有什么读数支持这个位置？如果两个位置都经不起复核，这一帧就不更新目标。前面那 49 个空值，正是这道检查想拦住的情况。</p>
-<p>整瓶模型还有个好用的地方。把实拍停在第 15 秒，瓶子歪了，垂直桌面往下走就可能撞在盖顶。11 月 2 日的改动借瓶身这条长轴估计瓶口朝向，随后把靠近、绕到盖沿外侧、试探接触拆开调。至于挂钩到底有没有扣住，下一步还要看两只手的反馈。</p>
-    <details class="reference"><summary>这篇核对了哪些记录？</summary><p>10 月 29 日 22:38 示教记录，原始深度图与拟合报告。151.6 毫米是两种候选中心的三维距离，7 × 7 取样是这次复盘时做的局部核对。两者都不能当作整套系统的定位精度。</p></details>
-
-    <div class="endlinks">
-      <a href="soda-grasp.html" rel="prev"><small>← 上一篇</small><b>瓶子离开桌面后，坐标跟谁走？</b></a>
-      <a href="soda-pry.html" rel="next"><small>下一篇 →</small><b>手腕转了，怎么把整瓶汽水提起来了？</b></a>
+<p>A 落在红盖外边，附近 49 个像素的有效深度数是零。B 那一块 49 个位置都有读数，中位数 439 毫米。A 这次没有得到深度支持，也不能据此把 B 直接认成正确抓点。</p>
+<p>这里我量了两次。151.6 毫米来自两个瓶盖中心的三维坐标。图上的 A、B 用来查盖沿和挂钩附近的像素，两点的图上距离没有参与那次三维计算。</p>
+<p>这次示教只存成了诊断记录，没有更新正式参考位姿，机械臂也没照着这个位置动。</p>
+<h2>先过图像和深度，再给候选排序</h2>
+<p>10 月 30 日，我给感知这一步加了回放。重新抓一瓶，连倾斜角度都变了。把同一帧拿来重算，我才能查到换一条筛选规则究竟淘汰了哪一个候选。</p>
+<p>后来我先检查落点是否在红盖区域、当前帧的深度是否支持它。直接看盖子和从瓶身推算，两边都过这两道检查。剩下多个候选时，再比较轮廓重合度、内点比例和拟合误差。两边都没过，就保留这帧供排查，不更新目标。</p>
+<p>整瓶模型仍然有用。实拍第 15 秒，瓶身已经歪了。11 月 2 日，我用瓶身长轴估计瓶口朝向，再把靠近、绕到盖沿外侧和试探接触分开调。定位只能把挂钩带到附近，钩子有没有扣住，还得看两只手的反馈。</p>
+<details class="reference"><summary>我用到的调试记录</summary><p>10 月 29 日 22:38 示教记录，原始深度图与拟合报告。151.6 毫米是两种候选中心的三维距离，7 × 7 取样是这次复盘时做的局部核对。两者都不能当作整套系统的定位精度。</p></details>
+<div class="endlinks">
+      <a href="soda-grasp.html" rel="prev"><small>← 上一篇</small><b>瓶子离开桌面，我把坐标系换到了左手</b></a>
+      <a href="soda-pry.html" rel="next"><small>下一篇 →</small><b>手腕转了，两只手却一起提起了瓶子</b></a>
     </div>
-    <div class="back"><a href="soda-real.html#series">返回系列目录</a><a href="#top">回到篇首 ↑</a></div>
-  </article>
+<div class="back"><a href="soda-real.html#series">返回系列目录</a><a href="#top">回到篇首 ↑</a></div>
+</article>
 </div>
 </main>
 <script src="assets/js/soda-reading.js?v=1229a" defer></script>

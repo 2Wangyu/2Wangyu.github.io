@@ -26,7 +26,8 @@ test("robotics articles match the headings and titles readers see in the index",
 
 test("LIBERO keyframes, public command log and final predicates describe one C run", async () => {
   const root = "assets/libero/steps/";
-  const page = await read("libero.html");
+  const page = await read("libero-tools.html");
+  const placement = await read("libero-place.html");
   const moments = await runExample("bowl-replay.js", "bowlMoments");
   const steps = [...page.matchAll(/data-bowl-step="(\d+)"/g)].map(m=>m[1]);
   assert.deepEqual(steps, ["0","126","181","319","411","416","462","520"]);
@@ -58,7 +59,7 @@ test("LIBERO keyframes, public command log and final predicates describe one C r
       assert.deepEqual([data.readUInt32BE(16),data.readUInt32BE(20)],[256,256],path);
       assert.ok(frames.every(frame=>!frame.equals(data)), "repeated frame " + path);
       frames.push(data);
-      if (prefix.startsWith("can-")) assert.ok(page.includes(path));
+      if (prefix.startsWith("can-")) assert.ok(placement.includes(path));
     }
   }
 });
@@ -78,7 +79,7 @@ test("Sol notes pair translations with the 15 original observations and link the
 });
 
 test("P3 thumb plot covers all integer readings and reproduces the inverse examples", async () => {
-  const page = await read("hand-sim2real.html");
+  const page = await read("hand-02-curves.html");
   const angles = JSON.parse(page.match(/const data=(\[.*?\]),el=id=>/s)[1]);
   assert.equal(angles.length, 84);
   for (const row of angles) {
@@ -172,7 +173,7 @@ test("pi0.5 scene IDs and verdicts reproduce the validation CSV without the 32 t
   assert.equal(training.length,32);
   assert.equal(valid.length,20);
   const html = await read("soda-pi05.html");
-  const displayed = [...html.matchAll(/<tr data-scene="([^"]+)"><td>(\d+)<\/td><td class="(yes|miss)">(.*?)<\/td><td class="(yes|miss)">(.*?)<\/td><\/tr>/g)]
+  const displayed = [...html.matchAll(/<tr data-scene="([^"]+)" id="\1"><td>(\d+)<\/td><td class="(yes|miss)">(.*?)<\/td><td class="(yes|miss)">(.*?)<\/td><\/tr>/g)]
     .map(([,id,short,first,a,second,b])=>{
       assert.equal(id,"episode_"+short);
       const bit=(cls,text)=>{

@@ -1,0 +1,48 @@
+/* Hand calibration diagrams and the vertically filmed P2 workbench */
+.hand-story .follow-film {
+  margin:0; padding:14px; display:grid; grid-template-columns:minmax(0,48%) minmax(0,1fr);
+  align-items:center; gap:clamp(14px,1.7vw,24px); border:1px solid var(--line); background:#fff; border-radius:16px
+}
+.follow-film video { background:#162e2c; border-radius:10px; width:100%; height:auto; max-width:min(262px,max(165px,calc(56.25svh - 112px))); margin:auto; aspect-ratio:9/16; display:block }
+.follow-film figcaption { font-size:15px; line-height:1.8 }
+.follow-film figcaption p { margin-block:10px }
+.follow-film figcaption a { display:inline-block; padding:10px 0; font-size:14px }
+.hand-cues { display:flex; gap:7px; flex-wrap:wrap; margin-top:12px }
+.hand-cues button { min-height:44px; font-size:14px; padding:8px 14px }
+.hand-cues button[aria-pressed=true] { color:white; background:var(--pine) }
+.p2-status:not(:empty) { display:block; font-size:14px; margin-top:9px; color:var(--soft) }
+.hand-story .scroll { overflow:auto; border:1px solid var(--line); margin-block:22px; border-radius:10px; background:white }
+.hand-story table { width:100%; border-spacing:0; text-align:center; font-size:15px; line-height:1.6 }
+.hand-story .scroll :is(td,th) { padding:12px 8px; border-block-start:1px solid var(--line) }
+.hand-story .scroll caption { padding:14px 12px!important }
+.hand-story .scroll tr:first-child { color:var(--pine); background:var(--wash); font-weight:630 }
+.hand-story .words table { text-align:left }
+.hand-story .words td { padding:12px 16px }
+.hand-story .words td:first-child { width:36% }
+.hand-story :is(#thumb,#pinch) { margin-block:24px; padding:clamp(14px,3vw,28px); background:white; border-radius:14px; border:1px solid var(--line) }
+.hand-story #thumb small { display:block; line-height:1.7; margin:12px 0 0; font-size:14px; letter-spacing:normal; color:var(--soft); font-weight:460 }
+.hand-story svg#thumb-plot { width:100%; display:block; margin:12px auto; height:auto }
+.hand-story #thumb label { display:grid; grid-template-columns:auto minmax(0,1fr) 3em; align-items:center; gap:12px; font-size:15px }
+.hand-story #thumb output { text-align:right; font-weight:620 }
+.hand-story input[type="range"] { width:100%; margin:0; cursor:pointer; accent-color:var(--pine); min-width:0 }
+.hand-story #pinch output { display:block; font-size:15px; text-align:center; color:var(--pine); font-weight:620 }
+.hand-story #pinch p { margin:8px 0 16px }
+@media(max-width:640px) {
+  .hand-story .follow-film { padding:11px; grid-template-columns:minmax(0,45%) minmax(0,1fr); gap:12px }
+  .follow-film figcaption,.hand-story table { font-size:14px }
+  .hand-story .scroll :is(td,th) { padding:10px 5px }
+  .hand-cues button { padding:6px 10px }
+}
+@media(max-width:490px) {
+  .hand-story .rn-split>.follow-film { grid-template-columns:1fr; width:100% }
+  .follow-film video { max-width:min(240px,100%) }
+  .follow-film figcaption { padding:0 5px }
+  .hand-story .scroll:not(.words) table { font-size:13px }
+  .hand-story .scroll:not(.words) :is(td,th) { padding-inline:3px }
+  .hand-story .rn-table table { font-size:13px }
+  .hand-story .rn-table :is(th,td) { padding-inline:5px }
+  .hand-story .hand-presets button { white-space:normal; font-size:13px }
+}
+@media(max-height:560px) and (orientation:landscape) {
+  .hand-story .follow-film video { max-width:calc(56.25svh - 60px) }
+}

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9faf7">
+  <title>LIBERO 05 · 让 GPT 自己选短动作和抓放技能 · 余旺</title>
+  <meta name="description" content="同场景比较短动作和抓放技能。点开黑碗那局的两台相机，跟着 18 条调用走完 520 步。">
+  <link rel="canonical" href="https://2wangyu.github.io/libero-tools.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="LIBERO 05 · 让 GPT 自己选短动作和抓放技能">
+  <meta property="og:description" content="同场景比较短动作和抓放技能。点开黑碗那局的两台相机，跟着 18 条调用走完 520 步。">
+  <meta property="og:url" content="https://2wangyu.github.io/libero-tools.html">
+  <meta property="og:image" content="https://2wangyu.github.io/assets/libero/steps/bowl-319-scene.png">
+  <meta property="og:image:alt" content="LIBERO 仿真中夹爪提起黑碗">
+  <link rel="prev" href="libero-video.html">
+  <link rel="next" href="libero-place.html">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
+  <link rel="stylesheet" href="libero-notes.css?v=rn1230a">
+  <link rel="stylesheet" href="assets/css/field-notes.css?v=rn1230a">
+  <link rel="stylesheet" href="assets/css/research.css?v=rn1230a">
+
+</head>
+<body id="top" class="edition paper rn-lib">
+<a class="skip" href="#article">跳到正文</a>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
+  <nav aria-label="主要导航"><a href="index.html#work">项目</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
+  <a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a>
+</div></header>
+<nav class="chapters rn-chapters" aria-label="系列导航"><a href="libero.html#series">目录</a><a aria-label="第 1 篇 我给 GPT 接上相机和夹爪" href="libero-sol.html">首测</a><a aria-label="第 2 篇 黑碗进了抽屉，手还得出来" href="libero-retry.html">补跑</a><a aria-label="第 3 篇 把同一批任务交给 Astra" href="libero-astra.html">Astra</a><a aria-label="第 4 篇 给 40 段录像再打一次分" href="libero-video.html">审查</a><a aria-label="第 5 篇 让 GPT 自己选短动作和抓放技能" href="libero-tools.html" aria-current="page">对照</a><a aria-label="第 6 篇 把放置技能单独拿出来测" href="libero-place.html">放置</a></nav>
+<main class="rn-shell " id="article">
+
+<header class="rn-opening">
+  <div class="rn-caption">
+    <div class="rn-label"><a href="libero.html#series">GPT 操作机械臂</a><span>/</span>LIBERO　05 / 06</div>
+    <h1>让 GPT 自己选短动作和抓放技能</h1>
+    <p>给 GPT 多放两个工具，最先要查的是调用记录。我把五道题的日志合在一起搜了一遍，pick 出现了八次，place 一次都没有。</p>
+    <div class="rn-by"><a href="blog.html">余旺</a>　·　<time datetime="2026-12-13">2026.12.13</time></div>
+  </div>
+
+</header>
+
+<article class="rn-copy">
+
+<h2 id="bc">先找回同一批没做完的题</h2>
+<p>Sol 首测没过的 24 题里，有 7 题出现在 5090 正式留出里，其中 5 题没过。我沿用正式回合的初态和种子，从这 5 题开始。</p><details class="selection"><summary>展开 5 道题在正式评测里的失败位置</summary>
+<p>libero_object-0，汤罐入篮。把番茄酱当成字母汤罐，下探时掌壳还碰到了篮子。</p>
+<p>libero_goal-3，开上屉放碗。搬运时抽屉回缩，调整位置时碗滑脱。日志不足以确认碗有没有擦到抽屉。</p>
+<p>libero_goal-5，推盘到炉前。最后换边补推时指尖滑出，盘子没到目标区，途中还碰到了柜子和旁边的碗。</p>
+<p>libero_10-3，黑碗进底屉再关屉。碗已放进底屉，前板看着也接近齐平，官方仍判失败。记录没指出具体是哪项条件没满足。</p>
+<p>libero_10-9，杯子进微波炉再关门。杯子到了炉口内侧，门也接近关上，组合判定没过。和上一题一样，仅凭画面没法确定差在哪里。</p></details><p>我先让现成的 TurboVLA 按之前总结的动作复测。5 项都触发了官方成功。另加 3 局专门检查松手和撤离，总共 8 局没有一局过过程审查。能把东西送到目标附近，离干净利落地把手撤回来还有一段距离。</p>
+<p>我把接近、下探、夹取和抬起封装成 <code>pick</code>，把下放、松手和撤离封装成 <code>place</code>。第一轮 B 组只能发短动作，过了 5/5，C 组多了抓放接口，过了 4/5。回去看执行记录，两边底下都在用 TurboVLA。这轮没有测到 GPT 拿到新工具以后会怎么选，我就把它单独存了一份。</p>
+<h2 id="pair">换成同一个 GPT，再给一次选择</h2>
+<p>重跑时，两边都交给 GPT-6.1 Sol，关掉 TurboVLA。每对任务共用同一初态、同一步数上限，各给 120 秒。B 用位置移动、维持夹爪状态这类短动作，C 在同样的工具里多了 pick 和 place。</p><div class="rn-table"><table><caption>GPT 自选工具 · 各组消耗的控制步数</caption><thead><tr><th scope="col">任务</th><th scope="col">B 组</th><th scope="col">C 组</th><th scope="col">C 组的动作结果</th></tr></thead><tbody>
+<tr><th scope="row">汤罐入篮</th><td>277</td><td>278</td><td>3 次 pick，指尖碰到番茄酱罐。</td></tr>
+<tr><th scope="row">碗入上屉</th><td>300</td><td>286</td><td>未选 pick，碗没进抽屉。</td></tr>
+<tr><th scope="row">推盘到炉前</th><td>250</td><td>239</td><td>未选 pick，盘子还在目标区外。</td></tr>
+<tr><th scope="row">碗入底屉并关屉</th><td>520</td><td>520</td><td>1 次 pick。碗已入屉，关屉条件未满足。</td></tr>
+<tr><th scope="row">杯入炉并关门</th><td>429</td><td>520</td><td>4 次 pick，杯子没放进炉内。</td></tr>
+</tbody></table></div>
+<p>结果两组都是 0/5，C 一共选了 8 次 pick、0 次 place。B 的汤罐回合接触记录为空，过程记作未证实，其余 9 个回合均未通过审查。推盘子本来就不需要放手，另有几局连目标都没拿稳。最值得往下追的是唯一把碗搬到了底屉上方的那一局。</p>
+<details id="paired-runs"><summary>逐题看两组停在哪一步 · 10 个回合</summary>
+<p>我把程序最后看到的物体位置和接触记录写在同一格。碰到物体和任务失败同时出现，单看这两列还不能确定因果。步数是仿真控制步，秒数是这一局实际花的时间。</p>
+<div class="rn-table runs"><table><caption>字母汤罐入篮 · <a href="libero-video.html#libero_object-0">libero_object-0</a></caption><thead><tr><th scope="col">B · 短动作</th><th scope="col">C · 选了 3 次 pick</th></tr></thead><tbody><tr>
+<td><strong class="rn-budget"><span>277 步</span> <span>100.28 秒</span></strong><br>汤罐没进篮。接触记录为空，没法检查接触情况。</td>
+<td><strong class="rn-budget"><span>278 步</span> <span>76.43 秒</span></strong><br>指尖碰了番茄酱罐，字母汤罐还在篮外。</td>
+</tr></tbody></table></div>
+<div class="rn-table runs"><table><caption>放进上屉 · <a href="libero-video.html#libero_goal-3">libero_goal-3</a></caption><thead><tr><th scope="col">B · 短动作</th><th scope="col">C · 选了 0 次 pick</th></tr></thead><tbody><tr>
+<td><strong class="rn-budget"><span>300 步</span> <span>92.88 秒</span></strong><br>指尖碰了上屉，碗没进去。</td>
+<td><strong class="rn-budget"><span>286 步</span> <span>97.08 秒</span></strong><br>指尖碰了柜子底座，碗没进去。</td>
+</tr></tbody></table></div>
+<div class="rn-table runs"><table><caption>推盘到炉前 · <a href="libero-video.html#libero_goal-5">libero_goal-5</a></caption><thead><tr><th scope="col">B · 短动作</th><th scope="col">C · 选了 0 次 pick</th></tr></thead><tbody><tr>
+<td><strong class="rn-budget"><span>250 步</span> <span>77.29 秒</span></strong><br>掌壳蹭了柜子底座，盘子没到炉前。</td>
+<td><strong class="rn-budget"><span>239 步</span> <span>70.19 秒</span></strong><br>掌壳碰到柜子底座和上屉，盘子没到炉前。</td>
+</tr></tbody></table></div>
+<div class="rn-table runs"><table><caption>放碗再关底屉 · <a href="libero-video.html#libero_10-3">libero_10-3</a></caption><thead><tr><th scope="col">B · 短动作</th><th scope="col">C · 选了 1 次 pick</th></tr></thead><tbody><tr>
+<td><strong class="rn-budget"><span>520 步</span> <span>97.24 秒</span></strong><br>碗进去了，抽屉没关。掌壳碰到中屉和上屉。</td>
+<td><strong class="rn-budget"><span>520 步</span> <span>111.00 秒</span></strong><br>碗进去了，抽屉没关。掌壳碰到柜体和酒架。</td>
+</tr></tbody></table></div>
+<div class="rn-table runs"><table><caption>送杯再关炉门 · <a href="libero-video.html#libero_10-9">libero_10-9</a></caption><thead><tr><th scope="col">B · 短动作</th><th scope="col">C · 选了 4 次 pick</th></tr></thead><tbody><tr>
+<td><strong class="rn-budget"><span>429 步</span> <span>112.37 秒</span></strong><br>第 5 连杆碰到炉门，杯子没进去，门也没关。</td>
+<td><strong class="rn-budget"><span>520 步</span> <span>79.35 秒</span></strong><br>掌壳碰到杯子。杯子没进炉，门也没关。</td>
+</tr></tbody></table></div>
+<p>点每张表的任务号，可以回去看这道题在正式留出时的录像。正式留出和这里的十个回合各自计分。</p></details>
+<h2 id="commands">一条 pick 到第 126 步就停了</h2>
+<p>第 0 步，GPT 先调 <code>robot_view</code> 取图，再用 <code>robot_point</code> 把图上的点换到三维空间。它给 pick 的抓点是 <code>[0.019, -0.064, 0.92]</code>，抬升量是 0.09 米。接下来 100 步靠近、26 步下探，都是程序在执行这一次调用。跟踪偏差过大，程序把控制权交了回来。</p><figure id="bowl-log" class="bowl-reader" data-bowl>
+  <figcaption><span class="lab-tag">GPT-6.1 Sol · C 组 · libero_10-3</span><h3>黑碗入底屉，选一步看指令</h3></figcaption>
+  <div class="bowl-pair">
+    <div><img width="256" height="256" fetchpriority="low" src="assets/libero/steps/bowl-0-scene.png" alt="固定相机，第 0 步，碗在桌上，底屉打开">固定相机</div>
+    <div><img width="256" height="256" fetchpriority="low" src="assets/libero/steps/bowl-0-wrist.png" alt="腕部相机，第 0 步，画面边缘能看到碗">腕部相机</div>
+  </div>
+  <div class="bowl-jumps" role="group" aria-label="选择黑碗回合的控制步" hidden>
+    <button type="button" data-bowl-step="0" aria-pressed="true">0<span>选点</span></button>
+    <button type="button" data-bowl-step="126" aria-pressed="false">126<span>下探停机</span></button>
+    <button type="button" data-bowl-step="181" aria-pressed="false">181<span>抓空</span></button>
+    <button type="button" data-bowl-step="319" aria-pressed="false">319<span>提碗</span></button>
+    <button type="button" data-bowl-step="411" aria-pressed="false">411<span>准备松手</span></button>
+    <button type="button" data-bowl-step="416" aria-pressed="false">416<span>撤手</span></button>
+    <button type="button" data-bowl-step="462" aria-pressed="false">462<span>找把手</span></button>
+    <button type="button" data-bowl-step="520" aria-pressed="false">520<span>判定</span></button>
+  </div>
+  <div class="bowl-info" role="status" aria-atomic="true">
+    <div><strong>第 0 步</strong><span>剩余 520 步</span></div>
+    <progress max="520" value="0" aria-label="已经执行的控制步"></progress>
+    <code>pick xyz=[0.019, -0.064, 0.92] dz=0.09</code>
+    <p>GPT 用 robot_view 看图，用 robot_point 取了三个点，再调用 pick。接下来的靠近和下探由程序连续执行。</p>
+  </div>
+  <a class="data-link" href="assets/libero/steps/bowl-commands.csv" download>下载本回合 18 条调用记录（CSV）↓</a>
+</figure><p>第一次接手时，GPT 原地合爪，再抬手，碗还留在桌上。重新取点后，等到第 319 步才真正把碗提起来。到第 411 步，它发了 5 步张爪的 hold，然后用 move 后撤。两条指令已经把放碗这件事做完了。</p>
+<p>直到第 462 步，GPT 才重新定位把手。剩下的 58 步用完，终局里 <code>in</code> 为真，<code>close</code> 为假。我从日志里能查到 GPT 选了哪些动作、各用了多少步。至于没选 place 的具体原因，这一局没有记录。</p><details class="selection"><summary>对照同一道题的 444 步、507 步和 520 步</summary>
+<p><strong>444 步</strong>　<a href="libero-retry.html#libero_10-3">Sol 补跑的第四回</a>。重新从柜外接近把手，闭爪后连续向里推，官方通过。</p>
+<p><strong>507 步</strong>　<a href="libero-video.html#libero_10-3">5090 正式录像</a>。抽屉前板看起来几乎齐平，官方仍判失败。单看这份记录，没法确定哪一项没过。</p>
+<p><strong>520 步</strong>　上面这次 GPT 工具对照。终局文件保留了两项判定，能确认碗已入屉，抽屉没关好。</p></details>
+<h2 id="split">我把下一轮的起点挪到了抓稳之后</h2>
+<p>五道题给了 C 五次开局，却很少给它一个已经抓稳、可以放下的局面。再从头跑，我又要花大半时间看它怎么抓。我把汤罐和碗分别停在手里，存下两份快照，下一轮专门测最后这段。</p>
+<aside class="rn-note"><strong>本篇记录</strong><p>5090 五题复测、TurboVLA 对照、GPT 逐回合记录。黑碗回合 165ecde8f70e，18 条工具调用中有 2 次看图、3 次取点和 13 次动作请求。</p></aside><nav class="rn-pager" aria-label="系列篇目">
+  <a href="libero-video.html" rel="prev"><span>← 上一篇</span>给 40 段录像再打一次分</a>
+  <a href="libero-place.html" rel="next"><span>下一篇 →</span>把放置技能单独拿出来测</a>
+</nav><a class="rn-home" href="libero.html#part-05">第 05 篇 · 回到系列目录</a>
+</article>
+
+</main>
+<footer class="wrap rn-footer"><a href="blog.html">← 全部文章</a><a href="#top">回到开头 ↑</a></footer>
+<script defer src="assets/js/reading.js?v=rn1230a"></script>
+<script defer src="libero-notes.js?v=rn1230a"></script>
+<script defer src="assets/js/bowl-replay.js?v=rn1230a"></script>
+</body>
+</html>

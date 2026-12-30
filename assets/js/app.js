@@ -1,5 +1,5 @@
-import { BLOG_POSTS, isArticlePage, setPostTitle } from "./blog-data.js?v=ppo1230d";
-import { loadLocalPosts, mergePosts } from "./blog-store.js?v=1214f";
+import { BLOG_POSTS, isArticlePage, setPostTitle } from "./blog-data.js?v=rn1230a";
+import { loadLocalPosts, mergePosts } from "./blog-store.js?v=rn1230a";
 
 // A short title list on the home page, full cards and search in the archive.
 function listNotes() {
@@ -23,10 +23,10 @@ function listNotes() {
     date.textContent = String(post.date).replaceAll("-", ".");
     const heading = document.createElement("h3");
     setPostTitle(heading, post);
-    if (post.slug === "pick-mastery-v1") {
+    if (post.episodes) {
       const series = document.createElement("span");
       series.className = "source";
-      series.textContent = "9 篇连载";
+      series.textContent = post.episodes + " 篇连载";
       heading.append(series);
     }
     if (external) {

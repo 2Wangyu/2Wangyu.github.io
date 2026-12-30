@@ -32,13 +32,19 @@ test("Gallery and retry examples have distinct, full-width link targets", () => 
   }
 });
 
-test("P2 and JAKA chapter links, video files and clocks agree", () => {
-  for (const page of [hand, lab]) {
-    const toc = page.match(/<nav[^>]+id="contents"[^>]*>([\s\S]*?)<\/nav>/)[1];
-    const targets = [...toc.matchAll(/href="#([^"]+)"/g)].map(m => m[1]);
-    assert.equal(new Set(targets).size, 6);
-    assert.ok(targets.every(id => page.includes('id="' + id + '"')));
-    assert.ok(page.includes('href="#contents"'));
+test("P2 and JAKA chapter links, video files and clocks agree", async () => {
+  const follow = await read("hand-03-follow.html");
+  const toc = lab.match(/<nav[^>]+id="contents"[^>]*>([\s\S]*?)<\/nav>/)[1];
+  const targets = [...toc.matchAll(/href="#([^"]+)"/g)].map(m => m[1]);
+  assert.equal(new Set(targets).size, 6);
+  assert.ok(targets.every(id => lab.includes('id="' + id + '"')));
+  assert.ok(lab.includes('href="#contents"'));
+  for (const page of [hand, follow]) {
+    const cuts = [...page.matchAll(/data-p2="(\d+)"[^>]+aria-controls="p2-player">(\d+):(\d+)/g)];
+    assert.deepEqual(cuts.map(m => +m[1]), [0, 8]);
+    for (const [,s,m,ss] of cuts) assert.equal(+s, m*60 + Number(ss));
+  }
+  for (const page of [hand, follow, lab]) {
     const media = page.match(/<video[^>]*src="([^"]+)"/)[1];
     assert.ok(page.split("</video>")[1].includes('href="' + media + '"'));
   }

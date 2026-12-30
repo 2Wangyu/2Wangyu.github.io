@@ -1,105 +1,71 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>π0.5 抓瓶实验，从 500 条双臂示范开始 · 余旺</title>
-<meta name="description" content="500 条双臂示范，480 条训练，20 条验证。我截取抓瓶片段微调 π0.5，核对图像和控制的时序，再按两种接触条件给同一批场景打分。">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9faf7">
+  <title>π0.5 抓瓶实验，从 500 条双臂示范开始 · 余旺</title>
+  <meta name="description" content="我从整套开瓶示范里单独截出抓瓶，处理相机和动作的时间差，再用 20 个验证场景对照五指抓持与掌部接触。">
+  <link rel="canonical" href="https://2wangyu.github.io/soda-pi05.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="π0.5 抓瓶实验，从 500 条双臂示范开始">
+  <meta property="og:description" content="我从整套开瓶示范里单独截出抓瓶，处理相机和动作的时间差，再用 20 个验证场景对照五指抓持与掌部接触。">
+  <meta property="og:url" content="https://2wangyu.github.io/soda-pi05.html">
+  <meta property="og:image" content="https://2wangyu.github.io/assets/soda/lift_bottle.png">
+  <meta property="og:image:alt" content="脚本示范中左手抬瓶的三个视角">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
+  <link rel="stylesheet" href="assets/css/field-notes.css?v=rn1230a">
+  <link rel="stylesheet" href="assets/css/pickup.css?v=rn1230a">
+  <link rel="stylesheet" href="assets/css/research.css?v=rn1230a">
 
-<link rel="icon" href="favicon.svg">
-<link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
-<style>
-.story{max-width:822px;margin:auto;padding:44px 24px 72px;font:17px/1.95 "Microsoft YaHei",sans-serif;color:var(--ink);letter-spacing:0}
-.story :is(h1,h2){font-family:"Songti SC",SimSun,serif;line-height:1.4;text-wrap:balance;letter-spacing:0}
-.story h1{font-size:42px;margin:12px 0 22px}
-.story h2{font-size:27px;border-top:1px solid var(--line);padding-top:28px;margin:44px 0 18px}
-.story p{margin:1em 0}
-.story .intro{font-size:19px;color:#364f4a}
-.story :is(a,strong){color:var(--pine)}
-.story a{text-decoration:underline;text-underline-offset:4px}
-.byline,.endlinks{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--pine);font:bold 14px/1.75 monospace}
-.byline{padding:14px 0;border-top:4px solid var(--pine)}
-.story figure{margin:30px 0}
-.cameras{display:grid;grid-template-columns:2fr 1fr;gap:4px}
-.camera{overflow:hidden;position:relative;aspect-ratio:4/3}
-.camera:first-child{grid-row:span 2}
-.camera img{position:absolute;width:200%;max-width:none;height:auto;top:0;left:0}
-.camera:nth-child(2) img,.camera:nth-child(3) img{width:400%;left:-200%}
-.camera:nth-child(3) img{left:-300%}
-.camera span{position:absolute;bottom:0;left:0;font:12px/1.75 monospace;background:#14332ddb;color:white;padding:1px 9px}
-.stages{display:grid;grid-template-columns:repeat(4,1fr);margin:10px 0}
-.stages button{font-weight:600;line-height:1.5;font-family:inherit;font-size:15px;background:none;border:0;border-bottom:2px solid var(--line);padding:10px 0;cursor:pointer;color:var(--soft)}
-.stages button[aria-pressed=true],.stages button:hover{border-color:var(--pine);background:#e6f1eb;color:var(--pine)}
-.story figcaption,.note{font-size:14px;line-height:1.8;color:var(--soft)}
-.story table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin:18px 0}
-.story :is(th,td){text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
-.story th{color:var(--pine);background:#e6f1eb}
-.story summary{cursor:pointer;font-weight:bold;color:var(--pine)}
-.story details{margin:24px 0}
-.story .miss{color:#904323}
-.story .yes{color:var(--pine)}
-.story .split{display:flex;gap:3px;margin:22px 0 12px;font-size:15px;text-align:center;color:white}
-.split span{padding:14px 0}
-.endlinks{border-top:1px solid var(--line);padding-top:19px;margin-top:40px}
-@media(max-width:580px){
-.story{padding:22px 17px 58px;font-size:16px}
-.story h1{font-size:31px}.story h2{font-size:24px}.story .intro{font-size:17px}
-.story table,.story .split,.stages button{font-size:13px}
-.story :is(td,th){padding:8px 3px}.cameras{grid-template-columns:1fr 1fr}.camera:first-child{grid-column:span 2;grid-row:auto}
-}
-</style>
-
-<link rel="stylesheet" href="assets/css/field-notes.css?v=1229k">
-<script defer src="assets/js/pickup-cases.js?v=1229k"></script>
 </head>
-<body id="top">
-<a href="#article" class="skip">跳到正文</a>
+<body id="top" class="edition ">
+<a class="skip" href="#article">跳到正文</a>
 <header class="bar"><div class="wrap">
-<a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
-<nav aria-label="主要导航"><a href="index.html#work">项目</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
-<a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a></div></header>
-<main class="story pickup-note" id="article">
-<article>
-<div class="byline"><a href="blog.html">← 实验与笔记</a><span>双臂操作　/　<time datetime="2026-11-05">11/05</time></span></div>
-<h1><span>π0.5 抓瓶实验，</span><span>从 500 条双臂示范开始</span></h1>
-<p class="intro">翻到第 0028 号场景，我得在表格里同时填一个“通过”和一个“未通过”。瓶子已经抬离桌面至少 8 厘米，稳稳地停了半秒。五根手指那一栏过了，连手掌一起算，没过。</p>
-<p>我从 500 条连续示范里截出抓瓶的部分，留了 20 个场景做验证。<strong>15 个能靠五指抓稳抬起，其中 8 个也达到了掌部接触的要求。</strong>和 0028 一样，两种判定有分歧的正好有 7 个。</p>
-<div class="pickup-jumps"><a href="#sync">图像和指令怎么对齐 ↓</a><a href="#cases-lab">核对 20 个场景 ↓</a></div>
-<figure>
+  <a class="brand" href="index.html#top" aria-label="余旺首页"><b>YW</b> 余旺</a>
+  <nav aria-label="主要导航"><a href="index.html#work">项目</a><a href="index.html#resume">简历</a><a aria-current="page" href="blog.html">BLOG</a><a href="index.html#contact">联系</a></nav>
+  <a class="mail" href="mailto:2974185442@qq.com">发邮件 ↗</a>
+</div></header>
+
+<main class="rn-shell story pickup-note" id="article">
+
+<header class="rn-opening rn-split">
+  <div class="rn-caption">
+    <div class="rn-label"><a href="blog.html">实验与笔记</a><span>/</span>双臂仿真 · π0.5</div>
+    <h1>π0.5 抓瓶实验<span>从 500 条双臂示范开始</span></h1>
+    <p>我先在仿真里用脚本把汽水瓶抓起来、打开、插上吸管。轮到训练 π0.5，我留下的是最前面那段。单看这一步，20 个验证场景里就有 7 个在两种判法下得出了不同的结果。</p>
+    <div class="rn-by"><a href="blog.html">余旺</a>　·　<time datetime="2026-11-05">2026.11.05</time></div>
+  </div>
+  <figure>
 <div class="cameras">
-<div class="camera"><img src="assets/soda/pry.png" alt="撬盖 · 俯视视角"><span>俯视</span></div>
-<div class="camera"><img src="assets/soda/pry.png" alt="撬盖 · 左腕视角"><span>左腕</span></div>
-<div class="camera"><img src="assets/soda/pry.png" alt="撬盖 · 右腕视角"><span>右腕</span></div>
+<div class="camera"><img src="assets/soda/lift_bottle.png" alt="抬瓶 · 俯视视角"><span>俯视</span></div>
+<div class="camera"><img src="assets/soda/lift_bottle.png" alt="抬瓶 · 左腕视角"><span>左腕</span></div>
+<div class="camera"><img src="assets/soda/lift_bottle.png" alt="抬瓶 · 右腕视角"><span>右腕</span></div>
 </div>
 <div class="stages" role="group" aria-label="仿真示范阶段">
-<button data-frame="lift_bottle" aria-pressed="false">01 抬瓶</button>
+<button data-frame="lift_bottle" aria-pressed="true">01 抬瓶</button>
 <button data-frame="grasp_opener" aria-pressed="false">02 取工具</button>
-<button data-frame="pry" aria-pressed="true">03 撬盖</button>
+<button data-frame="pry" aria-pressed="false">03 撬盖</button>
 <button data-frame="insert_straw" aria-pressed="false">04 插吸管</button>
 </div>
 <figcaption>脚本示范 0001，同一时刻的三个视角。四个动作里，我只取了第一段来训练和评测 π0.5。</figcaption>
 </figure>
-<h2>脚本演示四步，训练只取第一步</h2>
-<p>左手握住瓶身，右手拿开瓶器，把钩子送到瓶盖下面。撬开以后，右手还要换成捏吸管的手势，再把细细的吸管插进瓶口。</p>
-<p>把这些动作拆开做，有个误差容易漏掉。假如左手刚才多挪了两厘米，下一步右手还能对准吗？如果每到一个阶段就把瓶子摆回理想位置，这个问题根本不会暴露出来。所以我在筛选示范时，先查阶段之间有没有重置场景。</p>
-<p>这部分用 MuJoCo 建模、算运动学，在 Isaac Sim 5.1 里用 PhysX 处理接触。程序按阶段控制双臂，同时记录三路画面、关节状态、控制指令和接触力。示范里的吸管允许有明确记录的辅助，抓瓶评测则不允许辅助把瓶子托起来。</p>
+</header>
+<div class="rn-columns">
+<nav class="rn-toc" id="contents" aria-label="本篇目录"><strong>本篇目录</strong><a href="#demo">一条脚本示范</a><a href="#cut">训练数据的切点</a><a href="#align">图像和指令对齐</a><a href="#policy">40 步动作</a><a href="#score">两套判定</a><a href="#next">7 个分歧场景</a></nav>
+<article class="rn-copy">
 
-<h2>500 条示范，留哪一段给模型学？</h2>
-<p>不能从视频里数到第几秒就统一剪断。每次起点不同，手握住瓶子的时刻也不同。我在记录里依次找出五指建立抓持、无辅助试抬通过、抬起后再次记录抓持姿态的时刻。从回合开头一直保留到最后一个事件之后 0.6 秒。</p>
-<p>按这套规则，一段抓瓶数据有 400 到 650 帧，大约 20 到 32.5 秒。我先按场景的随机种子分组。重复的种子全留在训练侧，再从三个来源里分别挑 8、2、10 个只出现一次的初态做验证，余下 480 条用来训练。这样，模型在验证时遇不到一模一样的开局。</p>
-<p>用 OpenPI 做全参数微调时，任务指令一直是「拿起汽水瓶，稳稳地把它抬起来」。伸手前和抓住后，听到的是同一句话。模型得看当前三路画面和关节状态，决定是再往前挪，还是保持手型开始抬。</p>
-<details class="lab-extra"><summary>展开看训练配置和数据划分</summary>
-<p>Joint42 的归一化文件记录了 480 条训练轨迹、42 维状态、42 维绝对关节目标和 40 步预测长度。归一化只用训练侧数据，评测时跟着对应的权重一起加载。</p>
-<p>下面是项目运行说明中训练命令的参数节选。批大小、训练步数和学习率来自示例命令，评测结果表没有单独记录这几个值。</p>
-<pre class="lab-code">--action-dim 42 --action-horizon 40
---model-action-reference absolute
---batch-size 16 --fsdp-devices 4
---steps 20000 --peak-lr 1e-6 --decay-lr 1e-7
---disable-image-augmentation</pre>
-</details>
-<h2>第 50 毫秒的照片，配哪条指令？</h2>
-<p>取第一张图的时刻为零。第二张图在第 50 毫秒，相邻两条控制指令却分别发在第 40 和第 60 毫秒。它们离照片一样近，但拍照时，后面那条还没发出去。</p>
-<figure class="lab-figure sync-view" id="sync">
+<h2 id="demo">我先用脚本把一整瓶汽水开完</h2>
+<p>仿真里一张桌子，左边要把瓶子抓起来，右边要去拿开瓶器。两只手在瓶口会合，撬开盖子，最后还有插吸管。起初我把动作拆成几个可以单独调的阶段，用 MuJoCo 建模、算运动学，在 Isaac Sim 5.1 里用 PhysX 处理接触。</p>
+<p>把四段连起来以后，一个小偏差就很显眼。左手握得稍微歪一点，抬起来时瓶口的位置也跟着变。右手还按原来那条路径走，钩子就够不着盖沿。我想先把这条链的起点弄清楚，于是把学策略的范围缩到抓瓶和抬稳。</p>
+<p>开头四组画面取自同一条脚本示范。俯视图里能看清两手的相对位置，左腕图里能看清手指接近瓶身的过程，右腕跟着工具走。脚本里插吸管可以有记录在案的辅助，抓瓶评测不允许靠辅助把瓶子托起来。</p>
+<h2 id="cut">从 500 条示范里剪出抓瓶这段</h2>
+<p>如果按秒剪，第十秒有的手还在靠近，有的已经开始往上抬。我改用事件找切点。先找到五指建立抓持，再找到无辅助试抬通过，接着是抬起后再次记录的抓持姿态。从回合开头保留到最后这个事件之后 0.6 秒。</p>
+<p>剪出来的轨迹各有 400 到 650 帧观测，按每秒 20 帧折算，大约是 20 到 32.5 秒。接下来我按初态的随机种子分组，重复种子全留在训练侧。从三个来源里分别拿 8、2、10 个只出现过一次的初态，凑成 20 个验证场景，另外 480 条用来训练。</p>
+<p>我用 OpenPI 做全参数微调。给模型的指令一直是“拿起汽水瓶，稳稳地把它抬起来”。手指还没碰到瓶子时是这句话，抓住以后还是这句话，动作切换得靠画面和关节状态。</p><details class="lab-extra"><summary>这轮实际保存下来的模型输入和输出</summary><p>归一化统计只用 480 条训练轨迹。配置里记录了 42 维状态、42 维绝对关节目标和 40 步预测长度。验证沿用这份训练侧统计量。运行说明里另有训练示例，示例的学习率、批大小和训练步数没有写入这份成绩表。</p></details>
+<h2 id="align">在第 50 毫秒，配上第 40 毫秒那条指令</h2>
+<p>我对齐轨迹的时候，遇到一个很容易忽略的细节。相机每隔 50 毫秒来一张图，控制器每隔 20 毫秒换一次目标。第 50 毫秒这张图，离 40 和 60 毫秒都一样近。拍照那一刻，60 毫秒的指令还没发出来。</p><figure class="lab-figure sync-view" id="sync">
   <figcaption><span class="lab-tag">前 100 毫秒　·　按记录频率还原</span><strong>50 毫秒这一帧仍在执行 40 毫秒的目标</strong></figcaption>
   <div class="sync-body" aria-label="相机在 0、50、100 毫秒采样。控制器在 0、20、40、60、80、100 毫秒更新。">
     <div class="sync-row"><span>图像帧</span><div class="sync-cam"><i>0</i><i>50</i><i>100</i></div></div>
@@ -107,89 +73,71 @@
     <div class="sync-row"><span>存储行</span><div class="sync-tick"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i></div></div>
   </div>
   <p class="lab-note">存储行从 0 开始编号。橙线是拍照时刻，绿色区间是那条指令生效的时间。</p>
-</figure>
-<p>所以我按 10 毫秒一格存轨迹。同一个控制目标连续占两格，图像每五格取一次。第 5 行对应第 50 毫秒，它用的是编号 2 的指令，从 40 毫秒生效，一直用到 60 毫秒前。存储频率虽然是 100 Hz，控制器仍然按 50 Hz 工作。</p>
-<h2>模型一次给出 0.8 秒的动作</h2>
-<p>我用的动作表示叫 Joint42。每侧手臂 7 个关节，灵巧手 14 个关节，两边合起来 42 维。输入是当前关节实际所在的位置，输出是下一段动作要到达的绝对位置。这里的 14 维数的是仿真关节。真机的一个通道可以同时带动两个关节，<a href="hand-sim2real.html">拇指的屈曲</a>就是一个例子。</p>
-<table>
+</figure><p>我按 10 毫秒一格存动作。同一条指令占两格，图像每五格来一次。从第 0 行开始数，第 5 行对应 50 毫秒，这时仍在用编号 2 的指令。存储步长是 10 毫秒，控制器照常每 20 毫秒更新。</p>
+<h2 id="policy">一次给出 40 步，走完再看新的画面</h2>
+<p>我用的 Joint42，拆开就是左右各 7 个臂关节、14 个手指关节。输入记录它们实际在哪里，输出给下一段要去的绝对位置。手指的 14 维数的是仿真关节，和机械手协议通道数是两回事。</p><table>
 <thead><tr><th>同一段 0.8 秒</th><th>频率</th><th>发生了什么</th></tr></thead>
 <tbody><tr><td>观察</td><td>20 Hz</td><td>16 组三相机画面和状态</td></tr>
 <tr><td>控制</td><td>50 Hz</td><td>40 组关节目标</td></tr>
 <tr><td>物理仿真</td><td>500 Hz</td><td>400 步运动与接触更新</td></tr></tbody>
-</table>
-<p>每过 16 帧，模型根据新的观测再预测 40 步。上一段要是把瓶子推歪了，下一次看到的就是歪掉的瓶子。继续播放示范者当时看到的画面，或者让脚本中途接管，就没法知道模型自己能不能把这点偏差补回来。</p>
-<details><summary>另一种做法：让模型预测腕部运动（TCP40）</summary>
+</table><p>40 个动作按 50 Hz 执行正好是 0.8 秒，对应 16 帧观测。上一段如果把瓶子推歪了，下一次模型看到的就应该是歪掉的瓶子。评测时我让策略自己接着做，没拿示范者当时的画面覆盖它。</p><details><summary>另一种动作表示 TCP40，预测腕部运动</summary>
 <p>每侧把 7 个臂关节目标换成 3 维平移和 3 维旋转，手指仍保留 14 维，两侧共 40 维。整段动作都以查询时刻的腕部姿态为参考，再用逆运动学求出臂关节目标。仓库提供了这条路径，但下面的结果只来自 Joint42，还不能说哪种表示更好。</p></details>
-<h2>同一批瓶子，为什么一个是 75%，一个是 40%？</h2>
-<p>我先看五指。拇指要和另外四指从相对方向包住瓶子，在最近 50 个物理步里至少有 38 步达到要求。按 500 Hz 算，这个窗口只有 0.1 秒，检查的是接触是否稳定。</p>
-<p>再看瓶子。抬高至少 8 厘米，连续保持至少 0.5 秒，箱体接触力和外部向上支撑力都低于 0.05 N，过程中也没有抓瓶辅助。满足这些条件，记作 <strong>Primary</strong>。</p>
-<p><strong>Strict</strong> 还要追问，在达成有效抬升前，有没有建立过手掌和五指一起握住瓶子的状态。掌部接触力要大于 0.05 N，但不要求整个抬升过程手掌一直贴着瓶子。</p>
-<table>
+<h2 id="score">0028 抬稳了瓶子，第二栏却没过</h2>
+<p>我翻到验证场景 <a href="#episode_0028">0028</a> 时，第一栏是 1，第二栏是 0。批量脚本里有个现成的 <code>successes</code>，读出来只有 8 个。我把两项判据逐条抄回同一张表，才对上另外 7 个场景。</p>
+<p><strong>第一栏 Primary。</strong>先看拇指和另外四指有没有从相对方向抓住瓶身。最近 50 个物理步里，至少 38 步满足抓持条件。物理仿真是 500 Hz，这段只有 0.1 秒。还要把瓶子抬高至少 8 厘米，连续保持至少 0.5 秒，箱体接触力和外部向上支撑力各低于 0.05 牛，全程没有抓瓶辅助。</p>
+<p><strong>第二栏 Strict。</strong>满足前面的抬升和保持条件，还要求建立过掌部与五指共同抓持的状态。这里看掌部有没有参与建立抓持，整个抬升过程持续贴掌是另一个诊断字段。</p><table>
 <thead><tr><th>评测场景</th><th>Primary</th><th>Strict</th></tr></thead>
 <tbody><tr><td>验证集</td><td>15/20 · 75%</td><td>8/20 · 40%</td></tr>
 <tr><td>选定训练子集</td><td>22/32 · 68.75%</td><td>12/32 · 37.5%</td></tr></tbody>
-</table>
-<figure id="cases-lab">
+</table><figure id="cases-lab">
 <div class="split"><span style="flex:8;background:#066757">两项通过 8</span><span style="flex:7;background:#994325">只过一项 7</span><span style="flex:5;background:#4b5e66">未通过 5</span></div>
 <figcaption>20 个验证场景。第一段是 Strict 通过的 8 个。加上第二段的 7 个，就是 Primary 通过的 15 个。</figcaption>
-</figure>
-<div class="scene-pick" hidden>
+</figure><div class="scene-pick" hidden>
   <div role="group" aria-label="筛选验证场景">
     <button type="button" data-outcome="both" aria-pressed="false">两项都过</button>
     <button type="button" data-outcome="primary" aria-pressed="true">只过五指</button>
     <button type="button" data-outcome="miss" aria-pressed="false">两项都没过</button>
   </div>
   <div class="scene-read" role="status" aria-atomic="true"><strong></strong><span></span><p></p></div>
-</div>
-<details id="scenes"><summary>逐项核对 20 个验证场景</summary>
+</div><details id="scenes"><summary>逐项核对 20 个验证场景</summary>
 <table><thead><tr><th>场景编号</th><th>Primary</th><th>Strict</th></tr></thead><tbody>
-<tr data-scene="episode_0015"><td>0015</td><td class="miss">未通过</td><td class="miss">未通过</td></tr>
-<tr data-scene="episode_0028"><td>0028</td><td class="yes">通过</td><td class="miss">未通过</td></tr>
-<tr data-scene="episode_0045"><td>0045</td><td class="yes">通过</td><td class="miss">未通过</td></tr>
-<tr data-scene="episode_0070"><td>0070</td><td class="yes">通过</td><td class="yes">通过</td></tr>
-<tr data-scene="episode_0087"><td>0087</td><td class="yes">通过</td><td class="yes">通过</td></tr>
-<tr data-scene="episode_0107"><td>0107</td><td class="miss">未通过</td><td class="miss">未通过</td></tr>
-<tr data-scene="episode_0140"><td>0140</td><td class="yes">通过</td><td class="yes">通过</td></tr>
-<tr data-scene="episode_0178"><td>0178</td><td class="miss">未通过</td><td class="miss">未通过</td></tr>
-<tr data-scene="episode_0230"><td>0230</td><td class="miss">未通过</td><td class="miss">未通过</td></tr>
-<tr data-scene="episode_0243"><td>0243</td><td class="yes">通过</td><td class="yes">通过</td></tr>
-<tr data-scene="episode_0266"><td>0266</td><td class="yes">通过</td><td class="yes">通过</td></tr>
-<tr data-scene="episode_0298"><td>0298</td><td class="miss">未通过</td><td class="miss">未通过</td></tr>
-<tr data-scene="episode_0308"><td>0308</td><td class="yes">通过</td><td class="miss">未通过</td></tr>
-<tr data-scene="episode_0314"><td>0314</td><td class="yes">通过</td><td class="miss">未通过</td></tr>
-<tr data-scene="episode_0384"><td>0384</td><td class="yes">通过</td><td class="miss">未通过</td></tr>
-<tr data-scene="episode_0395"><td>0395</td><td class="yes">通过</td><td class="yes">通过</td></tr>
-<tr data-scene="episode_0430"><td>0430</td><td class="yes">通过</td><td class="miss">未通过</td></tr>
-<tr data-scene="episode_0441"><td>0441</td><td class="yes">通过</td><td class="yes">通过</td></tr>
-<tr data-scene="episode_0465"><td>0465</td><td class="yes">通过</td><td class="yes">通过</td></tr>
-<tr data-scene="episode_0490"><td>0490</td><td class="yes">通过</td><td class="miss">未通过</td></tr>
-</tbody></table></details>
-<h2>回看 0028，我还缺一条力曲线</h2>
-<p>同一份结果，如果顺手读批量脚本里的 successes，看到的是掌部也算上的 8 次。要数出 15 次，得另读五指抓持的诊断字段。我把两个值按场景编号并排存进了表里。</p>
-<details class="lab-extra"><summary>两个判定值在报告里怎么取</summary>
+<tr data-scene="episode_0015" id="episode_0015"><td>0015</td><td class="miss">未通过</td><td class="miss">未通过</td></tr>
+<tr data-scene="episode_0028" id="episode_0028"><td>0028</td><td class="yes">通过</td><td class="miss">未通过</td></tr>
+<tr data-scene="episode_0045" id="episode_0045"><td>0045</td><td class="yes">通过</td><td class="miss">未通过</td></tr>
+<tr data-scene="episode_0070" id="episode_0070"><td>0070</td><td class="yes">通过</td><td class="yes">通过</td></tr>
+<tr data-scene="episode_0087" id="episode_0087"><td>0087</td><td class="yes">通过</td><td class="yes">通过</td></tr>
+<tr data-scene="episode_0107" id="episode_0107"><td>0107</td><td class="miss">未通过</td><td class="miss">未通过</td></tr>
+<tr data-scene="episode_0140" id="episode_0140"><td>0140</td><td class="yes">通过</td><td class="yes">通过</td></tr>
+<tr data-scene="episode_0178" id="episode_0178"><td>0178</td><td class="miss">未通过</td><td class="miss">未通过</td></tr>
+<tr data-scene="episode_0230" id="episode_0230"><td>0230</td><td class="miss">未通过</td><td class="miss">未通过</td></tr>
+<tr data-scene="episode_0243" id="episode_0243"><td>0243</td><td class="yes">通过</td><td class="yes">通过</td></tr>
+<tr data-scene="episode_0266" id="episode_0266"><td>0266</td><td class="yes">通过</td><td class="yes">通过</td></tr>
+<tr data-scene="episode_0298" id="episode_0298"><td>0298</td><td class="miss">未通过</td><td class="miss">未通过</td></tr>
+<tr data-scene="episode_0308" id="episode_0308"><td>0308</td><td class="yes">通过</td><td class="miss">未通过</td></tr>
+<tr data-scene="episode_0314" id="episode_0314"><td>0314</td><td class="yes">通过</td><td class="miss">未通过</td></tr>
+<tr data-scene="episode_0384" id="episode_0384"><td>0384</td><td class="yes">通过</td><td class="miss">未通过</td></tr>
+<tr data-scene="episode_0395" id="episode_0395"><td>0395</td><td class="yes">通过</td><td class="yes">通过</td></tr>
+<tr data-scene="episode_0430" id="episode_0430"><td>0430</td><td class="yes">通过</td><td class="miss">未通过</td></tr>
+<tr data-scene="episode_0441" id="episode_0441"><td>0441</td><td class="yes">通过</td><td class="yes">通过</td></tr>
+<tr data-scene="episode_0465" id="episode_0465"><td>0465</td><td class="yes">通过</td><td class="yes">通过</td></tr>
+<tr data-scene="episode_0490" id="episode_0490"><td>0490</td><td class="yes">通过</td><td class="miss">未通过</td></tr>
+</tbody></table></details><details class="lab-extra"><summary>两栏结果在报告里的字段</summary>
 <p>对这轮启用严格无支撑抬升检查的有效自主回合，逐个读取报告里的两个布尔值。</p>
 <pre class="lab-code">grasp = report["finger_grasp_hold_diagnostic"]
 primary = grasp["criterion_met"]
 strict = report["physical_pickup"]["success"]</pre>
 <p>“整个抬升过程都保持掌部接触”另有诊断字段。这里统计的是曾经建立过掌部与五指共同抓持。</p>
 </details>
-<p>0028 是五指通过、掌部没过。是掌心没贴上去，还是贴得太晚，或者接触力没到门槛？我手里的结果表到这里就没有细节了。要分清这三种情况，得把手掌受力和瓶底高度画在同一根时间轴上。</p>
-<p>我更想看下一步。右手压住开瓶器的时候，这 7 瓶会不会更容易在左手里转？这次只在仿真里测到抓稳抬起。下次对比，我会把撬盖开始后瓶身转过的角度也记下来。</p>
-<p class="note">这轮验证用单个种子，Joint42 预测 40 步，每 16 帧重新查询，推理噪声系数 0.1。32 个训练场景是单独选出的子集。<a href="assets/soda/pickup_joint42.csv" download>下载 52 个场景的判定记录（CSV）↓</a></p>
-<p><a href="soda-real.html">真机系列 · 现场录像与六篇研发手记 →</a></p><div class="endlinks"><a href="blog.html">← 全部文章</a><a href="hand-sim2real.html">相关阅读：灵巧手的仿真与真机映射 →</a></div>
+<h2 id="next">7 个场景，差在掌部那一项</h2>
+<p>20 个验证场景里，8 个两项都过，7 个只过第一项，5 个两项都没过。把 8 和 7 加起来是 15，所以同一张表上会同时有 75% 和 40%。训练侧的 32 个场景是另外挑出来复查的子集。它们没有被算进这 20 个里。</p>
+<p>0028 只过了第一项。我能确认它按五指标准抬稳了瓶子。至于掌心一直没贴上去、贴得太晚，还是接触力不够，两个“通过 / 未通过”区分不出来。下一次我会把掌部受力和瓶底高度放到一根时间轴上，再把右手开始撬盖后的瓶身转角记下来。</p>
+<p>这轮单种子开发评测走到无辅助抓瓶和抬升。开头四个动作里，另外三段是脚本展示。真正让两只手在瓶口会合、撬盖、交接的调试过程，我另写在<a href="soda-real.html#series">六篇真机手记</a>里。</p><p class="note">这次用 Joint42 预测 40 步，每 16 帧重新查询。<a href="assets/soda/pickup_joint42.csv" download>下载 52 个场景的判定记录（CSV）↓</a></p><p><a href="#contents">回到本篇目录 ↑</a></p>
+<aside class="rn-note"><strong>本篇记录</strong><p>Joint42 训练侧归一化记录、抓瓶评测协议和逐场景判定表。评测只用一个种子，推理噪声系数 0.1。手指关节和真机通道的差别见<a href="hand-02-curves.html">拇指标定实例 →</a></p></aside>
 </article>
+</div>
 </main>
-<script>
-const stages = document.querySelectorAll(".stages button");
-for (const stage of stages) {
-  stage.addEventListener("click", () => {
-    for (const item of stages) item.setAttribute("aria-pressed", String(item === stage));
-    for (const image of document.querySelectorAll(".camera img")) {
-      image.src = "assets/soda/" + stage.dataset.frame + ".png";
-      image.alt = stage.textContent.slice(3) + " · " + image.nextElementSibling.textContent + "视角";
-    }
-  });
-}
-</script>
+<footer class="wrap rn-footer"><a href="blog.html">← 全部文章</a><a href="#top">回到开头 ↑</a></footer>
+<script defer src="assets/js/reading.js?v=rn1230a"></script>
+<script defer src="assets/js/pickup-cases.js?v=rn1230a"></script>
 </body>
 </html>
