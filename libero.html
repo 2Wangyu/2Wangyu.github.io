@@ -66,7 +66,8 @@
 <tr><th scope="row"><a href="libero-tools.html#bowl-log">GPT 工具对照</a></th><td>520</td><td>日志保留了两项判定。碗已入屉，底屉未关。</td></tr>
 </tbody></table></div>
 <p>首轮我想看 GPT 凭画面和动作接口能走多远。后来我发现，只看最后一个成功标记，会漏掉夹爪松开之后的事。于是我又给每段正式录像加了一列过程检查。到了放置实验，我干脆把技能结束的那一步也存了下来。</p>
-<p>Sol 首次通过了 130 道题里的 106 道。后来单测放置，汤罐和黑碗这两次都靠 GPT 补了动作。修完程序，原来的快照和参数不变，放置技能自己就能把东西放稳。再让 GPT 自己选，它两次都选了短动作。要判断加上技能能否提高整题成功率，还得在更多新场景里做对照。</p>
+<p>我把整题和单个动作分开看。Sol 首次通过 106/130 项。另一轮在 5090 上做的留出评测里，40 项中有 32 项达到官方目标，其中 21 项也通过了过程审查。两轮用的题目和起点不同。</p>
+<p>再看技能。修复后，<a href="libero-place.html#stop">原来那两份抓稳的快照</a>都能靠一次 <code>place</code> 放稳。把选择权还给 GPT，它两次都选了短动作。仅凭这两次离线复放，还算不出给 GPT 加技能能提高多少整题成功率。</p>
 <h2 id="compare">24 道错题的去向</h2>
 <p>这 24 道题是我从 Sol 首测里挑出来的。Astra 也跑了这 24 道。到了 5090，里面有 17 道属于开发用的 LIBERO-90，只有 7 道进了正式留出。那 7 道里，两个 Spatial 任务过了，另外 5 道成了后面的工具对照。</p><details id="paired"><summary>按任务对照 Sol、Astra 和 5090 的官方判定</summary>
 <p>“未”指没过，“过”指通过。Sol 和 Astra 两列从首次指向最终结果。点任务号看 Sol 每次的调整，点右边的留出成绩看 5090 正式录像。</p>
@@ -80,7 +81,7 @@
 <tr data-task="libero_10-3"><th scope="row"><a href="libero-retry.html#libero_10-3">10-3</a></th><td>未→过</td><td>未→过</td><td><a href="libero-video.html#libero_10-3" aria-label="10-3 正式录像与过程审查">未→过</a></td></tr>
 <tr data-task="libero_10-9"><th scope="row"><a href="libero-retry.html#libero_10-9">10-9</a></th><td>未→过</td><td>未→过</td><td><a href="libero-video.html#libero_10-9" aria-label="10-9 正式录像与过程审查">未→过</a></td></tr>
 </tbody></table></div>
-<p>底屉黑碗那一行，三列最后都是“过”。Sol 用了四次才过。5090 的正式回合没过，单独复测过了官方判定，过程检查仍没通过。我把这次复测留在右边，正式成绩保留原样。</p>
+<p>底屉黑碗那一行，三列最后都是“过”。Sol 用了四次。5090 只在单独复测中达到官方目标，过程仍没过。五道题按 4 步反馈间隔各复测一次，另加三局检查撤手，<strong>八局全部达到官方目标，过程审查全部未通过</strong>。右列只记每题按 4 步间隔复测的那一局。</p>
 <p>余下 17 道来自 LIBERO-90。这里 5090 的箭头只连接我能找到的最早和最后一条开发记录。开发中换过初态、调过程序，同一行里的任务编号相同，起点未必相同。</p>
 <div class="rn-table paired"><table><caption>17 项开发任务 · 5090 为最早与末次归档</caption><thead><tr><th scope="col">任务</th><th scope="col">Sol</th><th scope="col">Astra</th><th scope="col">5090 开发</th></tr></thead><tbody>
 <tr data-task="libero_90-5"><th scope="row"><a href="libero-retry.html#libero_90-5">90-5</a></th><td>未→过</td><td>未→过</td><td>未→过</td></tr>

@@ -109,9 +109,9 @@
         <p>前两组的 163 和 175 件，连中途停下时已经放好的也算在内。最后一组十板全程走完，我才能把 <strong>180/180 件</strong>都从退手查到回位。三组预演里，字牌张指时因接触被拦下的候选分别有 2,008、8、11 条。各组尝试的候选总数不同，这些次数不能当碰撞率。实际执行中三组都没有记录到意外碰撞。</p>
         <p>最后一组留了 140,138 帧状态，每 24 毫秒一帧。我又从头重放 1,681,697 个控制步，每 2 毫秒查一次，180 件的落稳判定都没变。</p>
         <p>我还数了这次的策略调用。360 次纠偏机会中实际用了 355 次，另 5 次沿用上次修正。<a href="pick-mastery-06-assembly.html#calls">第 6 篇的 359 次</a>属于原 V1。两次运行用同一份策略权重，看到的手内姿态已经不同了。</p>
-        <h3>把原来的终检加回来</h3>
-        <p><a href="pick-mastery-07-evaluation.html#boards">V1 首次验收</a>按原严检计分，落稳是事后查的。P3 这次先看落稳。下表每行按同一条件对照，右列只取改完顺序的最后一组。</p>
-        <table class="standards"><caption>同十个仿真布局 · 两次独立执行</caption><thead><tr><th scope="col">检查项</th><th scope="col">原 V1</th><th scope="col">P3 适配后</th></tr></thead><tbody>
+        <h3 id="criteria">同一批仿真，落稳和严检分开看</h3>
+        <p><a href="pick-mastery-07-evaluation.html#boards">V1 首次验收</a>按原严检计分，落稳是事后复查的。P3 这次先看每板 18 件在退手后能不能全部落稳。我再用原标准查零件位姿和双相机终检。右列的两项整板成绩，都取自调整顺序后那一组仿真，每板只跑了一次。</p>
+        <table class="standards"><caption>同十个仿真布局 · 两次独立执行</caption><thead><tr><th scope="col">检查项</th><th scope="col">原 V1</th><th scope="col">P3 仿真复测</th></tr></thead><tbody>
         <tr><th scope="row">入槽落稳</th><td>180/180 件</td><td>180/180 件</td></tr>
         <tr><th scope="row">按落稳计整板</th><td>10/10 板</td><td>10/10 板</td></tr>
         <tr><th scope="row">腕部终检</th><td>179/180 件</td><td>171/180 件</td></tr>

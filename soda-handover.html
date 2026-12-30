@@ -65,7 +65,7 @@
 <p>把开盖和整次流程都完成的 5 条记录找出来，11 月 29 日至 12 月 1 日占 4 条。四次预先算好的路都失效了。3 次是右臂离开了预计起点，1 次是左臂。程序按当时的反馈重新规划，才把后面做完。</p>
 <p>绕了一圈，还是第一篇抓瓶时那件事。前面一动，原来的坐标就得复查。这回需要更新的从瓶口换成了两条手臂的起点。</p>
 <h2 id="results">把 214 条调试记录按最后一步分开</h2>
-<p>12 月 3 日归档时有 201 条自动模式记录、13 条单步记录。我先看开盖步骤 P3，再看整次运行。开盖通过的 33 条里，收尾结果分成了三种。</p>
+<p>12 月 3 日归档时，我一共存了 214 条记录，201 条自动运行，13 条单步调试。这里的 P3 是流程里开盖这一步的编号。我先筛出这一步通过的 33 条，再看每条最后停在哪儿。</p>
 <div class="outcomes" aria-label="开盖步骤通过的 33 条记录"><div><b>5</b>整次完成</div><div><b>27</b>后续失败</div><div><b>1</b>人工中止</div></div>
 <p>这 27 次里，有 14 次停在放回桌面。要是把它们都归在递瓶交接里，光是这 14 次就要查错地方。</p>
 <figure class="lab-figure" id="where-stopped">
@@ -80,7 +80,7 @@
   <a class="data-link" href="assets/soda/p7-breakdown.csv" download>下载四类记录计数（CSV）↓</a>
 </figure>
 <p>前两行加起来有 21 次，它们在代码里共用 <code>p7_plan_handover</code> 这个步骤名。它从规划一直管到移动。27 日那次已经有了路，左臂没走到放置位。只按步骤名归因给规划器，就查错了地方。</p>
-<p>开盖判据也换过。33 条里，31 条有视觉验盖，另外 2 条只依据工具脱离时的力信号。那 2 条后来都失败了。</p>
+<p>开盖判据也换过。33 条里，31 条有视觉验盖，另 2 条只依据工具脱离时的力信号。这 2 条后来都失败了，所以我把这一栏写成“开盖检查通过”。</p>
 <table class="matrix"><caption>开盖步骤 × 整次运行（条）</caption><thead><tr><th>开盖步骤</th><th>完成</th><th>失败</th><th>中止</th><th>运行中</th><th>合计</th></tr></thead><tbody><tr><th scope="row">通过</th><td>5</td><td>27</td><td>1</td><td>0</td><td>33</td></tr><tr><th scope="row">失败</th><td>0</td><td>48</td><td>0</td><td>0</td><td>48</td></tr><tr><th scope="row">中止</th><td>0</td><td>0</td><td>7</td><td>0</td><td>7</td></tr><tr><th scope="row">跳过</th><td>4</td><td>1</td><td>0</td><td>0</td><td>5</td></tr><tr><th scope="row">待执行</th><td>0</td><td>95</td><td>25</td><td>1</td><td>121</td></tr><tr><th scope="row">合计</th><td>9</td><td>171</td><td>33</td><td>1</td><td>214</td></tr></tbody></table>
 <p class="fine">“运行中”是归档时的状态。中止和跳过单列。<a href="assets/soda/stage-counts.csv" download>下载交叉统计 CSV</a></p>
 <p>再看整次完成这一列，一共有 9 条，4 条跳过了开盖。真正同时满足开盖通过、按当次配置走到结束的有 5 条。这里混着不同版本、起点和单步调试，我只拿它定位失败集中在哪段。</p>

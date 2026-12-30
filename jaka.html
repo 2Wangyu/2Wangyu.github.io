@@ -34,7 +34,7 @@
   <div class="rn-caption">
     <div class="rn-label"><a href="blog.html">实验与笔记</a><span>/</span>河北师范大学 · 教学项目</div>
     <h1>我在河北师大搭的第一套<span>机械臂抓取系统</span></h1>
-    <p>把一颗苹果从桌上拿起来，我先后算了三个位置。相机看到的是苹果中心，手指要落在它两侧，机械臂最后收到的目标点又在手掌后面。</p>
+    <p>把一颗苹果从桌上拿起来，我先后要算清三个位置。相机找出手指要围住的那一点，求解器算出手掌该放在哪儿，机械臂最后收到的目标又在手掌后面。</p>
     <div class="rn-by"><a href="blog.html">余旺</a>　·　<time datetime="2026-10-08">2026.10.08</time></div>
   </div>
   <figure id="demo">
@@ -58,7 +58,7 @@
 <nav class="rn-toc" id="contents" aria-label="教学项目目录"><strong>教学项目目录</strong><a href="#demo">工位实拍</a><a href="#calibration">01 手眼标定</a><a href="#vision">02 分割与深度</a><a href="#grasp">03 抓取手型</a><a href="#robot">04 真机联调</a><a href="#commands">05 连续搬运</a></nav>
 <article class="rn-copy">
 <p>我在河北师范大学做的第一个机器人教学项目，用的是 JAKA A5 机械臂和公司自研的 P 手。我把相机装在手边，手腕转到哪儿，相机就跟着看到哪儿。项目里有好几种演示，我拿搬苹果这一条，把当时接系统的顺序写下来。</p>
-<p>有一版调试程序里，我在合手和抬起之间专门留了 6 秒。靠近、合拢、提起来一气呵成的时候，苹果一掉，光看最后的画面很难分清是哪一步出了问题。等这一小段，前后两件事就能分开看。</p><figure class="lab-figure" id="pipeline">
+<p>我在调试配置里留了一段 6 秒的合手等待。靠近、合拢、提起来一气呵成的时候，苹果一掉，光看最后的画面很难分清是哪一步出了问题。等这一小段，前后两件事就能分开看。</p><figure class="lab-figure" id="pipeline">
 <figcaption><span class="lab-tag">一次抓取的两路输出</span><strong>从相机里的一块苹果轮廓，到两条不同的指令</strong></figcaption>
 <div class="flow-spine">
 <a href="#calibration"><strong>拍照与标定</strong><span>彩色图、深度图和这一刻的末端位姿</span></a>
@@ -67,7 +67,7 @@
 </div>
 <div class="flow-fork">
 <a href="#robot"><strong>JAKA A5</strong><span>换算到工具中心点，检查接近、抓取和撤退位置</span></a>
-<a href="#grasp"><strong>自研 P 手</strong><span>求出手型，映射到硬件通道，先张开再合拢</span></a>
+<a href="#grasp"><strong>自研 P 手</strong><span>按开口调整预抓手型，到抓取位后合拢</span></a>
 </div>
 <a class="flow-return" href="#commands">读反馈、抬起、放置　↺　下一件重新拍照</a>
 <p class="lab-note">两条线表示目标数据分别发给谁。程序把动作按顺序排好，手到位以后才合拢。点图里的任一步，可以跳到对应的开发笔记。</p>
@@ -92,7 +92,7 @@
 <div class="depth-read" role="status" aria-atomic="true"><strong>先查中心附近</strong><span>缺失值和桌面读数不参与中位数计算。</span></div>
 </div>
 </div>
-<p class="lab-note">方框圈出优先查找的 3 × 3 区域。切换缺失范围，看哪些数值还可以参与计算。</p>
+<p class="lab-note">为了让每个读数都看得清，我把示例的取样半径缩到 1 像素，方框里是 3 × 3。工程配置用的是半径 5 像素，远离图像边界时取 11 × 11。这里单独演示取深度的函数。</p>
 </figure><p>我把上面这张示意表送进教学项目原来的取深度函数。只挖掉中心一点，附近还剩 8 个可用读数，中位数 611 毫米。中心一片都缺失，就退到轮廓内剩下的 12 个数，中位数变成 624.5 毫米。轮廓里全空，程序返回错误，框外的桌面再清楚也不能替苹果报距离。</p><details class="lab-extra"><summary>我把取深度的逻辑简写成这几行</summary>
 <p>我把教学版里取中位数的逻辑简写成下面这样。depth 是整张深度图，mask 标出目标轮廓，near 标出中心邻域，三个数组尺寸相同。</p>
 <pre class="lab-code">valid = mask &amp; np.isfinite(depth) &amp; (depth &gt; 0)
@@ -105,13 +105,15 @@ z = float(np.median(values))</pre>
 <p>最后这个异常很有用。桌面虽然有读数，程序也不该拿它补苹果的距离。</p>
 </details><p class="origin"><a href="https://juejin.cn/post/7696703662613151779" target="_blank" rel="noopener">掘金原文 · 识别与点云 ↗</a></p>
 <h2 id="grasp">03　五根手指，先定两处接触点</h2>
-<p>苹果的三维中心有了，我再从轮廓和点云估开口宽度与夹取方向。沿开合方向，从中心往左右各走半个开口，先给拇指和食指各放一个接触点。把两根指头对上以后，手掌伸到哪里、手腕要怎么转，才有了参照。</p>
-<p>项目里我保留了两条转换路径。这份教学配置选的是求解器。先算手基座位置和手指关节角，再换成 P 手能接收的通道值。那版有 9 个通道，两个预留，中指、无名指和小指跟随食指屈曲。</p>
+<p>刚才示例里的 611 毫米，放进程序会用来估宽。我用它把轮廓外接矩形的短边从像素换算到实际宽度。至于手指该往哪儿去，我把轮廓里所有有效深度转成三维点，去掉离群点，求一个平均位置。</p>
+<p>平均位置可能悬在两片表面之间。于是我在留下的点云里找离它最近的实测点，作为抓取中心。再沿开合方向向两边各走半个开口，给拇指和食指各放一个接触点。</p>
+<p>这份教学配置用求解器算手基座位置和手指关节角。我把结果换到 P 手的 9 个通道里，留两个位置不用，让中指、无名指和小指跟着食指弯。预抓时我再按开口宽度调整手型，好让两根手指从苹果两边过去。</p>
+<p>翻到最后一条合手指令，我发现调试版把求出来的关节值写进了日志，真正发给手的却是一组固定值。所以我能确认这版预抓用到了求解结果，最后合拢仍然用同一个手型。只读那行日志，很容易把两步混在一起。</p>
 <p>另一版走规则查表。按开口宽度找手型，把拇指、食指接触点交换一次，再试两个偏转方向，得到四个候选。它直接给出通道值。两条路径都能接进工程，这次没有同一批果实的成功率对照。</p><p class="origin"><a href="https://juejin.cn/post/7696485975317970963" target="_blank" rel="noopener">掘金原文 · 灵巧手求解 ↗</a></p>
-<h2 id="robot">04　苹果中心、手基座和机械臂的目标点</h2>
+<h2 id="robot">04　抓取中心、手基座和机械臂的目标点</h2>
 <p>手指要围住的是苹果，手掌在它后面，机械臂控制器收到的却是工具中心点 TCP。做预抓时，我先算手基座在底座坐标系里的目标位姿，再把从手基座到 TCP 的安装变换乘进去。</p><figure class="lab-figure tcp-figure">
 <figcaption><span class="lab-tag">俯视示意 · 三个位置</span><strong>机械臂该去的是 C，指尖要围住的是 A</strong></figcaption>
-<svg viewBox="0 0 530 168" role="img" aria-label="苹果中心 A 在两指之间。B 是手基座，C 是控制器使用的工具中心点。示意图不按安装尺寸绘制。">
+<svg viewBox="0 0 530 168" role="img" aria-label="抓取中心 A 在两指之间。B 是手基座，C 是控制器使用的工具中心点。示意图不按安装尺寸绘制。">
 <g fill="none" stroke-linejoin="round" stroke-linecap="round">
 <path d="M40 84H157" stroke="#b4c9c1" stroke-width="38"/>
 <rect x="135" y="45" width="96" height="78" rx="18" fill="#d8ebe4" stroke="#87aba0" stroke-width="2"/>
@@ -122,10 +124,10 @@ z = float(np.median(values))</pre>
 <g fill="#006654"><circle cx="85" cy="84" r="6"/><circle cx="183" cy="84" r="6"/></g><circle cx="400" cy="84" r="6" fill="#884818"/>
 <g text-anchor="middle" fill="currentColor" font-size="24" font-weight="600"><text x="85" y="50">C</text><text x="183" y="33">B</text><text x="400" y="74">A</text></g>
 </svg>
-<div class="tcp-key"><span>C　工具中心点</span><span>B　手基座</span><span>A　苹果中心</span></div>
+<div class="tcp-key"><span>C　工具中心点</span><span>B　手基座</span><span>A　抓取中心</span></div>
 <p class="lab-note">图上只画出两指，比例和安装方向作了简化。手腕转动时，从 B 到 C 的偏移也跟着旋转。只在底座坐标里加一个固定距离，换个手腕角度就对不上了。</p>
-</figure><p>手腕一转，图里 B 到 C 的偏移也得跟着转。直接在桌面坐标里加一个固定距离，换个朝向就会偏。项目里把预抓、抓取和撤退三个目标分别送去做工作空间和速度检查。</p>
-<p>合指后，程序按当时那版配置等 6 秒，再读手指反馈，然后才进入抬起阶段。等待能让我看清苹果在抬起前的位置。至于现场那段多工位录像，镜头中间换了工位，没拍全这 6 秒。</p><p class="origin"><a href="https://juejin.cn/post/7696710972371157042" target="_blank" rel="noopener">掘金原文 · 真机联调 ↗</a></p>
+</figure><p>送给机械臂之前，我把预抓、抓取、撤退三个目标分别送去检查。每个目标都要核对工作空间、朝向和运动速度。</p>
+<p>我又顺着合手指令往下查。前面提到的 6 秒是各分支共用的等待。走这版求解器分支，发完合手指令还会先等 2 秒，再等这 6 秒，之后才尝试读取关节反馈。开启手动确认时，抬起前还得按回车。现场录像切过工位，没法拿这 8 秒去对某一次实拍。</p><p class="origin"><a href="https://juejin.cn/post/7696710972371157042" target="_blank" rel="noopener">掘金原文 · 真机联调 ↗</a></p>
 <h2 id="commands">05　拨开水果，下一次抓取重新看图</h2>
 <p>桌面上苹果和香蕉挤在一起，两根手指没地方下去。我先把挨在一起的目标分成一组，做一次水平拨动。拨完，刚才算出来的苹果位置就过期了。程序回到拍照和分割，重新算抓取姿态。</p>
 <p>后来接了小智的串口指令。我给正在执行的搬运任务留了一个待执行位置，只保留最新的一条。比如手里还拿着苹果，下一条已经要求搬香蕉，就让这次搬运先完成放置，到了能切换的位置再换任务。</p><p class="origin"><a href="https://juejin.cn/post/7696542332338864179" target="_blank" rel="noopener">掘金原文 · 连续任务与小智 ↗</a></p>

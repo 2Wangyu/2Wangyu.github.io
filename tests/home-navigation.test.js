@@ -35,11 +35,14 @@ test("six robotics articles are reachable from work and from the matching résum
     const article = (await file(post.url)).toString();
     assert.match(article, /<h1\b/);
     assert.ok(article.includes('href="index.html#work"'), post.url);
-    const [story,detail] = destinations(card);
+    const [story,...details] = destinations(card);
     assert.equal(story, post.url);
-    const [page,id] = detail.split("#");
-    assert.ok(id && (page === post.url || article.includes('href="' + page + '"')), detail);
-    assert.ok((await file(page)).toString().includes('id="' + id + '"'), detail);
+    assert.ok(details.length, post.title);
+    for (const detail of details) {
+      const [page,id] = detail.split("#");
+      assert.ok(id && (page === post.url || article.includes('href="' + page + '"')), detail);
+      assert.ok((await file(page)).toString().includes('id="' + id + '"'), detail);
+    }
     if (post.episodes) assert.ok(card.includes(post.episodes + " 篇"), post.title);
   }
 });
@@ -56,12 +59,26 @@ test("PPO distinguishes the first simulation, P3 re-test and pending deployment"
   const cv = cvRows.get("pick-mastery-v1.html");
   assert.match(table, /按落稳计整板10\/10板10\/10板/);
   assert.match(table, /按旧严检计整板9\/10板2\/10板/);
-  assert.match(cv, /初始间距大于10毫米.*首测9\/10板通过严检/);
-  assert.match(cv, /P3联动模型.*原布局.*10板均落稳.*2板通过原严检/);
+  const finalRows = article.split('<table class="board-audit">')[1].split("</table>")[0];
+  const results = [...finalRows.matchAll(/<th scope="row">(\d+)<\/th>.*?<td>([^<]*)<\/td><td>([^<]*)<\/td><td>(.*?)<\/td>/g)];
+  assert.equal(results.length, 10);
+  assert.deepEqual(results.filter(m => m[4] === "全部通过").map(m => m[1]), ["5","8"]);
+  const flagged = results.filter(m => m[4] !== "全部通过");
+  const misses = flagged.flatMap(m => m[4].split("<br>"));
+  assert.ok(cv.includes(flagged.length + "板共" + misses.length + "件腕部终检超差"));
+  const card = html.split('id="ppo-project"')[1].split("</article>")[0];
+  assert.deepEqual(destinations(card), [
+    "pick-mastery-v1.html", "pick-mastery-09-dynamics.html#criteria", "pick-mastery-10-adapter.html#deployment"
+  ]);
+  assert.match(cv, /初始间距大于10mm.*V1首测9\/10板通过严检/);
+  assert.match(cv, /P3联动模型按原布局仿真复测。每板18件/);
+  assert.match(plain(article), /腕部终检179\/180件171\/180件/);
   assert.match(cv, /九通道映射与腕部补偿/);
-  const projects = group("robot-projects");
-  assert.ok(projects.includes('href="pick-mastery-10-adapter.html#replay"'));
-  for (const area of [cv, plain(projects), plain(BLOG_POSTS.find(post => post.slug === "pick-mastery-v1").summary)]) {
+  const summary = BLOG_POSTS.find(post => post.slug === "pick-mastery-v1").summary;
+  for (const area of [cv, plain(card), plain(summary)]) {
+    assert.match(area, /P3.*仿真复测.*10\/10板[^。]*落稳/);
+    assert.match(area, /2\/10板[^。]*通过/);
+    assert.match(area, /位姿.*双相机/);
     assert.match(area, /v1\.1\.0算法适配层已完成，真机尚未部署/);
   }
 });
@@ -74,7 +91,8 @@ test("real bottle handovers and simulated π0.5 lifts use different records", as
   const table = reasons.find(([name]) => name === "放到桌面")[1];
   const cv = cvRows.get("soda-real.html");
   assert.ok(cv.includes(total + "条调试记录"));
-  assert.ok(cv.includes("开盖后失败的" + failures + "次中，" + table + "次停在放回桌面"));
+  const opened = runs.filter(([step]) => step === "succeeded").reduce((s,[,,count]) => s + Number(count), 0);
+  assert.ok(cv.includes(opened + "次通过开盖检查。后续失败" + failures + "次，" + table + "次卡在放回桌面"));
   const scenes = (await csv("pickup_joint42")).filter(([split]) => split === "validation");
   const sim = cvRows.get("soda-pi05.html");
   for (const column of [2,3]) {

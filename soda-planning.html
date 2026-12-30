@@ -45,18 +45,18 @@
   </aside>
   <article class="entry-body">
 <h1>我把 24.51 秒的规划记录拆成了五段</h1>
-<p class="intro">真机录像里，左手把瓶子举起来以后，两边停了一阵。我回去翻日志，看到一项叫“开瓶可达性预检与绕盖规划”，用了 24.51 秒。把事件拆开以后，最久的那段恰好是机械臂在动。</p>
+<p class="intro">在现场看两只手停下来，我总觉得是规划器算得慢。11 月 27 日的一趟调试里，“开瓶可达性预检与绕盖规划”记了 24.51 秒。我把它拆成五段，最久的 8.90 秒里，机械臂一直在动。</p>
 <figure class="watch" id="watch">
 <a class="frame" href="soda-real.html?t=28&amp;from=5#film" aria-label="回看实拍 00:28，两臂保持姿态。光看录像，分不出相机、计算和等候各用多久。"><img src="assets/soda/28.jpg" width="1280" height="720" alt="两臂保持姿态。光看录像，分不出相机、计算和等候各用多久。"><span class="badge">▶　00:28</span></a>
 <figcaption><span>录像里只能看出手臂停了多久。下面用另一次调试的日志拆解程序耗时，时间与画面不对应。</span><a href="soda-real.html?t=28&amp;from=5#film">从 00:28 回看实拍 →</a></figcaption>
 </figure>
 <h2>我按开始和结束事件重新计时</h2>
-<p>11 月 16 日起，取图、检测和几何计算开始分别计时。我拿 11 月 27 日 16:52 的运行 226c22 做了一次拆解。用这一步开始的时间作零点，每找到一个新阶段，就用它的时间戳减掉上一个。</p>
+<p>从 11 月 16 日起，我把取图、检测和几何计算分开计时。这里用的是 27 日 16:52 的运行 226c22，和首页实拍分开看。我拿预检开始的时刻作零点，每进一个新阶段，就用它的时间戳减掉上一个。</p>
 <p>比如第二段结束在第 7.6512 秒，第三段结束在第 16.5509 秒。两者相减，调整动作占了 8.8997 秒。</p>
 <figure class="proof" id="timing"><div class="plot-title">预检与规划，共 24.51 秒</div><ol class="timing"><li><span>检查能否走完</span><span class="track"><span style="width:64.19%"></span></span><b>5.71 秒</b></li><li><span>规划调整动作</span><span class="track"><span style="width:21.79%"></span></span><b>1.94 秒</b></li><li class="change"><span>执行姿态调整</span><span class="track"><span style="width:100.00%"></span></span><b>8.90 秒</b></li><li><span>调整后再检查</span><span class="track"><span style="width:25.02%"></span></span><b>2.23 秒</b></li><li><span>预览绕盖路径</span><span class="track"><span style="width:64.42%"></span></span><b>5.73 秒</b></li></ol><figcaption>第一段包含进入检查前的极短间隔。每段按事件边界计时，含等待和通信，未单独测 GPU 耗时。<a download href="assets/soda/timing.csv">下载分段时间表</a></figcaption></figure>
 <p>日志外层把这五段一起叫“规划”。里面既有规划器求路径的时间，也有执行调整、复查和预览的时间。直接把 24.51 秒填进求解器耗时，会把真机运动也算进去。</p>
 <h2>开盖前，我把退出动作也试算一遍</h2>
-<p>上一篇那次失败，工具一路都能靠近瓶盖，最后要退出才发现关节余量不够。我把这次检查提前，先拿两只手当时握住瓶子和工具的相对关系，把接近、撬动和退出用到的姿态都算一遍。</p>
+<p>上篇那条路径，靠近和撬盖都能算通，到了退出才发现关节余量不够。我把这道检查提前，根据两只手当前握着瓶子和工具的相对位置，把接近、撬动和退出用到的姿态都试算一遍。</p>
 <p>11 月 24 日的改动加了这道检查。姿态不合适，就先规划一次调整，执行完再检查一次。27 日这次运行正好走了这个分支，时间线上才有了中间三段。</p>
 <h2>三份计时记录，起止点各不相同</h2>
 <p>11 月 16 日记下的约 33 秒缩到约 15 秒，覆盖了观察、规划和抓瓶。当时把经过几个中间点的动作接成了连续轨迹。</p>
@@ -65,7 +65,7 @@
 <p>再顺着 27 日的记录往后走。第 44.71 秒，预检和绕盖规划结束。第 86.57 秒，开盖检查通过。又过了 17.51 秒，左臂去桌面放瓶时停了。<a href="soda-handover.html#table-stop">接着看这次放瓶 →</a></p>
 <details class="reference"><summary>我用到的调试记录</summary><p>11 月 16 日、18 日的性能改动记录和 24 日的可达性预检改动。分段数据取自 11 月 27 日 16:52 的记录 226c22，按同一单调时钟计算。约 1 秒是当时的开发记录，不能视为后续每次运行的保证。</p></details>
 <div class="endlinks">
-      <a href="soda-retreat.html" rel="prev"><small>← 上一篇</small><b>开瓶器向上退了 14 毫米，规划停了</b></a>
+      <a href="soda-retreat.html" rel="prev"><small>← 上一篇</small><b>开瓶器的上退路径，试算到 14 毫米就卡住了</b></a>
       <a href="soda-handover.html" rel="next"><small>下一篇 →</small><b>开完瓶，我又查了 27 次收尾失败</b></a>
     </div>
 <div class="back"><a href="soda-real.html#series">返回系列目录</a><a href="#top">回到篇首 ↑</a></div>

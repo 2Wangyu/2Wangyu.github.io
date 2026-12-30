@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>我让双臂机器人开一瓶汽水 · 余旺</title>
-  <meta name="description" content="我从抓瓶和双臂定位开始，沿着 214 次调试记录，追到瓶盖脱落之后的 27 次失败。附 67 秒实拍和六篇研发手记。">
+  <meta name="description" content="我从抓瓶和双臂定位开始，沿着 214 次调试记录，追到通过开盖检查后又失败的 27 条记录。附 67 秒实拍和六篇研发手记。">
   <link rel="canonical" href="https://2wangyu.github.io/soda-real.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="我让双臂机器人开一瓶汽水">
-  <meta property="og:description" content="我从抓瓶和双臂定位开始，沿着 214 次调试记录，追到瓶盖脱落之后的 27 次失败。附 67 秒实拍和六篇研发手记。">
+  <meta property="og:description" content="我从抓瓶和双臂定位开始，沿着 214 次调试记录，追到通过开盖检查后又失败的 27 条记录。附 67 秒实拍和六篇研发手记。">
   <meta property="og:url" content="https://2wangyu.github.io/soda-real.html">
   <meta property="og:image" content="https://2wangyu.github.io/assets/soda/39.jpg">
   <meta property="og:image:alt" content="双臂机器人协作开汽水实拍">
@@ -33,7 +33,7 @@
     <h1>我让双臂机器人<span>开一瓶汽水</span></h1>
     <a class="toc-jump" href="#series">六篇研发手记 ↓</a>
   </div>
-  <p class="lead-in">我先把两只手分了工。左手从桌上抓瓶，右手拿开瓶器，两边在瓶口碰头。实拍到第 53 秒，红盖掉了。再往下看，左手把瓶子向前递，五根手指还握着瓶身。后来我翻完 214 条运行记录，发现<a href="soda-handover.html#results">开盖以后还有 27 次没收好尾</a>。</p>
+  <p class="lead-in">我先把两只手分了工。左手从桌上抓瓶，右手拿开瓶器，两边在瓶口碰头。实拍到第 53 秒，红盖掉了。再往下看，左手把瓶子向前递，五根手指还握着瓶身。后来我翻完 214 条运行记录，发现<a href="soda-handover.html#results">有 27 次过了开盖检查，后面又失败了</a>。</p>
   <figure id="film" aria-label="真机演示">
     <div class="player">
       <div class="film-screen">
@@ -88,7 +88,7 @@
     <a class="episode" href="soda-retreat.html" data-topic="退工具">
       <span class="number">04</span>
       <span class="entry"><span class="period">11.13 · 11.23　/　退工具</span>
-        <b>开瓶器向上退了 14 毫米，规划停了</b><span class="blurb">瓶口上方有空间，右臂关节却快到限位。我把退出方向改到了手柄这一侧。</span></span>
+        <b>开瓶器的上退路径，试算到 14 毫米就卡住了</b><span class="blurb">瓶口上方有空间，右臂关节却快到限位。我把退出方向改到了手柄这一侧。</span></span>
       <span class="arrow" aria-hidden="true">↗</span>
     </a>
     <a class="episode" href="soda-planning.html" data-topic="规划耗时">
@@ -106,7 +106,7 @@
   </div>
   <figure class="lab-figure run-clock" id="run-clock">
     <figcaption><span class="lab-tag">11 月 19 日 17:12　·　运行 4768de</span><strong>把一次交接跑完，开盖之后还用了 36 秒</strong></figcaption>
-    <p>上面的录像只拍了 67 秒。想知道递出去以后手什么时候松，我又挑了一次有完整记录的运行。下面按那次程序启动后的时间排，和视频进度条分开读。</p>
+    <p>录像里，左手把瓶子递出去，手指还扣在瓶身上。我想看清松手那一步，又找出 11 月 19 日傍晚的另一趟记录。下面从程序启动开始计时，不能拿这些秒数去拖上面的视频。</p>
     <ol class="run-steps">
       <li><time>12.51 秒</time><strong>左手确认持瓶</strong><span>程序先确认右手已有工具。相机定位瓶子，左手靠近、闭合，程序确认已持瓶。</span></li>
       <li><time>19.78 秒</time><strong>双臂重新定位</strong><span>用这时的画面找瓶盖和工具，按两者的相对位置规划。</span></li>
@@ -116,8 +116,8 @@
     </ol>
     <div class="run-files"><a class="data-link" href="assets/soda/nov19-events.csv" download>14 个完成事件（CSV）↓</a><a class="data-link" href="soda-handover.html#handover">对照中午那次没松手的记录 →</a></div>
   </figure>
-  <p class="scope">11 月 19 日这次，开盖之后又过了 36.11 秒，程序才把松手、撤回都记成完成。它和上面的实拍各用一条时间线。</p>
-  <aside class="related"><div><small>延伸阅读 · 仿真实验</small><h2><a href="soda-pi05.html">用 500 条示范训练 π0.5 抓瓶 →</a></h2><p>仿真里有一整套脚本演示。我截出最前面的抓瓶动作，试了试只靠图像、关节状态和任务指令能学到哪一步。</p></div><a href="soda-pi05.html" tabindex="-1" aria-hidden="true"><img width="160" height="100" src="assets/soda/pry.png" alt="" loading="lazy"></a></aside>
+  <p class="scope">这一趟从开盖检查通过到撤回完成，相隔约 36.12 秒。我用原始时间戳算间隔，上面的时刻分别四舍五入。整次运行在 89.19 秒结束。</p>
+  <aside class="related"><div><small>延伸阅读 · 仿真实验</small><h2><a href="soda-pi05.html">π0.5 仿真抓瓶，480 条训练、20 条验证 →</a></h2><p>我从 500 条仿真示范里只截出抓瓶和抬稳这一段。换成策略控制以后，20 个验证场景里有 7 个通过了五指抓持检查，却没过掌部那一关。</p></div><a href="soda-pi05.html" tabindex="-1" aria-hidden="true"><img width="160" height="100" src="assets/soda/pry.png" alt="" loading="lazy"></a></aside>
   <div class="back"><a href="blog.html">← 全部文章</a><a href="#top">回到顶部 ↑</a></div>
 </article>
 </main>

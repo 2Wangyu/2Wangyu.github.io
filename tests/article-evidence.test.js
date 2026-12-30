@@ -99,6 +99,36 @@ test("P3 thumb plot covers all integer readings and reproduces the inverse examp
   }
 });
 
+test("JAKA notes distinguish the illustrative window and the active solver branch", async () => {
+  const article = await read("jaka.html");
+  const workflow = await read("codex-claude.html");
+  assert.match(article, /3 × 3.*半径 5 像素.*11 × 11/);
+  assert.match(article, /离它最近的实测点/);
+  assert.match(article, /固定值.*预抓/);
+  for (const page of [article,workflow]) {
+    assert.match(page, /先等 2 秒.*6 秒/);
+  }
+  assert.ok(workflow.includes('href="jaka.html#grasp"'));
+});
+
+test("the pickup cut and the demo handoff are separate from the training split", async () => {
+  const demo = await read("soda-real.html");
+  const pickup = await read("soda-pi05.html");
+  assert.match(demo, /480 条训练、20 条验证/);
+  assert.doesNotMatch(demo, /用 500 条示范训练/);
+  assert.match(pickup, /500 条里.*训练.*480 条/);
+  assert.match(pickup, /15\/20.*8\/20/);
+  assert.match(demo, /另一趟记录/);
+  assert.match(await read("soda-retreat.html"), /试算.*14 毫米/);
+});
+
+test("both tool groups put the bowl inside and both live placement runs registered contact", async () => {
+  assert.match(await read("libero-tools.html"), /B 和 C 都把碗放进去了，也都没能关上抽屉/);
+  const placement = await read("libero-place.html");
+  assert.match(placement, /105 步.*120 步.*左指碰过篮子，右指碰过柜体/);
+  assert.match(placement, /过程审查都还是待定/);
+});
+
 test("JAKA example takes median inside the mask and rejects missing depth", async () => {
   for (const [mode,count,expected] of [["center",8,611],["patch",12,624.5],["none",0,null]]) {
     const out = await runExample("jaka-depth.js", 'depthExample("' + mode + '")');

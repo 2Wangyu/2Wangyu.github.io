@@ -5,13 +5,13 @@ export const BLOG_POSTS = [
     category: "机器人", theme: "Pick Mastery · 10 篇连载", seriesName: "PPO Sim-to-Real",
     episodes: 10, action: "看全部 10 篇连载",
     cover: "assets/pick-v1/overview.jpg",
-    summary: "从抓起大 M 到拼完 18 件，我在仿真里接入双相机定位和 PPO 纠偏。第 10 篇写角度取整和控制时序。v1.1.0 算法适配层已完成，真机尚未部署。",
+    summary: "从单件悬停到整板拼装。P3 沿用 V1 的十个布局仿真复测，10/10 板全部落稳，同批 2/10 板通过位姿和双相机严检。v1.1.0 算法适配层已完成，真机尚未部署。",
     url: "pick-mastery-v1.html",
     tags: ["PPO", "Sim-to-Real", "MuJoCo", "灵巧手"],
     content: [{ heading: "Pick Mastery V1 · CR5 与 P3 右手 · Sim2Real", paragraphs: [
       "M32 拼字板，蓝黄混色，身心智能。Gemini 2 和 D405 双相机、视觉定位、抓姿预检、中转换抓与路径规划。",
       "强化学习、直接补偿、两次纠偏、张指时长、PPO 训练、十板首次验收与逐件回放。",
-      "真机适配、九通道映射、P3 联动模型、分段松手与小 R 顺序。腕部补偿、角度截断、指腹间距，2 ms 仿真步长、24 ms 状态存档与 30 ms 轨迹服务。"
+      "P3 联动模型，原布局仿真复测。真机适配层的角度取整与控制时序。落稳与原严检，九通道映射、分段松手、给两个小 R 留位和腕部补偿。角度截断、指腹间距、2 ms 仿真步长、24 ms 状态存档和另一套 CR5 轨迹服务的 30 ms 周期。真机尚未部署。"
     ] }],
   },
 
@@ -35,7 +35,7 @@ export const BLOG_POSTS = [
     category: "具身智能", theme: "LIBERO · 6 篇实验手记", episodes: 6,
     action: "读 6 篇手记与 40 段回放",
     cover: "assets/libero/steps/bowl-411-scene.png",
-    summary: "我把任务、工具指令和官方得分放在一起。Sol 首次通过 106 项，另外 24 项逐题补跑。单测放置时，两次都靠 GPT 补动作。改完程序，我用同样的快照又试了一遍。",
+    summary: "Sol 首轮通过 106/130 项，剩下 24 项逐题补跑。另一次 40 题留出评测有 32 题官方通过，其中 21 题也过了过程审查。最后我把抓稳后的放置单独拿出来测。",
     url: "libero.html",
     searchTerms: [
       "LIBERO-90 LIBERO-10 LIBERO-Spatial LIBERO-Object LIBERO-Goal 重合任务 首次 最终 官方判定 过程审查 place 复测",
@@ -57,12 +57,12 @@ export const BLOG_POSTS = [
     category: "机器人", theme: "双臂真机 · 6 篇研发手记", episodes: 6,
     action: "看实拍与 6 篇手记",
     cover: "assets/soda/39.jpg",
-    summary: "第 53 秒，瓶盖掉了。沿着 214 次调试记录，我从左手抓瓶、右手撬盖查到了收尾。开盖之后的 27 次失败里，有 14 次停在放桌面。",
+    summary: "实拍第 53 秒，瓶盖掉了，镜头最后拍到左手递出瓶子。我又从 214 条调试记录里找到了完整的交接，也查到 27 次开盖检查通过后又失败的记录。",
     url: "soda-real.html",
     tags: ["双臂", "灵巧手", "开汽水", "真机"],
     content: [{ heading: "真机开瓶", paragraphs: [
       "Soda 双臂长程任务，瓶口坐标、抓瓶、点云配准、相机定位、瓶盖深度相差 15 厘米、挂钩、支点、力矩保护。",
-      "退工具、关节限位、路径规划耗时 24.51 秒、视觉验盖、交接、递瓶、放瓶、接瓶、P7、开瓶器。"
+      "退工具、关节限位、路径预检与调整共 24.51 秒、视觉验盖、交接、递瓶、放瓶、接瓶、P7、开瓶器。"
     ] }],
   },
   {
@@ -70,7 +70,7 @@ export const BLOG_POSTS = [
     title: "π0.5 抓瓶实验，从 500 条双臂示范开始",
     category: "具身智能", theme: "π0.5 · 抓瓶实验", action: "查看 20 个验证场景",
     cover: "assets/soda/lift_bottle.png",
-    summary: "把整套开瓶示范剪到抬瓶为止。20 个验证场景里，15 个通过五指抓持检查，8 个也通过掌部条件。我从 0028 的两栏结果往回查。",
+    summary: "我从 500 条仿真示范里截出抓瓶段，480 条用来训练。同一批 20 个验证场景里，15 个通过五指抓持和抬稳检查，其中 8 个也过了掌部这一关。",
     url: "soda-pi05.html",
     searchTerms: ["episode_0015 episode_0028 episode_0045 episode_0070 episode_0087 episode_0107 episode_0140 episode_0178 episode_0230 episode_0243 episode_0266 episode_0298 episode_0308 episode_0314 episode_0384 episode_0395 episode_0430 episode_0441 episode_0465 episode_0490"],
     tags: ["π0.5", "VLA", "Isaac Sim", "灵巧手"],
@@ -84,7 +84,7 @@ export const BLOG_POSTS = [
     title: "我在河北师大搭的第一套机械臂抓取系统",
     category: "机器人", theme: "河北师范大学 · 现场实拍", action: "看现场与 5 节开发笔记",
     cover: "assets/jaka/lab.jpg",
-    summary: "从相机里的苹果轮廓，算到 JAKA A5 和自研 P 手各自要去的位置。我在合手和抬起之间留了 6 秒，把抓偏和抬起时滑脱分开看。",
+    summary: "从一块苹果轮廓，算到 JAKA A5 和自研 P 手各自的目标。我沿着最后一条合手指令往回看，才分清求解器算出的预抓手型和调试版实际发出的固定手型。",
     url: "jaka.html",
     tags: ["JAKA", "灵巧手", "机器人", "手眼标定"],
     content: [{ heading: "河北师范大学教学项目", paragraphs: [
@@ -96,7 +96,7 @@ export const BLOG_POSTS = [
     title: "Codex / Claude 使用笔记（1），从读代码到找回旧会话",
     category: "AI 编程", theme: "开发手记 · 工作流", action: "阅读站内手记",
     cover: "assets/images/code-study.svg",
-    summary: "查合手等待的 6 秒，我只读了配置和调用处。切换后 Serena 消失、旧会话打不开，我又把工具注册和历史服务定义分开查了一次。",
+    summary: "查合手等待的 6 秒，顺着调用处又找到了前面的 2 秒。切换后 Serena 消失、旧会话打不开，我也把工具注册和历史服务定义分开查了一次。",
     url: "codex-claude.html", sourceUrl: "https://juejin.cn/post/7687865854437474354",
     tags: ["Codex", "Claude", "AI 编程", "效率"],
     content: [{ heading: "AI 编程也要讲开源节流", paragraphs: [

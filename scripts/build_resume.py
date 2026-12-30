@@ -170,7 +170,7 @@ def draw(doc, cv, photo, fingerprint, output):
             y = paragraph(sentence, details, y, 16.5)
         y = max(y, start+33)  # reserve space for both title and context
         link(anchor.get("href"), LEFT, start-12, RIGHT, y-12)
-        y += 9
+        y += 6.5
 
     y = section(research, y+3)
     for entry in research.iter("article"):

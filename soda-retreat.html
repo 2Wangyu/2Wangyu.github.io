@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>双臂开汽水 04 · 开瓶器向上退了 14 毫米，规划停了 · 余旺</title>
+<title>双臂开汽水 04 · 开瓶器的上退路径，试算到 14 毫米就卡住了 · 余旺</title>
   <meta name="description" content="瓶口上方有空间，右臂关节却快到限位。我把退出方向改到了手柄这一侧。">
   <link rel="canonical" href="https://2wangyu.github.io/soda-retreat.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="双臂开汽水 04 · 开瓶器向上退了 14 毫米，规划停了">
+  <meta property="og:title" content="双臂开汽水 04 · 开瓶器的上退路径，试算到 14 毫米就卡住了">
   <meta property="og:description" content="瓶口上方有空间，右臂关节却快到限位。我把退出方向改到了手柄这一侧。">
   <meta property="og:url" content="https://2wangyu.github.io/soda-retreat.html">
   <meta property="og:image" content="https://2wangyu.github.io/assets/soda/55.jpg">
@@ -44,15 +44,15 @@
     <a class="index-back" href="soda-real.html#series">全部手记 ↗</a>
   </aside>
   <article class="entry-body">
-<h1>开瓶器向上退了 14 毫米，规划停了</h1>
+<h1>开瓶器的上退路径，试算到 14 毫米就卡住了</h1>
 <p class="intro">盖子离开以后，我给开瓶器留的退路是竖直向上。瓶口上方一片空，结果规划器在这段路上连两厘米都没走完。</p>
 <figure class="watch" id="watch">
 <div class="pair"><a class="frame" href="soda-real.html?t=55&amp;from=4#film" aria-label="回看实拍 00:55，开瓶器停在瓶口附近"><img src="assets/soda/55.jpg" width="1280" height="720" alt="开瓶器停在瓶口附近"><span class="badge">▶　00:55</span></a><a class="frame" href="soda-real.html?t=58&amp;from=4#film" aria-label="回看实拍 00:58，开瓶器向手柄侧撤出"><img src="assets/soda/58.jpg" width="1280" height="720" alt="开瓶器向手柄侧撤出"><span class="badge">▶　00:58</span></a></div>
 <figcaption><span>左图看工具和瓶口的位置，右图看两者分开后的空间。</span><a href="soda-real.html?t=58&amp;from=4#film">从 00:58 回看实拍 →</a></figcaption>
 </figure>
 <h2>我先查了最后一个有解的位置</h2>
-<p>在 11 月 13 日前的方案里，右臂带着开瓶器沿竖直方向升高。翻到规划记录 187cf5b0，工具往上挪了约 14 毫米，右臂第 4 个关节已经逼近 −145° 的限位。下一步末端位置给定以后，求解器找不到满足条件的一组关节角。</p>
-<p>我还单独查了失败文件。<code>motor_commands_sent</code> 记录为 <code>false</code>。这 14 毫米是规划时试算出来的，这次没有把失败的路径发到真机上。</p>
+<p>我原来给右臂排的最后一个动作，是把开瓶器竖直提起来。翻到 11 月 13 日改方案前的一份规划记录，求解器把工具往上试算了约 14 毫米，右臂第 4 个关节就逼近了 −145° 的限位。再往上一步，它找不到符合要求的关节角。</p>
+<p>我特地查了这次失败有没有触发真机动作。记录 187cf5b0 里，<code>motor_commands_sent</code> 是 <code>false</code>。路径还在电脑上算，电机没收到这趟指令。</p>
 <h2>沿着盖面退，给第 4 个关节留出余量</h2>
 <p>开瓶器要离开瓶口，钩子和盖沿分开就够了。沿瓶盖平面往手柄这一侧退，钩子相对瓶口的高度可以保持不变。我换了这个方向，再拿当时的起始姿态做离线检查。</p>
 <div class="direction" id="paths">

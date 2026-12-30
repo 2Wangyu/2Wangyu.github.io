@@ -51,7 +51,7 @@
 <p>libero_goal-5，推盘到炉前。最后换边补推时指尖滑出，盘子没到目标区，途中还碰到了柜子和旁边的碗。</p>
 <p>libero_10-3，黑碗进底屉再关屉。碗已放进底屉，前板看着也接近齐平，官方仍判失败。记录没指出具体是哪项条件没满足。</p>
 <p>libero_10-9，杯子进微波炉再关门。杯子到了炉口内侧，门也接近关上，组合判定没过。和上一题一样，仅凭画面没法确定差在哪里。</p></details><p>我先让现成的 TurboVLA 按之前总结的动作复测。5 项都触发了官方成功。另加 3 局专门检查松手和撤离，总共 8 局没有一局过过程审查。能把东西送到目标附近，离干净利落地把手撤回来还有一段距离。</p>
-<p>我把接近、下探、夹取和抬起封装成 <code>pick</code>，把下放、松手和撤离封装成 <code>place</code>。第一轮 B 组只能发短动作，过了 5/5，C 组多了抓放接口，过了 4/5。回去看执行记录，两边底下都在用 TurboVLA。这轮没有测到 GPT 拿到新工具以后会怎么选，我就把它单独存了一份。</p>
+<p>我把接近、下探、夹取和抬起封装成抓取，把下放、松手和撤离封装成放置。第一轮对照，B 组只用短动作，官方通过 5/5，C 组能用抓放接口，官方通过 4/5。十局都没过过程审查。翻开执行记录，两组背后跑的都是 TurboVLA。我把这轮单独存起来，重新做了 GPT 自己选工具的对照。</p>
 <h2 id="pair">换成同一个 GPT，再给一次选择</h2>
 <p>重跑时，两边都交给 GPT-6.1 Sol，关掉 TurboVLA。每对任务共用同一初态、同一步数上限，各给 120 秒。B 用位置移动、维持夹爪状态这类短动作，C 在同样的工具里多了 pick 和 place。</p><div class="rn-table"><table><caption>GPT 自选工具 · 各组消耗的控制步数</caption><thead><tr><th scope="col">任务</th><th scope="col">B 组</th><th scope="col">C 组</th><th scope="col">C 组的动作结果</th></tr></thead><tbody>
 <tr><th scope="row">汤罐入篮</th><td>277</td><td>278</td><td>3 次 pick，指尖碰到番茄酱罐。</td></tr>
@@ -60,7 +60,8 @@
 <tr><th scope="row">碗入底屉并关屉</th><td>520</td><td>520</td><td>1 次 pick。碗已入屉，关屉条件未满足。</td></tr>
 <tr><th scope="row">杯入炉并关门</th><td>429</td><td>520</td><td>4 次 pick，杯子没放进炉内。</td></tr>
 </tbody></table></div>
-<p>结果两组都是 0/5，C 一共选了 8 次 pick、0 次 place。B 的汤罐回合接触记录为空，过程记作未证实，其余 9 个回合均未通过审查。推盘子本来就不需要放手，另有几局连目标都没拿稳。最值得往下追的是唯一把碗搬到了底屉上方的那一局。</p>
+<p>两组的官方结果都是 0/5。C 一共选了 8 次 pick、0 次 place。B 的汤罐回合缺少接触记录，过程记作未证实，其余 9 局均未通过审查。</p>
+<p>推盘子用不上放置，另外几局还没把东西拿稳。我重点看了底屉黑碗这道题。B 和 C 都把碗放进去了，也都没能关上抽屉。C 已经有了放置机会，我把它的 18 次调用摊开看。</p>
 <details id="paired-runs"><summary>逐题看两组停在哪一步 · 10 个回合</summary>
 <p>我把程序最后看到的物体位置和接触记录写在同一格。碰到物体和任务失败同时出现，单看这两列还不能确定因果。步数是仿真控制步，秒数是这一局实际花的时间。</p>
 <div class="rn-table runs"><table><caption>字母汤罐入篮 · <a href="libero-video.html#libero_object-0">libero_object-0</a></caption><thead><tr><th scope="col">B · 短动作</th><th scope="col">C · 选了 3 次 pick</th></tr></thead><tbody><tr>
@@ -114,7 +115,7 @@
 <p><strong>507 步</strong>　<a href="libero-video.html#libero_10-3">5090 正式录像</a>。抽屉前板看起来几乎齐平，官方仍判失败。单看这份记录，没法确定哪一项没过。</p>
 <p><strong>520 步</strong>　上面这次 GPT 工具对照。终局文件保留了两项判定，能确认碗已入屉，抽屉没关好。</p></details>
 <h2 id="split">我把下一轮的起点挪到了抓稳之后</h2>
-<p>五道题给了 C 五次开局，却很少给它一个已经抓稳、可以放下的局面。再从头跑，我又要花大半时间看它怎么抓。我把汤罐和碗分别停在手里，存下两份快照，下一轮专门测最后这段。</p>
+<p>我存下两份快照，一份已经夹稳汤罐，另一份夹住了要放进上屉的黑碗。让两组从这里开始，前面的找物体和试抓就不会占掉放置的预算。</p>
 <aside class="rn-note"><strong>本篇记录</strong><p>5090 五题复测、TurboVLA 对照、GPT 逐回合记录。黑碗回合 165ecde8f70e，18 条工具调用中有 2 次看图、3 次取点和 13 次动作请求。</p></aside><nav class="rn-pager" aria-label="系列篇目">
   <a href="libero-video.html" rel="prev"><span>← 上一篇</span>给 40 段录像再打一次分</a>
   <a href="libero-place.html" rel="next"><span>下一篇 →</span>把放置技能单独拿出来测</a>

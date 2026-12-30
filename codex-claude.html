@@ -38,7 +38,7 @@
   <figure class="rn-workflow"><figcaption>一次查找 · 教学项目里的 6 秒</figcaption>
   <div class="rn-trace"><span>查参数</span><code>grasp_close_wait_s</code></div>
   <div class="rn-trace"><span>看配置</span><div><strong>app.yaml</strong>　6.0 秒</div></div>
-  <div class="rn-trace"><span>看执行</span><div><strong>pick.py</strong>　合手 → 等待 → 读反馈</div></div>
+  <div class="rn-trace"><span>看执行</span><div><strong>pick.py</strong>　求解器分支先等 2 秒，再等 6 秒</div></div>
   <p>这次只在工程的源码和配置目录里查。79 个 Python 文件、11 个 YAML 文件，精确命中各一份。</p></figure>
 </header>
 <div class="rn-columns">
@@ -49,9 +49,11 @@
 <p>这次整理<a href="jaka.html#robot">河北师大的机械臂教学项目</a>，我想确认一个细节。我记得有一版程序合手以后会等 6 秒。录像里镜头已经转到下一个工位，拿秒表量不出来，我就去翻工程。</p>
 <p>这个项目光是源码目录就有 79 个 Python 文件，配置目录还有 11 个 YAML 文件。像这种已经知道参数名字的情况，我直接搜 <code>grasp_close_wait_s</code>，在这两个目录里各命中了一份文件。</p><div class="rn-table"><table><caption>这次核对用到的两处记录</caption><thead><tr><th scope="col">文件</th><th scope="col">我读到的内容</th><th scope="col">还缺的证据</th></tr></thead><tbody>
 <tr><th scope="row">app.yaml</th><td>合手等待写了 6.0 秒。</td><td>这条配置实际用在了哪一步。</td></tr>
-<tr><th scope="row">pick.py</th><td>合手后取这个值，等待，再取关节反馈，之后才进入抬起阶段。</td><td>录像中每一次现场抓取的具体配置。</td></tr>
+<tr><th scope="row">pick.py</th><td>这版求解器分支在合手后先等 2 秒，再走共用的 6 秒等待，接着尝试读关节反馈。</td><td>录像中各工位实际用的分支和配置。</td></tr>
 </tbody></table></div>
-<p>只翻配置，我可以写“这里设了 6 秒”。读到调用处，我才敢把等待写在合手和抬起之间。至于每个工位那天实际停了几秒，现场录像没法逐个确认。</p>
+<p>一开始我只查到 6 秒。沿着调用处往上多读了几行，才看到求解器那条分支还读了另一个参数 <code>grasp_thumb_close_wait_s</code>，这份配置给了 2 秒。我又看了一遍下发指令的位置。两段等待之间没有再发一次合手指令。</p>
+<p>两段加起来，这个分支在读反馈前安排了 8 秒等待。抬起前还可以开启人工确认。现场录像中途换了工位，我没法从视频量出每次抓取停了多久。</p>
+<p><a href="jaka.html#grasp">教学项目的联调记录 ↗</a>　从求解结果查到实际发给手的指令。</p>
 <p>这类任务我会先给 Codex 或 Claude 一个小范围，把核对依据也写清楚。</p><blockquote class="rn-key">只查合手后等待的配置和调用处。列出读取顺序、缺省值和等待后紧接着执行的动作。先给文件位置，不改代码。</blockquote><p>当我手上只有一个函数名，想跟着调用关系找到上游时，再用 Serena 查定义和引用，把需要看的几个函数找出来。精确查一个字符串，我就用普通搜索。这次 90 份文件里有 2 份命中，只能说明阅读范围缩小了。没有做同一任务的用量对照，我就不把它换算成节省的 Token 比例。</p>
 <h2 id="length">把短回答留给查位置，把上下文留给排错</h2>
 <p>我最早把“少说一点”也写进了使用笔记。查参数、看差异，我只要文件名、读到的值和下一处引用。像刚才这件事，多写几段机器人原理，对核实那 6 秒没有帮助。</p>
@@ -59,13 +61,13 @@
 <h2 id="switch">切换以后，工具和旧会话各缺了一段配置</h2>
 <p>我那时用 CC Switch 切换配置。有一次切完，工具列表里找不到 Serena 了。我把安装和配置分开查，发现切换后的文件里少了注册工具的那一段。重新装一遍，也挡不住下一次覆盖。</p>
 <p>我在当时的机器上加了一个监视脚本。检测到配置被重写，就把原有的 Serena 条目补回来。那份笔记记下来的现象是切换后等十几秒，再看工具列表，条目就回来了。</p>
-<p>还有一次，新会话能用，旧会话却提示 <code>Model provider not found</code>。这次我去对旧会话引用的服务名称。新配置里只留了当前用的服务，原来那条定义被覆盖了。</p><div class="rn-table"><table><caption>我给两种现象分别留了检查项</caption><thead><tr><th scope="col">出现的现象</th><th scope="col">我保留的内容</th><th scope="col">切换后复查</th></tr></thead><tbody>
+<p>还有一次，新会话能用，旧会话却提示找不到原来的服务。这次我去对旧会话引用的服务名称。新配置里只留了当前用的服务，原来那条定义被覆盖了。</p><div class="rn-table"><table><caption>我给两种现象分别留了检查项</caption><thead><tr><th scope="col">出现的现象</th><th scope="col">我保留的内容</th><th scope="col">切换后复查</th></tr></thead><tbody>
 <tr><th scope="row">找不到 Serena</th><td>工具的注册条目。</td><td>列表里能找到它，再用已知函数查一次定义。</td></tr>
 <tr><th scope="row">旧会话找不到服务</th><td>历史会话仍引用的服务定义。</td><td>保留当前选择，另开一条切换前的会话。</td></tr>
 </tbody></table></div>
 <p>后来我把历史定义合并回去，保留当前选择。这样，切换当前使用的服务和清掉旧配置就分开了。我把这两项记在一起，是因为看起来都发生在点击切换以后，排查时却要对两块不同的内容。</p>
 <h2 id="handoff">下一次接着做，我留这样一段交接</h2>
-<p>工程做得久，最浪费时间的往往是重新找上次看过的文件。我会把进度、改动、依据、没解决的问题和下一步一起留下。拿开头这件事，交接写到这几行就够了。</p><div class="rn-handoff"><p><strong>已经核实</strong>　合手后等待，随后读取关节反馈。配置值为 6.0 秒。</p>
+<p>工程做得久，最浪费时间的往往是重新找上次看过的文件。我会把进度、改动、依据、没解决的问题和下一步一起留下。拿开头这件事，交接写到这几行就够了。</p><div class="rn-handoff"><p><strong>已经核实</strong>　共用等待是 6 秒。这版求解器分支还会先等 2 秒，之后尝试读取关节反馈。</p>
 <p><strong>查过的位置</strong>　教学版配置和抓取流程各一处。只查记录，未改控制程序。</p>
 <p><strong>还缺的材料</strong>　要核对某一次实拍的等待时长，得找同一工位、同一回合的时间戳。</p></div><p>我最初在掘金把这件事叫“开源节流”。现在回头看，最能一直用下去的习惯，是动手之前先说清楚这一轮要查哪件事，结束时把能接着查的位置留下来。</p><p><a target="_blank" rel="noopener noreferrer" href="https://juejin.cn/post/7687865854437474354">掘金原文 · Codex / Claude 使用笔记（1）：AI 编程也要讲开源节流 ↗</a></p>
 <aside class="rn-note"><strong>本篇记录</strong><p>2026 年 9 月的个人工作流笔记和原文，整理时补了教学项目的查找实例。切换行为按当时那台电脑记录。</p></aside>
