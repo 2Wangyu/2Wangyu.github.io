@@ -9,7 +9,7 @@ const file = path => readFile(new URL("../" + path, import.meta.url));
 const html = (await file("index.html")).toString().replaceAll("\r\n", "\n");
 const group = name => html.split('class="' + name + '"')[1].split("</section>")[0];
 const destinations = text => [...text.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(([,href]) => href);
-const robots = destinations(group("robot-projects")).filter(href => !href.startsWith("#"));
+const robots = destinations(group("robot-projects")).filter(href => !href.includes("#"));
 const research = destinations(group("research-projects"));
 const site = "https://2wangyu.github.io/";
 
@@ -23,15 +23,74 @@ test("all article headers return to the same work, CV and contact sections", asy
   }
 });
 
-test("each of the five robotics projects has a real article and a matching link from the CV", async () => {
-  const expected = ["soda-real", "libero", "hand-sim2real", "soda-pi05", "jaka"];
-  assert.deepEqual(robots, expected.map(slug => BLOG_POSTS.find(p => p.slug === slug).url));
+test("six robotics articles are reachable from work and from the matching résumé rows", async () => {
+  const posts = BLOG_POSTS.filter(p => ["机器人","具身智能"].includes(p.category));
+  assert.equal(robots.length, 6);
+  assert.deepEqual([...robots].sort(), posts.map(post => post.url).sort());
   assert.deepEqual(destinations(group("case-notes")), robots);
-  for (const url of robots) {
-    const article = (await file(url)).toString();
+  const cards = [...group("robot-projects").matchAll(/<article class="project-row"[\s\S]*?<\/article>/g)];
+  assert.equal(cards.length, robots.length);
+  for (const [i,[card]] of cards.entries()) {
+    const post = posts.find(p => p.url === robots[i]);
+    const article = (await file(post.url)).toString();
     assert.match(article, /<h1\b/);
-    assert.ok(article.includes('href="index.html#work"'), url);
+    assert.ok(article.includes('href="index.html#work"'), post.url);
+    const [story,detail] = destinations(card);
+    assert.equal(story, post.url);
+    const [page,id] = detail.split("#");
+    assert.ok(id && (page === post.url || article.includes('href="' + page + '"')), detail);
+    assert.ok((await file(page)).toString().includes('id="' + id + '"'), detail);
+    if (post.episodes) assert.ok(card.includes(post.episodes + " 篇"), post.title);
   }
+});
+
+const plain = content => content.replace(/<[^>]*>/g, "").replace(/\s+/g, "");
+const cvRows = new Map([...group("case-notes").matchAll(/<a href="([^"]+)">([\s\S]*?)<\/a>/g)]
+  .map(([,url,body]) => [url,plain(body)]));
+const csv = async name => (await file("assets/soda/" + name + ".csv")).toString()
+  .trim().split(/\r?\n/).slice(1).map(line => line.split(","));
+
+test("PPO distinguishes the first simulation, P3 re-test and pending deployment", async () => {
+  const article = (await file("pick-mastery-09-dynamics.html")).toString();
+  const table = plain(article.match(/<table class="standards">([\s\S]*?)<\/table>/)[1]);
+  const cv = cvRows.get("pick-mastery-v1.html");
+  assert.match(table, /按落稳计整板10\/10板10\/10板/);
+  assert.match(table, /按旧严检计整板9\/10板2\/10板/);
+  assert.match(cv, /初始间距大于10毫米.*首测9\/10板通过严检/);
+  assert.match(cv, /P3联动模型.*原布局.*10板均落稳.*2板通过原严检/);
+  assert.match(cv, /真机适配完成，待部署/);
+  assert.match(plain(group("robot-projects")), /真机适配已完成，尚未部署/);
+});
+
+test("real bottle handovers and simulated π0.5 lifts use different records", async () => {
+  const runs = await csv("stage-counts");
+  const reasons = await csv("p7-breakdown");
+  const total = runs.reduce((s,[,,count]) => s + Number(count),0);
+  const failures = runs.find(([step,run]) => step === "succeeded" && run === "failed")[2];
+  const table = reasons.find(([name]) => name === "放到桌面")[1];
+  const cv = cvRows.get("soda-real.html");
+  assert.ok(cv.includes(total + "条调试记录"));
+  assert.ok(cv.includes("开盖后失败的" + failures + "次中，" + table + "次停在放回桌面"));
+  const scenes = (await csv("pickup_joint42")).filter(([split]) => split === "validation");
+  const sim = cvRows.get("soda-pi05.html");
+  for (const column of [2,3]) {
+    const count = scenes.filter(row => row[column] === "1").length;
+    assert.ok(sim.includes(count + "/" + scenes.length));
+  }
+  assert.match(sim, /480条.*微调.*单种子/);
+  assert.ok(html.includes('src="assets/soda/lift_bottle.png"'));
+});
+
+test("the Sol first pass stays separate from the 40 reviewed episodes", async () => {
+  const sol = plain((await file("libero-sol.html")).toString());
+  const gallery = (await file("libero-video.html")).toString();
+  const verdicts = [...gallery.matchAll(/data-verdict="([^"]+)"/g)].map(m=>m[1]);
+  const official = verdicts.filter(v=>v!=="官方未通过").length;
+  const both = verdicts.filter(v=>v==="两项均通过").length;
+  const cv = cvRows.get("libero.html");
+  assert.ok(cv.includes(sol.match(/(\d+\/\d+)官方成功/)[1]));
+  assert.ok(cv.includes(verdicts.length + "项，" + official + "项通过官方判定"));
+  assert.ok(cv.includes(both + "项也通过过程审查"));
 });
 
 test("both academic cards have distinct anchors and their own return links", () => {
@@ -53,6 +112,9 @@ test("the home demonstration is opt-in, has a keyboard control and points to the
   assert.ok(demo.includes('href="soda-real.html#series"'));
   const series = (await file("soda-real.html")).toString();
   assert.equal(series.match(/class="episode"/g).length, 6);
+  const cue = demo.match(/<button class="demo-cue"[^>]*data-start="(\d+)"[^>]*hidden/)[1];
+  assert.equal(cue, "52");
+  assert.ok(series.includes('data-at="' + cue + '"'));
   for (const field of ["poster","src"]) {
     const url = video.match(new RegExp(field + '="([^"]+)"'))[1];
     assert.ok(series.includes(url));
@@ -79,7 +141,7 @@ test("on rotation a selected heading stays at the top without pulling a reader b
   assert.equal(pinnedAnchor(390, 61, false), false);
 });
 
-test("the public A4 download is one page with the current HTML content, portrait and all seven project links", async () => {
+test("the public A4 download is one page with the current HTML content, portrait and all eight project links", async () => {
   const href = html.match(/<a class="download" href="([^"]+)"/)[1];
   const cv = (await file(href)).toString("latin1");
   assert.ok(cv.startsWith("%PDF-"));
@@ -90,5 +152,5 @@ test("the public A4 download is one page with the current HTML content, portrait
   assert.ok(cv.includes("/Subject (CV " + digest + ")"), "Run python scripts/build_resume.py after editing the CV");
   const uris = [...cv.matchAll(/\/URI \(([^)]+)\)/g)].map(m => m[1]);
   assert.deepEqual(uris, destinations(raw).filter(href => /^(tel:|mailto:)/.test(href))
-    .concat([...research, ...robots, "index.html#work"].map(url => new URL(url, site).href)));
+    .concat([...robots, ...research, "index.html#work"].map(url => new URL(url, site).href)));
 });

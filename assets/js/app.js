@@ -140,9 +140,10 @@ function trackReading() {
 function initFilm() {
   const video = document.querySelector("#demo-film");
   const play = document.querySelector(".demo-play");
+  const cue = document.querySelector(".demo-cue");
   const message = document.querySelector(".demo-message");
   function fallback() {
-    play.hidden = true;
+    play.hidden = cue.hidden = true;
     video.controls = true;
     message.hidden = false;
   }
@@ -150,8 +151,8 @@ function initFilm() {
   if (video.error) return fallback();
   // With scripting disabled the native player is still usable.
   video.controls = false;
-  play.hidden = false;
-  play.addEventListener("click", async () => {
+  play.hidden = cue.hidden = false;
+  async function start(offset) {
     play.hidden = true;
     video.controls = true;
     video.focus({ preventScroll: true });
@@ -161,11 +162,16 @@ function initFilm() {
       video.scrollIntoView({ block: "nearest", behavior: "instant" });
     }
     try {
+      // Before metadata arrives, currentTime sets the initial playback position.
+      // Keeping play() in this click handler preserves the user gesture on iOS.
+      if (offset !== undefined) video.currentTime = offset;
       await video.play();
     } catch (error) {
       if (error.name !== "AbortError") fallback();
     }
-  });
+  }
+  play.addEventListener("click", () => start());
+  cue.addEventListener("click", () => start(Number(cue.dataset.start)));
   video.addEventListener("error", fallback);
   video.addEventListener("playing", () => { message.hidden = true; });
   window.addEventListener("pagehide", () => video.pause());

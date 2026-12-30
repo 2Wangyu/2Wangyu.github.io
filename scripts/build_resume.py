@@ -7,7 +7,7 @@ CV_REGULAR and CV_BOLD. The website itself has no build or runtime dependency.
 from hashlib import sha256
 from os import environ
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 import re
 
 from lxml import html
@@ -59,7 +59,7 @@ def wrap(text, width):
 
 
 def draw(doc, cv, photo, fingerprint, output):
-    c = Canvas(str(output), pagesize=A4, invariant=True, pageCompression=1)
+    c = Canvas(str(output), pagesize=A4, invariant=True, pageCompression=1, initialFontName=BODY)
     intro = cv.find("header")
     name = content(intro.find(".//h3"))
     c.setAuthor(name)
@@ -87,7 +87,7 @@ def draw(doc, cv, photo, fingerprint, output):
     def section(node, y):
         x = text(LEFT, y, content(node.find("h3")), BOLD, 13, GREEN)
         line(y-4, x+14)
-        return y + 25
+        return y + 23
 
     def heading(node, y):
         title, period = node.find(".//h4"), content(node.find_class("period")[0])
@@ -99,15 +99,30 @@ def draw(doc, cv, photo, fingerprint, output):
         if node.get("id"):
             text(end+5, y, "↗", BODY, 9.5, GREEN, limit=x-2)
             link("#"+node.get("id"), LEFT, y-13, end+17, y+4)
-        return y+20
+        return y+19
+
+    def paragraph(node, x, y, leading):
+        # Match the HTML emphasis, including the two different scoring rules.
+        bold = {content(b) for b in node.iter("strong")}
+        pattern = "(" + "|".join(map(re.escape, sorted(bold, key=len, reverse=True))) + ")"
+        for row in wrap(content(node), RIGHT-x):
+            runs = re.split(pattern, row) if bold else [row]
+            line_text = c.beginText(x, H-y)
+            line_text.setFillColor(HexColor(INK))
+            for run in filter(None, runs):
+                line_text.setFont(BOLD if run in bold else BODY, SIZE)
+                line_text.textOut(run)
+            if line_text.getX() > RIGHT + .1:
+                raise ValueError(f"Line too wide: {row}")
+            c.drawText(line_text)
+            y += leading
+        return y
 
     def bullets(node, y):
         for li in node.iter("li"):
             c.setFillColor(HexColor(GREEN))
             c.circle(LEFT+3, H-y+3.6, 1.5, stroke=0, fill=1)
-            for row in wrap(content(li), RIGHT-LEFT-12):
-                text(LEFT+12, y, row)
-                y += 18
+            y = paragraph(li, LEFT+12, y, 17)
         return y
 
     # Contact details are read from the two visible links, including their URI schemes.
@@ -125,31 +140,41 @@ def draw(doc, cv, photo, fingerprint, output):
         end = text(324, y, label.tail.strip(), BODY, 10.3, INK, limit=RIGHT-65)
         link(anchor.get("href"), 296, y-11, end, y+3)
 
-    education, research, cases = cv.find_class("cv-block")
-    y = section(education, 136)
+    education, cases, research = [
+        cv.get_element_by_id(key).getparent()
+        for key in ("resume-education", "resume-summary", "resume-projects")
+    ]
+    y = section(education, 131)
     y = heading(education, y)
     c.setFillColor(HexColor("#eff6f1"))
     c.roundRect(LEFT, H-y-14, RIGHT-LEFT, 27, 4, fill=1, stroke=0)
     for item, x in zip(education.iter("dt"), (LEFT+10, 197, 323, 444), strict=True):
         end = text(x, y+4, content(item), BODY, 9.2, MUTED)
         text(end+6, y+4, content(item.getnext()), BOLD, 10.5)
-    text(LEFT, y+33, content(education.find(".//p")))
-    text(LEFT, y+56, content(education.find(".//h5")), BOLD, 10.8)
-    y = bullets(education, y+75)
+    text(LEFT, y+32, content(education.find(".//p")))
+    text(LEFT, y+52, content(education.find(".//h5")), BOLD, 10.8)
+    y = bullets(education, y+70)
 
-    y = section(research, y+17)
-    for entry in research.iter("article"):
-        y = bullets(entry, heading(entry, y)) + 9
-
-    y = section(cases, y+8)
+    # A two-line project label and a short, linked account of the work.
+    y = section(cases, y+13)
+    details = LEFT + 128
     for anchor in cases.iter("a"):
-        end = text(LEFT, y, content(anchor.find("h4")), BOLD, 10.3, GREEN, limit=LEFT+121)
-        text(end+3, y, "↗", BODY, 9, GREEN, limit=LEFT+131)
-        rows = list(wrap(content(anchor.find("p")), RIGHT-LEFT-135))
-        for i, row in enumerate(rows):
-            text(LEFT+135, y+i*17.5, row)
-        link(anchor.get("href"), LEFT, y-12, RIGHT, y+(len(rows)-1)*17.5+4)
-        y += 17.5 * len(rows) + 10
+        title = content(anchor.find(".//h4"))
+        context = content(anchor.find_class("case-context")[0])
+        end = text(LEFT, y, title, BOLD, 10.5, GREEN, limit=details-17)
+        text(end+3, y, "↗", BODY, 9, GREEN, limit=details-5)
+        text(LEFT, y+16, context, BODY, 9, MUTED, limit=details-5)
+        description = anchor.find("p")
+        start = y
+        for sentence in description.findall("span") or [description]:
+            y = paragraph(sentence, details, y, 16.5)
+        y = max(y, start+33)  # reserve space for both title and context
+        link(anchor.get("href"), LEFT, start-12, RIGHT, y-12)
+        y += 9
+
+    y = section(research, y+3)
+    for entry in research.iter("article"):
+        y = bullets(entry, heading(entry, y)) + 7
 
     if y > H-57:
         raise ValueError(f"Review résumé length before exporting ({y:.1f} pt).")
@@ -173,7 +198,7 @@ if __name__ == "__main__":
         if missing:
             raise ValueError("Unsupported characters: " + "".join(map(chr, missing)))
         pdfmetrics.registerFont(font)
-    output = ROOT / doc.find_class("download")[0].get("href")
+    output = ROOT / urlsplit(doc.find_class("download")[0].get("href")).path
     output.parent.mkdir(exist_ok=True)
     draw(doc, cv, photo, fingerprint, output)
     print(output.name, output.stat().st_size, "bytes")

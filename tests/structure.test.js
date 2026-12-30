@@ -75,7 +75,13 @@ test("blog cards reserve a responsive cover frame instead of using raw image dim
 
 test("home page uses only local assets", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  assert.doesNotMatch(html, /https?:\/\//);
+  // Sharing metadata must be absolute. Only the public homepage and its own
+  // video poster may be absolute URLs. The page itself stays portable.
+  const absolute = [...html.matchAll(/https?:\/\/[^"'\s]+/g)].map(m => m[0]);
+  assert.deepEqual(absolute, ["https://2wangyu.github.io/", "https://2wangyu.github.io/assets/soda/39.jpg"]);
+  assert.doesNotMatch(html, /(?:href|src|poster)="(?:https?:)?\/\//);
+  const poster = html.match(/<video\b[^>]*poster="([^"]+)"/)[1];
+  assert.ok(html.includes('property="og:image" content="https://2wangyu.github.io/' + poster + '"'));
 });
 
 test("home features research links without an empty tool placeholder", async () => {
@@ -114,7 +120,7 @@ test("the resume module renders the supplied resume as webpage content", async (
   const downloads = [...html.matchAll(/<a\b[^>]*href="[^"]+\.pdf(?:[?#][^"]*)?"[^>]*>/gi)];
   assert.equal(downloads.length, 1);
   assert.match(downloads[0][0], /\bdownload="/);
-  assert.match(html, /class="resume-sheet"[\s\S]*id="resume-education"[\s\S]*id="resume-projects"[\s\S]*id="resume-summary"/);
+  assert.match(html, /class="resume-sheet"[\s\S]*id="resume-education"[\s\S]*id="resume-summary"[\s\S]*id="resume-projects"/);
 });
 
 test("the portrait artwork is clipped within the hero section", async () => {

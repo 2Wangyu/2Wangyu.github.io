@@ -5,10 +5,16 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f9faf7">
   <title>余旺 Yu Wang · 算法工程师 | 项目与简历</title>
-  <meta name="description" content="余旺，北京交通大学软件工程。双臂机器人开瓶实拍、灵巧手标定、LIBERO 实验，以及小样本学习与信号建模研究。">
+  <meta name="description" content="余旺，北京交通大学软件工程。机械臂拼板与 PPO 纠偏、双臂开瓶真机实拍、GPT 与 LIBERO 评测、灵巧手标定、π0.5 抓瓶和河北师大教学项目。附项目手记、实验记录和一页简历。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="余旺 Yu Wang · 算法工程师 | 项目与简历">
+  <meta property="og:description" content="从 PPO 拼板仿真到双臂真机开瓶，六个机器人项目、两项算法研究和一页简历。">
+  <meta property="og:url" content="https://2wangyu.github.io/">
+  <meta property="og:image" content="https://2wangyu.github.io/assets/soda/39.jpg">
+  <meta property="og:image:alt" content="两只灵巧手配合开汽水的真机实拍">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
-  <link rel="stylesheet" href="assets/css/home.css?v=home1229a">
+  <link rel="stylesheet" href="assets/css/home.css?v=cv1230b">
 </head>
 <body id="top">
 <a class="skip" href="#main-content">跳至正文</a>
@@ -37,7 +43,7 @@
           <img src="assets/images/resume-photo.jpg" alt="余旺" width="280" height="327" fetchpriority="high">
         </div>
         <p class="school">北京交通大学 · 软件工程 <span>专业前 5.3%</span></p>
-        <p class="lead">我用 Wi-Fi 信号识别人的动作，也在做灵巧手标定和双臂抓取。</p>
+        <p class="lead">我做机器人操作算法。在仿真里训练机械臂对准拼板槽口，在真机上让两只灵巧手配合开汽水。</p>
         <div class="actions">
           <a id="enter-site" href="#resume">查看简历 <span aria-hidden="true">↓</span></a>
           <a href="#work">看项目 <span aria-hidden="true">↓</span></a>
@@ -58,7 +64,11 @@
         </div>
         <figcaption>
           <span hidden id="film-description">右手拿着开瓶器，左手抓住汽水瓶。约第 53 秒瓶盖脱落，最后左手向前递出瓶子，镜头未拍到对方接瓶。</span>
-          <a href="soda-real.html#series"><strong>双臂灵巧手开汽水</strong><span>六篇研发手记 ↗</span></a>
+          <strong>双臂协作开瓶</strong>
+          <button class="demo-cue" type="button" aria-controls="demo-film" aria-label="从第 52 秒播放开盖片段" data-start="52" hidden>
+            <span aria-hidden="true">▶</span> 00:52 看开盖
+          </button>
+          <a href="soda-real.html#series">研发手记 <span aria-hidden="true">↗</span></a>
           <p class="demo-message" role="status" hidden>视频暂时无法播放。<a href="assets/soda/demo.mp4">单独打开实拍 ↗</a></p>
         </figcaption>
       </figure>
@@ -66,31 +76,77 @@
 
     <section id="work" aria-labelledby="work-title">
       <div class="section-head">
-        <h2 id="work-title">研究与实践</h2>
-        <span class="section-note" lang="en">Selected work</span>
+        <h2 id="work-title">项目与研究</h2>
+        <a href="#resume-summary">简历中的项目经历 <span aria-hidden="true">↓</span></a>
       </div>
       <div id="projects-grid">
         <div class="robot-projects" role="group" aria-label="机器人实践">
-          <a class="project-row" id="soda-project" href="soda-real.html">
+          <article class="project-row" id="ppo-project">
+            <img src="assets/pick-v1/overview.jpg" alt="" width="1080" height="720">
+            <div class="project-copy">
+              <h3>机械臂拼板与 PPO 纠偏</h3>
+              <p>我让 CR5 在仿真里拼好一整板，18 件逐个入槽。真机适配已完成，尚未部署。</p>
+              <div class="project-links">
+                <a class="project-story" href="pick-mastery-v1.html" aria-label="机械臂拼板与 PPO 纠偏，9 篇连载">9 篇连载</a>
+                <a class="project-evidence" href="pick-mastery-09-dynamics.html#result">十板仿真复测 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="project-row" id="soda-project">
             <img src="assets/soda/55.jpg" alt="" width="1280" height="720">
-            <div><h3>双臂协作开瓶与递瓶</h3><p>复盘 214 条真机调试记录</p></div>
-          </a>
-          <a class="project-row" id="libero-project" href="libero.html">
-            <img src="assets/libero/frames/moka-agentview-299.png" alt="" width="256" height="256">
-            <div><h3>GPT 操作仿真机械臂</h3><p>130 个 LIBERO 任务，40 段回放</p></div>
-          </a>
-          <a class="project-row" id="hand-project" href="hand-sim2real.html">
+            <div class="project-copy">
+              <h3>双臂灵巧手开瓶与递瓶</h3>
+              <p>左手一抬，瓶口就换了位置。我根据左手的姿态重算瓶口坐标，再让右手对准盖沿。</p>
+              <div class="project-links">
+                <a class="project-story" href="soda-real.html" aria-label="双臂灵巧手开瓶与递瓶，6 篇手记">6 篇手记</a>
+                <a class="project-evidence" href="soda-handover.html#results">214 条调试记录 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="project-row" id="libero-project">
+            <img src="assets/libero/steps/bowl-411-scene.png" alt="" width="256" height="256" loading="lazy">
+            <div class="project-copy">
+              <h3>GPT 操作仿真机械臂</h3>
+              <p>Sol 首轮通过 106/130 项。我把剩下的 24 项逐题复盘，又单独测了抓放技能。</p>
+              <div class="project-links">
+                <a class="project-story" href="libero.html" aria-label="GPT 操作仿真机械臂，6 篇手记">6 篇手记</a>
+                <a class="project-evidence" href="libero-video.html#gallery">40 段录像与判定 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="project-row" id="hand-project">
             <img src="assets/p2/follow.jpg" alt="" width="720" height="1280" loading="lazy">
-            <div><h3>灵巧手标定与 Sim2Real</h3><p>拇指联动建模与 P2 真机跟随</p></div>
-          </a>
-          <a class="project-row" id="pi-project" href="soda-pi05.html">
-            <span class="sim-frame"><img src="assets/soda/pry.png" alt="" width="1280" height="480" loading="lazy"></span>
-            <div><h3>用 π0.5 学习双臂抓瓶</h3><p>500 条示范，20 个场景验证抓取</p></div>
-          </a>
-          <a class="project-row" id="jaka-project" href="jaka.html">
+            <div class="project-copy">
+              <h3>灵巧手标定与真机跟随</h3>
+              <p>我把 P3 拇指屈曲固定在 30°。换个侧摆角，标定曲线算出的末节角度差了 7.52°。</p>
+              <div class="project-links">
+                <a class="project-story" href="hand-sim2real.html" aria-label="灵巧手标定与真机跟随，3 篇手记">3 篇手记</a>
+                <a class="project-evidence" href="hand-02-curves.html#thumb">拇指联动曲线 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="project-row" id="pi-project">
+            <span class="sim-frame"><img src="assets/soda/lift_bottle.png" alt="" width="1280" height="480" loading="lazy"></span>
+            <div class="project-copy">
+              <h3>用 π0.5 学习抓瓶</h3>
+              <p>我从 500 条示范中剪出抓瓶段。20 个仿真场景中，15 个抬稳了瓶子，8 个还满足掌部抓持条件。</p>
+              <div class="project-links">
+                <a class="project-story" href="soda-pi05.html" aria-label="用 π0.5 学习抓瓶，训练与验证">训练与验证</a>
+                <a class="project-evidence" href="soda-pi05.html#cases-lab">20 个场景对照 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="project-row" id="jaka-project">
             <img src="assets/jaka/lab.jpg" alt="" width="1280" height="720" loading="lazy">
-            <div><h3>河北师大机械臂教学项目</h3><p>JAKA A5 与自研 P 手的视觉抓取</p></div>
-          </a>
+            <div class="project-copy">
+              <h3>河北师大教学项目</h3>
+              <p>苹果和香蕉挤在一起，手指伸不进去。我让 JAKA A5 带着自研 P 手拨开水果，再拍照重算抓姿。</p>
+              <div class="project-links">
+                <a class="project-story" href="jaka.html" aria-label="河北师大教学项目，抓取流程">抓取流程</a>
+                <a class="project-evidence" href="jaka.html#demo">59 秒现场实拍 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
         </div>
         <div class="research-projects" role="group" aria-label="算法研究">
           <a class="research-item" id="sia-project" href="#sia">
@@ -121,7 +177,7 @@
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>
             <span>打印</span>
           </button>
-          <a class="download" href="assets/resume/yu-wang.pdf" download="余旺-算法工程师-简历.pdf">下载 PDF <span aria-hidden="true">↓</span></a>
+          <a class="download" href="assets/resume/yu-wang.pdf?v=cv1230b" download="余旺-算法工程师-简历.pdf">下载 PDF <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <p class="print-tip" role="status" hidden>如果浏览器没有弹出打印窗口，可以先下载 PDF 再打印。</p>
@@ -162,6 +218,36 @@
           </div>
         </section>
 
+        <section class="cv-block" aria-labelledby="resume-summary">
+          <h3 id="resume-summary">机器人项目</h3>
+          <div class="case-notes">
+            <a href="pick-mastery-v1.html">
+              <div><h4>PPO 拼板装配</h4><span class="case-context">MuJoCo · CR5 · P3</span></div>
+              <p><span>搭建 18 件拼板仿真，接入双相机定位，训练 PPO 在入槽前做两次纠偏。</span><span>零件初始间距大于 10 毫米，首测 <strong>9/10 板</strong>通过严检。真机适配完成，待部署。</span><span>换用 P3 联动模型复测原布局，<strong>10 板均落稳</strong>，其中 <strong>2 板通过原严检</strong>。</span></p>
+            </a>
+            <a href="soda-real.html">
+              <div><h4>双臂协作开瓶</h4><span class="case-context">真机 · 视觉与力反馈</span></div>
+              <p><span>按左手位姿推算瓶口，规划右手撬盖与撤离路径，用视觉和力反馈确认交接。</span><span>复盘 <strong>214 条调试记录</strong>。开盖后失败的 27 次中，14 次停在放回桌面。</span></p>
+            </a>
+            <a href="libero.html">
+              <div><h4>GPT 机械臂评测</h4><span class="case-context">LIBERO · 仿真</span></div>
+              <p><span>接入双相机与短动作接口，Sol 首测通过 <strong>106/130 项</strong>。另做抓放技能对照。</span><span>另一轮留出评测共 40 项，<strong>32 项</strong>通过官方判定，其中 <strong>21 项</strong>也通过过程审查。</span></p>
+            </a>
+            <a href="hand-sim2real.html">
+              <div><h4>灵巧手 Sim2Real</h4><span class="case-context">URDF · P3 / P2</span></div>
+              <p><span>用多视角图像拟合关节角，建立 P3 右手拇指联动模型，反算各通道指令。</span><span>单独标定 P2 左手，将 RGB 人手关键点映射到真机，验证握拳与张手跟随。</span></p>
+            </a>
+            <a href="soda-pi05.html">
+              <div><h4>π0.5 仿真抓瓶</h4><span class="case-context">Isaac Sim · OpenPI</span></div>
+              <p><span>对齐三路图像和关节指令。按初态划分 500 条示范，用 480 条做全参数微调。</span><span>单种子验证中，五指抓持与抬升达标 <strong>15/20</strong>，同时满足掌部条件的有 <strong>8/20</strong>。</span></p>
+            </a>
+            <a href="jaka.html">
+              <div><h4>河北师范大学教学项目</h4><span class="case-context">JAKA A5 · 自研 P 手</span></div>
+              <p><span>完成手眼标定，用 YOLOE 和深度图定位水果，将抓姿换算到工具中心点。</span><span>联调机械臂和灵巧手，验证水果抓取。拨开相邻水果后重新拍照计算抓姿。</span></p>
+            </a>
+          </div>
+        </section>
+
         <section class="cv-block" aria-labelledby="resume-projects">
           <h3 id="resume-projects">算法研究</h3>
           <div>
@@ -192,31 +278,6 @@
           </div>
         </section>
 
-        <section class="cv-block" aria-labelledby="resume-summary">
-          <h3 id="resume-summary">机器人实践</h3>
-          <div class="case-notes">
-            <a href="soda-real.html">
-              <h4>双臂灵巧手开瓶</h4>
-              <p>梳理 214 条调试记录。33 次通过开盖检查，其中 27 次在交接阶段报错，据此分段排查抓瓶、撬盖与交接。</p>
-            </a>
-            <a href="libero.html">
-              <h4>GPT 与 LIBERO</h4>
-              <p>Sol 首轮通过 106/130 项。复盘其余 24 项，对照短运动指令与抓放技能，分别记录任务判定、碰撞和撤离后是否放稳。</p>
-            </a>
-            <a href="hand-sim2real.html">
-              <h4>灵巧手 Sim2Real</h4>
-              <p>标定拇指侧摆与屈曲的联动关系，在 MuJoCo 中复用关节映射，并记录 P2 左手跟随与捏合间距。</p>
-            </a>
-            <a href="soda-pi05.html">
-              <h4>π0.5 抓瓶验证</h4>
-              <p>从 500 条双臂示范中截取抓瓶动作。20 个验证场景中，五指抓稳通过 15 个，增加掌部接触要求后通过 8 个。</p>
-            </a>
-            <a href="jaka.html">
-              <h4>河北师范大学教学项目</h4>
-              <p>联调 JAKA A5 与自研 P 手，串联手眼标定、点云定位、灵巧手求解和连续抓取。</p>
-            </a>
-          </div>
-        </section>
         <p class="print-site">项目实拍与实验记录　<a href="index.html#work">2wangyu.github.io/#work</a></p>
       </div>
     </section>
@@ -247,6 +308,6 @@
   </footer>
   <div class="copy-notice" role="status" aria-live="polite"></div>
 </div>
-<script type="module" src="assets/js/app.js?v=rn1230a"></script>
+<script type="module" src="assets/js/app.js?v=cv1230b"></script>
 </body>
 </html>
