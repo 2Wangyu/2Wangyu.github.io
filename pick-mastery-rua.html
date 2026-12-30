@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f9faf7">
   <title>RUA 从看图选件到退手验收 · 余旺</title>
-  <meta name="description" content="Pick Mastery 的 RUA 路线。我从工件编号、视觉定位和小 E、小 S 的旧件真机记录写起，再讲试提、持物纠偏、Codex 选择、异步调度和退手验收。">
+  <meta name="description" content="RUA 的 8 篇拼板手记。从零件编号到退手验收，逐一对照旧版小 E、小 S 的真机入槽记录、三轮现场预检和新版装配程序的离线用例。">
   <link rel="canonical" href="https://2wangyu.github.io/pick-mastery-rua.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="RUA 从看图选件到退手验收">
-  <meta property="og:description" content="Pick Mastery 的 RUA 路线。我从工件编号、视觉定位和小 E、小 S 的旧件真机记录写起，再讲试提、持物纠偏、Codex 选择、异步调度和退手验收。">
+  <meta property="og:description" content="RUA 的 8 篇拼板手记。从零件编号到退手验收，逐一对照旧版小 E、小 S 的真机入槽记录、三轮现场预检和新版装配程序的离线用例。">
   <meta property="og:url" content="https://2wangyu.github.io/pick-mastery-rua.html">
   <link rel="next" href="rua-01-board.html">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
-  <link rel="stylesheet" href="assets/css/pick-routes.css?v=pmnav1230b">
+  <link rel="stylesheet" href="assets/css/pick-routes.css?v=ruareview1230">
   <script defer src="assets/js/pick-routes.js?v=pickrua1"></script>
 </head>
 <body id="top">
@@ -30,8 +30,8 @@
     <div class="intro">
       <div class="pm-trail"><a href="pick-mastery.html">← Pick Mastery</a><span>/</span>RUA 系列</div>
       <h1>RUA <span>从看图选件到退手验收</span></h1>
-      <p>四块方牌都是黄色，轮廓也一样。我要拿的是“身”，夹起来以后还得确认它没滑，放进槽里又得把手撤开，重新看一遍字。</p>
-      <p>这八篇从给零件编号开始。先讲小 E、小 S 两次真机入槽留下的抓法，再把三相机工位上 Codex 看图、程序测量和机械臂执行的顺序拆开讲。</p>
+      <p>“身”和“心”外框一样大，拿错了也能放进去。做这块拼板时，我得让程序从选料一直记到松手，最后再读一遍刚放下的字。</p>
+      <p>前两篇从编号和相机写起。第 3 篇有旧版小 E、小 S 各一次真机入槽的记录。后五篇我用代码和离线用例讲试提、纠偏、选件和验收。新版还缺整板真机验收记录。</p>
       <div class="actions"><a class="solid" href="rua-01-board.html">从第 01 篇开始 →</a><a href="#contents">看目录 ↓</a></div>
       <div class="pm-meta">余旺<span>·</span><time datetime="2026-12-30">2026.12.30</time><span>·</span><a href="pick-mastery-v1.html">另读 PPO 十篇 ↗</a></div>
     </div>
@@ -57,51 +57,56 @@
       <div><a href="#identify">定位与抓取</a><a href="#moving">试提与纠偏</a><a href="#closing">决策与验收</a></div>
     </nav>
     <section class="directory" id="identify">
-      <header><small>01 — 03</small><h2>认出零件，选好抓法</h2><p>从两个小 R 和四块方牌开始，把看见的轮廓变成能下手的位置。</p></header>
+      <header><small>01 — 03</small><h2>认出零件，选好抓法</h2><p>先分清两个小 R 的槽位，再看抓小 S 时中指给邻件留的空间。</p></header>
       <ol start="1"><li id="part-01"><a href="rua-01-board.html">
   <span class="ordinal">01</span>
-  <div><h3>先给 18 件排好号</h3><p>同样的 R 出现在两个单词里。先把桌上那一件、板上那个槽和最后一笔进度对上。</p></div>
+  <div><h3>先给 18 件排好号</h3><p>我把两个 R 的槽位对调，又让两个 O 指向同一块料。一次检查就找出了四个有冲突的编号。</p></div>
   <span class="go" aria-hidden="true">↗</span>
 </a></li><li id="part-02"><a href="rua-02-vision.html">
   <span class="ordinal">02</span>
-  <div><h3>把手伸向眼前这块料</h3><p>色块连在一起，槽边还有阴影。我分别检查工件和空槽，再从同一段静止画面里选一帧。</p></div>
+  <div><h3>从反光里分开两块字牌</h3><p>两块料在图里连成了一块。我先排掉反光，再用三帧数据查转角。</p></div>
   <span class="go" aria-hidden="true">↗</span>
 </a></li><li id="part-03"><a href="rua-03-grasp.html">
   <span class="ordinal">03</span>
-  <div><h3>小 E 和小 S 的两次入槽</h3><p>小 E 和小 S 各有一次真机入槽记录。抓 S 时，没参与夹持的中指也得给旁边的工件让路。</p></div>
+  <div><h3>小 E 和小 S，各入槽一次</h3><p>抓小 S 时，我把中指弯起来给邻件让路。后来预检换了一套手型，夹得稳不稳还得另测。</p></div>
   <span class="go" aria-hidden="true">↗</span>
 </a></li></ol>
     </section>
     <section class="directory" id="moving">
-      <header><small>04 — 05</small><h2>抓起来，送到槽口</h2><p>以“身”为例，分清离桌、持稳和对准槽口三件事。</p></header>
+      <header><small>04 — 05</small><h2>抓起来，送到槽口</h2><p>字牌离开桌面以后，还可能滑动。我把试提、持稳和对准槽口分开检查。</p></header>
       <ol start="4"><li id="part-04"><a href="rua-04-lift.html">
   <span class="ordinal">04</span>
-  <div><h3>手合上了，先提一小段</h3><p>看手指回读，再看字牌底边。试提、抬高和邻件检查，各拦住一种容易漏掉的失败。</p></div>
+  <div><h3>手合上了，先提一小段</h3><p>双目判断字牌跟着手抬起来了，侧面却显示它还在桌上。这条离线用例要求停在试提。</p></div>
   <span class="go" aria-hidden="true">↗</span>
 </a></li><li id="part-05"><a href="rua-05-alignment.html">
   <span class="ordinal">05</span>
-  <div><h3>手腕到了，字牌还有点偏</h3><p>夹起来时偏了一点，照搬原路线就可能压住槽沿。我把能看见、能量准和能安全退出分开查。</p></div>
+  <div><h3>手腕到了，字牌还有点偏</h3><p>我把合成图里的字牌转偏 3°，检查修正量。另一组图遮住了一个视角，程序得拒绝修正。</p></div>
   <span class="go" aria-hidden="true">↗</span>
 </a></li></ol>
     </section>
     <section class="directory" id="closing">
-      <header><small>06 — 08</small><h2>接入模型，记好进度</h2><p>最后把模型的选择、机械臂的动作和逐件验收对到同一块板上。</p></header>
+      <header><small>06 — 08</small><h2>接入模型，记好进度</h2><p>从模型挑中一件，到这件写入进度，中间还有一次次现场检查。</p></header>
       <ol start="6"><li id="part-06"><a href="rua-06-codex.html">
   <span class="ordinal">06</span>
-  <div><h3>我让 Codex 看图选件</h3><p>以“身”和“智”为例，走一遍模型拿到的图、能选的抓法，以及一句“可以继续”失效的条件。</p></div>
+  <div><h3>我让 Codex 看图选件</h3><p>一次把“身”读成“心”，另一次多报了一组坐标。我给程序喂了两份不同的模拟回答。</p></div>
   <span class="go" aria-hidden="true">↗</span>
 </a></li><li id="part-07"><a href="rua-07-queue.html">
   <span class="ordinal">07</span>
-  <div><h3>装这一件时，先看下一件</h3><p>借用 FastRUA 的队列，把选件和整理报告挪到动作旁边。现场一变，排好的下一件也要重新看。</p></div>
+  <div><h3>装这一件时，先看下一件</h3><p>我在排队测试里故意拖慢上一件的报告。三轮现场预检另有计时，跟整次装配用时分开算。</p></div>
   <span class="go" aria-hidden="true">↗</span>
 </a></li><li id="part-08"><a href="rua-08-verification.html">
   <span class="ordinal">08</span>
-  <div><h3>退手以后，再记一件</h3><p>松手、验收通过、整板完成是三件事。最后一件还要回看前面装好的槽，失败后的等待也得算时间。</p></div>
+  <div><h3>退手以后，再记一件</h3><p>离线用例里，18 件都走过一遍，进度停在 17。我顺着最后一份回执，查到前面有个槽空了。</p></div>
   <span class="go" aria-hidden="true">↗</span>
 </a></li></ol>
     </section>
-    <aside class="limits" id="scope"><strong>实测范围</strong>
-      <p>我按 2026 年 12 月 28 日的工程版本整理这八篇。旧版小 E 和小 S 各有一次真机入槽记录。其余流程依据抓取模板、程序和检查用例，配图均为示意。新版蓝黄等高件的首阶段有 6 件可选，目前还没有能核对的 18 件连续真机验收结果。<a href="rua-08-verification.html#result">读第 08 篇的结论 ↗</a></p>
+    <aside class="limits" id="scope"><strong>核对记录</strong>
+      <div class="record-links">
+        <p>依据 2026 年 12 月 28 日的工程版本整理，文中配图为示意。</p>
+        <a href="rua-03-grasp.html#old"><b>03</b><span>旧版小 E、小 S 各一次真机入槽，尝试总数未记载</span><span aria-hidden="true">↗</span></a>
+        <a href="rua-07-queue.html#field-time"><b>07</b><span>三轮现场预检用时 6.98–7.81 秒，未计入抓取</span><span aria-hidden="true">↗</span></a>
+        <a href="rua-08-verification.html#result"><b>08</b><span>新版首阶段有 6 件候选，暂无 18 件连续真机验收记录</span><span aria-hidden="true">↗</span></a>
+      </div>
     </aside>
   </div>
 </article>

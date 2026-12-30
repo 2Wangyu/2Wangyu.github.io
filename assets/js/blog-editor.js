@@ -1,4 +1,4 @@
-import { BLOG_POSTS } from "./blog-data.js?v=pickrua1";
+import { BLOG_POSTS } from "./blog-data.js?v=ruareview1230";
 import { BLOG_STORAGE_KEY, loadLocalPosts, mergePosts, saveLocalPosts } from "./blog-store.js?v=rn1230a";
 
 const form = document.querySelector("#blog-editor-form");

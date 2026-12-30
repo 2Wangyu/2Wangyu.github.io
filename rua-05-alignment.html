@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f9faf7">
   <title>RUA 05 · 手腕到了，字牌还有点偏 · 余旺</title>
-  <meta name="description" content="夹起来时偏了一点，照搬原路线就可能压住槽沿。我把能看见、能量准和能安全退出分开查。">
+  <meta name="description" content="我把合成图里的字牌转偏 3°，检查修正量。另一组图遮住了一个视角，程序得拒绝修正。">
   <link rel="canonical" href="https://2wangyu.github.io/rua-05-alignment.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="RUA 05 · 手腕到了，字牌还有点偏">
-  <meta property="og:description" content="夹起来时偏了一点，照搬原路线就可能压住槽沿。我把能看见、能量准和能安全退出分开查。">
+  <meta property="og:description" content="我把合成图里的字牌转偏 3°，检查修正量。另一组图遮住了一个视角，程序得拒绝修正。">
   <meta property="og:url" content="https://2wangyu.github.io/rua-05-alignment.html">
   <link rel="prev" href="rua-04-lift.html">
   <link rel="next" href="rua-06-codex.html">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
-  <link rel="stylesheet" href="assets/css/pick-routes.css?v=pmnav1230b">
+  <link rel="stylesheet" href="assets/css/pick-routes.css?v=ruareview1230">
   <script defer src="assets/js/pick-routes.js?v=pickrua1"></script>
 </head>
 <body id="top">
@@ -30,8 +30,8 @@
   <header class="pm-heading">
     <div class="intro">
       <div class="pm-trail"><a href="pick-mastery.html">Pick Mastery</a><span>/</span><a href="pick-mastery-rua.html">RUA</a><span>/</span>05 · 持物纠偏</div>
-      <h1>手腕到了，字牌还有点偏<span>从手里的偏差算到槽口</span></h1>
-      <p>拿起一张卡片，先把手腕放在桌上的一个固定点，再让卡片在指间转一点。手腕还在原来的地方，卡片的角已经越过了刚才那条边。把卡片换成“身”字牌，入槽前我得先弄清手里这块料究竟歪了多少。</p>
+      <h1>手腕到了，字牌还有点偏<span>把手里的偏差换到槽口</span></h1>
+      <p>我给持物纠偏写了个合成图测试。计划里字牌的方向是 18°，我在图里把它转到 21°，又沿两个方向挪了一点。手腕完全照原计划走，这块牌到了槽口，边角就可能压在槽沿上。</p>
       <div class="pm-meta">余旺<span>·</span><time datetime="2026-12-30">2026.12.30</time><span>·</span><a href="pick-mastery-rua.html#part-05">系列目录 ↗</a></div>
     </div>
     <figure class="plate offset">
@@ -54,32 +54,32 @@
     <aside class="rail">
       <nav id="contents" aria-label="本文目录">
         <strong>本文目录</strong>
-        <a href="#view"><span>01</span>有四个视角，也可能量不出偏差</a><a href="#offset"><span>02</span>先在字牌上量，再换到目标槽</a><a href="#withdraw"><span>03</span>改了落点，整段路径得跟着查</a>
+        <a href="#view"><span>01</span>看见字牌，还得能量出它偏了多少</a><a href="#offset"><span>02</span>跟着字牌一起转一次</a><a href="#withdraw"><span>03</span>手腕改了位置，手指的退路也变了</a>
       </nav>
       <a class="directory-link" href="#series-nav">RUA 全部 8 篇 ↓</a>
     </aside>
     <div class="prose">
         <section id="view">
-          <h2>有四个视角，也可能量不出偏差</h2>
-          <p>上一段只需要判断底边有没有离桌。到了这里，我要的是字牌相对手的平移和转角。要把图上的一个像素换算成桌面上的距离，得知道这台相机装在哪里、从哪个方向看过去。</p>
-          <p>能完整看到等高字牌时，我先用标定过的腕部彩色图和深度图。麻烦在于相机跟着手一起走。刚才还躺在画面正中的字牌，捏起来以后，可能只剩一个角，甚至整个跑到视野外。</p>
-          <p>侧面有张局部图，能帮我找回它。双目里看见了底边，能辅助判断离桌。这两项还不足以报出偏移的毫米数。要靠外部视角量，我得先把相机、参考画面和手眼标定对到同一版，再检查几个固定参照还在原位。</p>
+          <h2>看见字牌，还得能量出它偏了多少</h2>
+          <p>上一关已经检查过字牌离桌、原位清空、抬高后还在手里。接下来要把它送进一个有方向的槽，光知道它还在就不够了。哪怕中心没有滑动，转过 3°，四个角的位置也会变。</p>
+          <p>我先看标定过的腕部彩色图和深度图。相机跟着手走，抓完以后有时只能看到字牌的一个角。侧视能帮我圈出该看哪里，双目能帮我判断离桌。要从外部画面量出毫米数，还要有和这次相机位置相符的标定。</p>
+          <p>我在外部视角的测试里把其中一路图像整个遮掉，程序应该拒绝给出偏移量。剩下的画面还能看到字牌，也补不回这套测量要求的那一路。缺少可靠测量时，如果原路线也没有足够证据继续，我就让它停在搬运前。</p>
         </section>
         <section id="offset">
-          <h2>先在字牌上量，再换到目标槽</h2>
-          <p>在桌上捏起“身”时，字可能横着。送到槽口时，手腕已经把它转正。如果只记“往图像右边偏了”，把同样的距离往槽口右边一加，方向就可能错。</p>
-          <p>我把本次观测和计划中的持物姿态放到同一个工件坐标系里比较。通俗点说，先跟着字把图转正，再看偏向哪条边。把这段偏差反过来补到目标上，才得到新的手腕落点。</p>
-          <p>有一条测试专门把字牌在其中一个外部视角里遮住。另一幅图还在，程序也不能凭剩下的轮廓补出一组偏移。若几帧互相冲突、偏得太多，或者需要改位却量不出来，我先停在搬运前。</p>
+          <h2>跟着字牌一起转一次</h2>
+          <p>桌上的“身”横着摆，目标槽里的“身”竖着摆。假设字牌在指间往自己的右边滑了一点，手腕一转，刚才那个“右边”在桌面上也跟着转了。直接沿相机画面的水平方向补回去，会把位置改错。</p>
+          <p>我先把测到的姿态放回字牌自己的坐标里，算出它相对计划滑了多远、转了多少，再反向修正目标处的手腕位置。最后把修正和那次偏移合起来算一遍，检查还剩多少误差。</p>
+          <p>开头那组合成图里，我给修正后的平面残差设了<strong>小于 0.4 毫米</strong>的测试要求。这个数是用已知答案检查换算过程的，拿它描述真机定位精度就越过了测试范围。</p>
         </section>
         <section id="withdraw">
-          <h2>改了落点，整段路径得跟着查</h2>
-          <p>把字牌挪回槽中心，也把手指挪近了旁边的零件。我让程序把搬过去、松开、再撤手这三段一起重查。通过的修正和这一组画面绑在一起。等复核的这段时间里，假如料又滑了一下，刚才的修正就作废。</p>
-          <p>松手也分段看。我在放置检查里留了一个例子，第一段张指把工件带动了，第二段就不能按原计划接着走。这样回头找问题，能分清是在搬的路上滑了，还是到了槽里被手指带偏。</p>
-          <p>在 PPO 那条线上，我让策略在靠近槽口时给出两次修正。这里的修正由几何测量算出，Codex 只能复核现有方案或先停下。两边都在处理手和料之间的误差，用到的信息和发生的时刻各有区别。</p>
+          <h2>手腕改了位置，手指的退路也变了</h2>
+          <p>修正后，字牌更接近槽中心，指尖却可能更接近旁边的料。我把搬运、释放和撤手整段重新检查，再用新画面核对字牌还保持着刚才的姿态。等待期间如果又滑了，前一次算好的落点就作废。</p>
+          <p>另一次我专门测松手。第一段张指后，我把侧视测试图里<strong>旁边那块料</strong>向上挪了 14 个像素。程序应该报邻件发生变化，停在第一次张指后。这里要拦的是手指松开时碰到邻件，和手里那块字牌滑了是两种故障。</p>
+          <p>PPO 那条路线在接近槽口时让策略修正两次。这里我先用几何测量算出一个方案，再把能不能继续交给视觉复核。下一篇就讲模型在这一步能决定什么。</p>
         </section>
       <aside class="references">
         <strong>记录说明</strong>
-        <p>这里按持物测量与放置复核流程解释。遮挡、等待时滑移、首段张指带动物体都是检查用例，图中没有代入真机误差值。</p>
+        <p>合成画面用来检查坐标换算和遮挡处理。等待时滑移、第一次张指后邻件移位是独立的放置测试，图中偏差为示意。</p>
         <a href="pick-mastery-04-feedback.html#control">PPO · 槽口上方的两次纠偏 ↗</a>
       </aside>
       <nav class="read-on" aria-label="前后篇">
@@ -89,8 +89,8 @@
       <nav class="series-nav" id="series-nav" aria-label="RUA 全部文章">
         <a href="pick-mastery-rua.html#part-05">RUA 系列目录 ↗</a>
         <div><a href="rua-01-board.html"><span>01</span>先给 18 件排好号</a>
-<a href="rua-02-vision.html"><span>02</span>把手伸向眼前这块料</a>
-<a href="rua-03-grasp.html"><span>03</span>小 E 和小 S 的两次入槽</a>
+<a href="rua-02-vision.html"><span>02</span>从反光里分开两块字牌</a>
+<a href="rua-03-grasp.html"><span>03</span>小 E 和小 S，各入槽一次</a>
 <a href="rua-04-lift.html"><span>04</span>手合上了，先提一小段</a>
 <a href="rua-05-alignment.html" aria-current="page"><span>05</span>手腕到了，字牌还有点偏</a>
 <a href="rua-06-codex.html"><span>06</span>我让 Codex 看图选件</a>

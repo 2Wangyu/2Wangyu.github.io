@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f9faf7">
-  <title>RUA 02 · 把手伸向眼前这块料 · 余旺</title>
-  <meta name="description" content="色块连在一起，槽边还有阴影。我分别检查工件和空槽，再从同一段静止画面里选一帧。">
+  <title>RUA 02 · 从反光里分开两块字牌 · 余旺</title>
+  <meta name="description" content="两块料在图里连成了一块。我先排掉反光，再用三帧数据查转角。">
   <link rel="canonical" href="https://2wangyu.github.io/rua-02-vision.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="RUA 02 · 把手伸向眼前这块料">
-  <meta property="og:description" content="色块连在一起，槽边还有阴影。我分别检查工件和空槽，再从同一段静止画面里选一帧。">
+  <meta property="og:title" content="RUA 02 · 从反光里分开两块字牌">
+  <meta property="og:description" content="两块料在图里连成了一块。我先排掉反光，再用三帧数据查转角。">
   <meta property="og:url" content="https://2wangyu.github.io/rua-02-vision.html">
   <link rel="prev" href="rua-01-board.html">
   <link rel="next" href="rua-03-grasp.html">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
-  <link rel="stylesheet" href="assets/css/pick-routes.css?v=pmnav1230b">
+  <link rel="stylesheet" href="assets/css/pick-routes.css?v=ruareview1230">
   <script defer src="assets/js/pick-routes.js?v=pickrua1"></script>
 </head>
 <body id="top">
@@ -30,8 +30,8 @@
   <header class="pm-heading">
     <div class="intro">
       <div class="pm-trail"><a href="pick-mastery.html">Pick Mastery</a><span>/</span><a href="pick-mastery-rua.html">RUA</a><span>/</span>02 · 视觉定位</div>
-      <h1>把手伸向眼前这块料<span>从一片黄色里分出两块字牌</span></h1>
-      <p>我给侧视跟踪写了个小测试。在图里画两块黄色字牌，再在中间添一条浅色的反光。人一眼能看出有两块，按颜色把相连的像素圈起来，却很容易连成一整片。等手把其中一块提走，程序就很难沿着刚才的轮廓继续追。</p>
+      <h1>从反光里分开两块字牌<span>量工件，也量它要去的空槽</span></h1>
+      <p>我在一张测试图上画了两块黄色字牌，又在中间补了一小条浅黄色。人看着像反光。程序沿着颜色找连在一起的像素，两块料就有可能变成一个大轮廓。</p>
       <div class="pm-meta">余旺<span>·</span><time datetime="2026-12-30">2026.12.30</time><span>·</span><a href="pick-mastery-rua.html#part-02">系列目录 ↗</a></div>
     </div>
     <figure class="plate vision">
@@ -54,48 +54,47 @@
     <aside class="rail">
       <nav id="contents" aria-label="本文目录">
         <strong>本文目录</strong>
-        <a href="#mask"><span>01</span>黄色只帮我缩小范围</a><a href="#rim"><span>02</span>槽口的黑边也会骗人</a><a href="#burst"><span>03</span>最后只取一帧完整的测量</a>
+        <a href="#mask"><span>01</span>这条反光，只在跟踪时滤掉</a><a href="#rim"><span>02</span>槽边的阴影要用深度再查一次</a><a href="#burst"><span>03</span>三帧都量一遍，最后只取其中一帧</a>
       </nav>
       <a class="directory-link" href="#series-nav">RUA 全部 8 篇 ↓</a>
     </aside>
     <div class="prose">
         <section id="mask">
-          <h2>黄色只帮我缩小范围</h2>
-          <p>工位上事先存着每块料和每个槽的大概位置。有了这份提示，相机可以少找一圈。但哪怕上一次的位置非常准，只要有人重新摆过板，或者刚才抬手带动了旁边一块，旧坐标就不能直接用。</p>
-          <p>我先在新图里找颜色和轮廓，再配上深度。RGB-D 里的 RGB 是彩色图，D 是相机量到的距离。有了桌面作参照，才能把一片黄色换成凸出台面的一块料，量出顶面有多高、边朝哪边。</p>
-          <p>同一块料，侧视跟踪和碰撞检查要分开处理。侧面追踪字牌时，我只取颜色较浓的表面，让淡淡的反光断开。腕部测深和检查碰撞时，仍然保留原来的范围，旁边的料也得算障碍。</p>
-          <p>如果把反光涂得和字牌一样黄，连程序也分不开，两件就先标成看不清。还有一种情况，料还没提，预计抬高后会出现的位置已经有另一片黄色。即使真的提起来，侧面的图也很难分清是谁。我把这道检查放在下手前，先挑容易观察的件。</p>
+          <h2>这条反光，只在跟踪时滤掉</h2>
+          <p>侧面的相机要一路盯着目标。要是起初把两块当成一块，后来提走其中一块，轮廓忽然缺了半边，程序连自己在追谁都说不清。</p>
+          <p>我给侧视跟踪单独做了一层筛选，只留颜色比较浓的部分。再把中间那条浅色改成和字牌一样的黄，两块就分不开了。这个用例里，我宁愿让程序报看不清，也不让它猜一条分界线。</p>
+          <p>这层筛选只给跟踪用。查手指会不会撞到旁边的料时，两块都要留下。还有个容易漏的地方，料没动之前，我先看它抬起来以后会出现在画面的哪里。如果那里已经有一块黄，接下来很难确认是哪一块在跟着手走。</p>
         </section>
         <section id="rim">
-          <h2>槽口的黑边也会骗人</h2>
-          <p>找槽又是另一回事。零件在桌面上凸起来，空槽往板里凹。白板上有阴影移过时，字母槽原有的边会变淡，局部甚至找不到边。只把图像对比度调大，反倒容易描出阴影自己的边。</p>
-          <p>我把找轮廓和查深度分成两步。遇到阴影时，用两种对比度分别找槽沿，检查两边能否对齐，再回到原始深度图确认里面确实空着。为了让边缘看清楚做的过滤，只在找边时用。最后检查空槽还得去看相机原先量到了什么。</p>
+          <h2>槽边的阴影要用深度再查一次</h2>
+          <p>找工件时，腕部相机给我一张彩色图和一张深度图。彩色图用来看轮廓，深度图用来量它高出台面多少。到了白色拼板上，我要找的却是往下凹的空槽。</p>
+          <p>阴影把字母槽的一条边盖住时，直接拉高对比度，有时会描出阴影的轮廓。原来的边缘对不上，我就从同一个字母模型出发，用两种对比度分别找边。两次结果分歧太大就停下来。对上了，还要回到深度图里，确认槽里真的低于板面。</p>
         </section>
         <section id="burst">
-          <h2>最后只取一帧完整的测量</h2>
-          <p>手停稳后，我把同一段静止时间里拍到的三帧或五帧放在一起。先检查曝光有没有重复、相机有没有变，再比较每帧里的工件和槽。只要新旧高度混进同一组，或者其中一帧明显跑偏，就得重新看。</p>
-          <p>只比中心还不够。想象用笔按住字牌中心，另一只手把字牌转一点。笔尖没动，四个角已经挪了。我把平移和转角在外缘带来的位移合在一起，拿它和槽边允许的余量比较。</p>
-          <p>这一组都过关，我才选工件和槽整体上最接近其他帧的那一张，把同一次曝光的位置、角度和高度一起留下。这里还有个角度的小坑。同一组图里，读数刚好跨过正负 180°。按普通数字相减像是转了将近一圈，沿着圆周看，首尾只差 0.2°。我先把跨过正负 180° 的角度接起来，再比变化。</p>
+          <h2>三帧都量一遍，最后只取其中一帧</h2>
+          <p>手停稳后，我把一组图里的位置、角度和高度放在一起比。测试里有三个角度，<strong>179.9°、−180°、−179.9°</strong>。直接拿最大值减最小值，看起来快转了一整圈。把它们放到同一段圆弧上，实际跨度只有 0.2°。</p>
+          <p>转角很小也可能影响入槽。我把中心平移和旋转带来的边角位移合起来看，分别检查工件和空槽。整组一致以后再挑最有代表性的那一帧。上面的测试选中间一帧，位置、角度和高度都从这帧取。</p>
+          <p>有时目标量清了，挡在旁边的料却缺深度。快速预检允许在这个条件下再补两帧。五帧先一起查，再从深度够用的三帧里选。规划手指的路径时，五帧里看到的邻件都要算进去。</p>
         </section>
         <aside class="decision">
-          <small>用例推演</small><h3>三张图里，只有一张量到的高度偏低</h3>
-          <p>两张图的位置很接近，第三张图的高度和另外两张差得很远。</p>
-          <details><summary>看我的判断</summary><p>重新拍这一组。先检查整组是否一致，过了这一关才选其中一帧。直接删掉不合意的高度，会把一次可疑的观测留给下一步。</p></details>
+          <small>用例推演</small><h3>两帧都量到 27 毫米，另一帧只有 24.9 毫米</h3>
+          <p>三帧的中心和方向都很接近，只有高度差得明显。</p>
+          <details><summary>看我的判断</summary><p>先重拍。三次高度相差 2.1 毫米，超过这项检查允许的 1.5 毫米。补拍障碍物深度的那条规则不能用来抹掉目标本身的分歧。</p></details>
         </aside>
       <aside class="references">
         <strong>记录说明</strong>
-        <p>反光、阴影和跨过正负 180° 的转角来自侧视跟踪和定位测试。图按问题重新画过，未使用现场照片。</p>
+        <p>反光和角度跳变是两组独立的测试。侧视示意图按测试场景重画，角度来自定位用例。</p>
         <a href="pick-mastery-02-vision.html#vision">PPO · 另一套双相机定位 ↗</a>
       </aside>
       <nav class="read-on" aria-label="前后篇">
         <a rel="prev" href="rua-01-board.html"><small>← 上一篇 · 01</small><strong>先给 18 件排好号</strong></a>
-        <a rel="next" href="rua-03-grasp.html"><small>下一篇 · 03 →</small><strong>小 E 和小 S 的两次入槽</strong></a>
+        <a rel="next" href="rua-03-grasp.html"><small>下一篇 · 03 →</small><strong>小 E 和小 S，各入槽一次</strong></a>
       </nav>
       <nav class="series-nav" id="series-nav" aria-label="RUA 全部文章">
         <a href="pick-mastery-rua.html#part-02">RUA 系列目录 ↗</a>
         <div><a href="rua-01-board.html"><span>01</span>先给 18 件排好号</a>
-<a href="rua-02-vision.html" aria-current="page"><span>02</span>把手伸向眼前这块料</a>
-<a href="rua-03-grasp.html"><span>03</span>小 E 和小 S 的两次入槽</a>
+<a href="rua-02-vision.html" aria-current="page"><span>02</span>从反光里分开两块字牌</a>
+<a href="rua-03-grasp.html"><span>03</span>小 E 和小 S，各入槽一次</a>
 <a href="rua-04-lift.html"><span>04</span>手合上了，先提一小段</a>
 <a href="rua-05-alignment.html"><span>05</span>手腕到了，字牌还有点偏</a>
 <a href="rua-06-codex.html"><span>06</span>我让 Codex 看图选件</a>

@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f9faf7">
   <title>RUA 07 · 装这一件时，先看下一件 · 余旺</title>
-  <meta name="description" content="借用 FastRUA 的队列，把选件和整理报告挪到动作旁边。现场一变，排好的下一件也要重新看。">
+  <meta name="description" content="我在排队测试里故意拖慢上一件的报告。三轮现场预检另有计时，跟整次装配用时分开算。">
   <link rel="canonical" href="https://2wangyu.github.io/rua-07-queue.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="RUA 07 · 装这一件时，先看下一件">
-  <meta property="og:description" content="借用 FastRUA 的队列，把选件和整理报告挪到动作旁边。现场一变，排好的下一件也要重新看。">
+  <meta property="og:description" content="我在排队测试里故意拖慢上一件的报告。三轮现场预检另有计时，跟整次装配用时分开算。">
   <meta property="og:url" content="https://2wangyu.github.io/rua-07-queue.html">
   <link rel="prev" href="rua-06-codex.html">
   <link rel="next" href="rua-08-verification.html">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="assets/css/portfolio.css?v=home1229a">
-  <link rel="stylesheet" href="assets/css/pick-routes.css?v=pmnav1230b">
+  <link rel="stylesheet" href="assets/css/pick-routes.css?v=ruareview1230">
   <script defer src="assets/js/pick-routes.js?v=pickrua1"></script>
 </head>
 <body id="top">
@@ -30,8 +30,8 @@
   <header class="pm-heading">
     <div class="intro">
       <div class="pm-trail"><a href="pick-mastery.html">Pick Mastery</a><span>/</span><a href="pick-mastery-rua.html">RUA</a><span>/</span>07 · 异步调度</div>
-      <h1>装这一件时，先看下一件<span>预选可以并行，执行必须排队</span></h1>
-      <p>假设手里正拿着“身”，桌上还剩“心”和大 M。我可以先想好下一件拿“心”。但如果刚才退手时把“心”带偏了，提前算好的下手位置就成了麻烦。我想省下等模型和写报告的时间，又得让最后那次现场检查留在原地。</p>
+      <h1>装这一件时，先看下一件<span>先让上一件的报告等一等</span></h1>
+      <p>我在排队测试里故意卡住了第一件的报告。第二件开始之前，不许它写完。要是机械臂也在等这份报告，双方就会一直等下去。这个小测试帮我找到了可以省掉的一段等待。</p>
       <div class="pm-meta">余旺<span>·</span><time datetime="2026-12-30">2026.12.30</time><span>·</span><a href="pick-mastery-rua.html#part-07">系列目录 ↗</a></div>
     </div>
     <figure class="plate queue">
@@ -54,32 +54,33 @@
     <aside class="rail">
       <nav id="contents" aria-label="本文目录">
         <strong>本文目录</strong>
-        <a href="#overlap"><span>01</span>先分清哪些事可以同时做</a><a href="#stale"><span>02</span>“心”还在，位置已经变了</a><a href="#report"><span>03</span>验收结束和报告写完是两个时刻</a>
+        <a href="#overlap"><span>01</span>算路线和选下一件，开工时间不同</a><a href="#stale"><span>02</span>“智”还在手上，“身”先排进队里</a><a href="#report"><span>03</span>让报告慢一点，验收仍得等</a>
       </nav>
       <a class="directory-link" href="#series-nav">RUA 全部 8 篇 ↓</a>
     </aside>
     <div class="prose">
         <section id="overlap">
-          <h2>先分清哪些事可以同时做</h2>
-          <p>按最直白的顺序，先挑一件，算路，抓起来，搬过去，放下，退手，验收，整理图和报告。等这一串全结束，再去看下一件。机械臂动的时候，选下一件这件事一直在等。上一件已经验收，下一件还会等报告排完。</p>
-          <p>我接入了 FastRUA 的队列，把抓手、相机和拼板进度接在自己的执行流程上。开始给手上这件算路线时，另一个进程就可以从剩余候选里先选一件。动作继续往下走，预选结果先排在后面。</p>
-          <p>真正把指令送给机械臂和手的始终只有一个执行线程。预选拿到的是候选名。轮到它时，再拿当前的画面做测量和检查。图上两条色带能上下重叠，机械臂还是一次只装一件。</p>
+          <h2>算路线和选下一件，开工时间不同</h2>
+          <p>最初把流程顺下来，每件都得选料、算路径、抓放、验收、整理图文。按这个顺序做，设备执行动作时，下一件的准备工作一直在等。等手退开了，设备又得等电脑整理报告。</p>
+          <p>我接入 FastRUA 的队列，把两种准备工作分开。正在给这一件算路径时，后台就能顺手拿另一块料试算几何条件。例如手指从这一侧靠过去，旁边还有多少空间。它可以先算一个可能的选项，算完也不代表下一件就拿它。</p>
+          <p>到了<strong>当前件开始运动</strong>这一步，如果后面还没人排队，这轮又允许再做一件，程序才会请 Codex 预选。模型能先选编号、抓法和路线。轮到它时，程序还要用当时的画面重新检查，手不能照着几秒前的位置直接伸过去。</p>
         </section>
         <section id="stale">
-          <h2>“心”还在，位置已经变了</h2>
-          <p>我把最容易出错的地方放在交接时看。预选“心”的时候，大 M 在旁边。上一件退手以后，哪怕“心”没动，大 M 的位置也可能决定手指还能不能从那一侧伸进去。</p>
-          <p>所以预选要带着它依据的现场状态。中间换了队列、相机画面发生变化、运动使原观察过期，或者等得太久，旧建议就得丢掉。即使重新选出来的还是“心”，也要用刚拍的图做预检。</p>
-          <p>只要上一件还没通过验收，排在后面的就不能接着往下做。中途取消，旧的预选和旧的复核回答也不能在恢复时悄悄接着走。</p>
+          <h2>“智”还在手上，“身”先排进队里</h2>
+          <p>有个离线用例把 16 号“智”交给执行线程，留着 14 号“身”给模拟的视觉模块选。我先让回答等一会儿。此时手上的任务仍然是“智”，队列里一个候选也没有。等回答回来，“身”才排在后面。</p>
+          <p>我接着清空队列。测试要求刚排进去的“身”和这轮允许选择的范围一起清掉。中途换任务时，即使旧回答来得很晚，它也不能把刚才那件重新塞回来。</p>
+          <p>还有一种变化发生在桌上。假设“智”离开时顺带碰了旁边的料，下一件依然可以选“身”，刚才算过的那条缝却可能变窄了。我会重新量这条缝。挑哪一件和手指能不能进去，各自要过一关。</p>
         </section>
         <section id="report">
-          <h2>验收结束和报告写完是两个时刻</h2>
-          <p>真正能挪到后面去的是整理报告。手从这一件上方退开，验收回执核对通过，控制设备的那段工作就结束了。剩下的图文还在整理，下一件已经可以开始新的检查。</p>
-          <p>我把“执行结束”和“报告完成”分开记。只拿报告的结束时间减开始时间，会把整理图片的时间也算到机械臂头上。反过来，把每一段都简单相加，又会重复计算重叠的部分。</p>
-          <p>要给出省了多少秒，得拿同一批任务的时间线来比，找出设备真正运动的区间，再把重叠部分合并。这里能说明的是哪些等待可以挪开。手上缺一套可对照的现场计时，我就只在图里标了先后顺序。</p>
+          <h2>让报告慢一点，验收仍得等</h2>
+          <p>开头那个测试用的是另一对零件，先装“智”，再装 01 号大 R。我用模拟执行器记下每次开始工作的线程。两次都得是同一个执行线程，大 R 要能在“智”的报告写完前开始。另一个用例专门模拟上一件还没得到确认的情况，这时队列不能照常往下走。</p>
+          <p>我原本还想在这张图上标出每段用了几秒。翻完记录，能对上的三轮数字只量了其中一个环节。</p>
+          <p id="field-time"><strong>三轮现场预检用时 6.98–7.81 秒。</strong>当时程序已经启动，连接也保持着。计时不含首次连接、人工选点和真机抓取。预检结束时，手还没去拿这块料。</p>
+          <p>因此我把这组秒数留在预检这一栏。要算异步调度给整板省了多少时间，还得在相同条件下把串行和异步两种流程各跑完，逐件对上动作、验收和报告的起止时间。</p>
         </section>
       <aside class="references">
         <strong>记录说明</strong>
-        <p>队列的入队、替换与交接沿用 FastRUA。单线程执行、现场复核和装配进度按这个项目的实现整理。</p>
+        <p>两组排队用例分别检查预选和报告交接。三轮现场计时来自预检记录。<a href="rua-03-grasp.html#new">回看小 S 换手型的经过 ↗</a></p>
         <a href="pick-mastery-10-adapter.html#timing">PPO · 拆开看一次松手的控制时序 ↗</a>
       </aside>
       <nav class="read-on" aria-label="前后篇">
@@ -89,8 +90,8 @@
       <nav class="series-nav" id="series-nav" aria-label="RUA 全部文章">
         <a href="pick-mastery-rua.html#part-07">RUA 系列目录 ↗</a>
         <div><a href="rua-01-board.html"><span>01</span>先给 18 件排好号</a>
-<a href="rua-02-vision.html"><span>02</span>把手伸向眼前这块料</a>
-<a href="rua-03-grasp.html"><span>03</span>小 E 和小 S 的两次入槽</a>
+<a href="rua-02-vision.html"><span>02</span>从反光里分开两块字牌</a>
+<a href="rua-03-grasp.html"><span>03</span>小 E 和小 S，各入槽一次</a>
 <a href="rua-04-lift.html"><span>04</span>手合上了，先提一小段</a>
 <a href="rua-05-alignment.html"><span>05</span>手腕到了，字牌还有点偏</a>
 <a href="rua-06-codex.html"><span>06</span>我让 Codex 看图选件</a>

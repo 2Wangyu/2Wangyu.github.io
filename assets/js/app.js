@@ -1,4 +1,4 @@
-import { BLOG_POSTS, isArticlePage, setPostTitle } from "./blog-data.js?v=pickrua1";
+import { BLOG_POSTS, isArticlePage, setPostTitle } from "./blog-data.js?v=ruareview1230";
 import { loadLocalPosts, mergePosts } from "./blog-store.js?v=rn1230a";
 
 // A short title list on the home page, full cards and search in the archive.

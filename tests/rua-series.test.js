@@ -27,7 +27,7 @@ test("Pick Mastery has one searchable archive row and two linked series", async 
     assert.ok(html.includes("<title>" + route.title + " · 余旺</title>"));
   }
   assert.ok(!isArticlePage("unknown.html"));
-  for (const query of ["RUA 选件", "小 E 小 S", "FastRUA", "异步 退手", "PPO RUA", "试提 手型"]) {
+  for (const query of ["RUA 选件", "小 E 小 S", "FastRUA", "异步 退手", "PPO RUA", "试提 手型", "现场预检", "RUA 回执"]) {
     assert.deepEqual(searchPosts(BLOG_POSTS, query).map(p => p.slug), [project.slug], query);
   }
 });
@@ -104,12 +104,68 @@ test("Simulation, hardware history, check cases and time thresholds are distinct
   assert.match(h, /P3联动模型.*同一批十板仿真复测.*10\/10板.*18件全部落稳.*2\/10板.*位姿和双相机严检/);
   assert.match(h, /v1\.1\.0算法适配层已完成，真机尚未部署/);
   assert.match(h, /旧版零件.*小E一次入槽.*小S一次入槽/);
-  assert.match(plain(stories[2]), /06号小E.*第三次试提.*04号小S.*第一次试提.*实测高度却差了约1毫米/);
+  assert.match(plain(stories[2]), /06号小E.*04号小S.*小E的抓法取自第三次试提，小S取自第一次试提.*实测高度相差约1毫米/);
+  assert.match(plain(stories[2]), /原片.*没法逐帧重判.*这套新手型还缺实测/);
   assert.match(plain(stories[5]), /没有直接发机械臂动作的工具/);
   assert.match(plain(stories[6]), /一个执行线程/);
-  assert.match(plain(stories[7]), /三次不同的曝光.*0\.4秒.*180秒.*统计界线.*没有.*整板成功率或平均耗时/);
+  assert.match(plain(stories[7]), /三次不同的曝光.*0\.4秒.*180秒.*统计界线.*不足以给出整板真机成功率或平均耗时/);
   for (const entry of [hub, index, ...stories]) {
     assert.doesNotMatch(plain(entry), /[?？]|为什么|怎么|如何|是不是|到底能|吗[。，]/);
     assert.doesNotMatch(entry, /<iframe\b|assets\/pick-v1\/[^"' ]+\.mp4|\.jsonl|\.npz|\.zip|\.py\b|github\.com|(?:[A-Z]:\\)|\/outputs\//i);
   }
+});
+
+test("RUA directory, chapter headings, social previews and all eight navigation lists agree", () => {
+  const rows = [...index.matchAll(/<h3>([^<]+)<\/h3><p>([^<]+)<\/p>/g)];
+  assert.equal(rows.length, stories.length);
+  for (const [i, [, title, synopsis]] of rows.entries()) {
+    const number = String(i+1).padStart(2, "0");
+    const story = stories[i];
+    assert.ok(story.includes("<h1>" + title + "<span>"), title);
+    assert.ok(story.includes("<title>RUA " + number + " · " + title + " · 余旺</title>"));
+    for (const attr of ['name="description"', 'property="og:description"']) {
+      assert.ok(story.includes(attr + ' content="' + synopsis + '"'), title);
+    }
+    for (const other of stories) assert.ok(other.includes("<span>" + number + "</span>" + title + "</a>"), title);
+  }
+});
+
+test("RUA field timings stop at precheck and link to the relevant paragraph", () => {
+  const target = posts[6] + "#field-time";
+  const fieldTime = stories[6].match(/<p id="field-time">(.+?)<\/p>/)?.[1];
+  assert.ok(fieldTime);
+  assert.match(plain(fieldTime), /三轮现场预检.*6\.98–7\.81秒.*不含首次连接、人工选点和真机抓取/);
+  for (const page of [hub, index, stories[2], stories[7]]) {
+    assert.ok(page.includes('href="' + target + '"'));
+  }
+  for (const page of [hub, index, stories[6]]) assert.ok(plain(page).includes("6.98–7.81秒"));
+  assert.ok(stories[6].includes('href="' + posts[2] + '#new"'));
+  assert.ok(stories[7].includes('href="' + posts[2] + '#old"'));
+  assert.match(plain(stories[7]), /没有证据把这两次成功归到后来的Codex自主选件流程/);
+  assert.match(plain(stories[5]), /模拟回答.*抓法.*真机复测.*模拟视觉模块/);
+  assert.match(plain(stories[6]), /试算几何条件.*开始运动.*Codex预选.*模拟执行器/);
+});
+
+test("The mock clock shows the durations in order, including the gap", async () => {
+  const chart = stories[7].match(/<figure class="attempt-clock">([\s\S]+?)<\/figure>/)?.[1];
+  assert.ok(chart);
+  const seconds = [...chart.matchAll(/<b>(\d+) 秒<\/b>/g)].map(m => Number(m[1]));
+  assert.deepEqual(seconds, [50, 220, 31]);
+  assert.ok(chart.includes("共 " + seconds.reduce((a, b) => a+b) + " 秒"));
+  const segments = chart.match(/class="clock-strip" aria-hidden="true">(.+?)<\/div>/)?.[1];
+  assert.equal(segments, "<span></span>".repeat(seconds.length));
+  const css = await read("assets/css/pick-routes.css");
+  assert.ok(css.includes("grid-template-columns:" + seconds.map(s => s + "fr").join(" ")));
+});
+
+test("RUA offline examples keep measurement, recovery and per-piece accounting separate", () => {
+  const [board, vision, , lift, fit, , , end] = stories.map(plain);
+  assert.match(board, /离线用例.*07、09、10、12.*6是可以挑选的件数/);
+  assert.match(vision, /179\.9°、−180°、−179\.9°.*0\.2°/);
+  assert.match(lift, /离线测试.*未确认.*2个像素.*4个像素/);
+  assert.match(fit, /合成图.*18°.*21°.*小于0\.4毫米的测试要求.*旁边那块料.*14个像素/);
+  assert.match(end, /离线用例.*17号“能”.*待复核.*补拍三帧/);
+  assert.match(end, /模拟时钟.*50秒.*220秒.*31秒.*81秒.*301秒.*120秒、180秒、300秒/);
+  assert.match(end, /2026年12月28日.*旧版小E和小S各有一次真机入槽记录.*6件.*候选清单.*模拟设备.*没在这个版本里找到同一块板连续装完18件的真机记录/);
+  assert.doesNotMatch(end, /[1-6]\/6|18\/18|2\/2/);
 });

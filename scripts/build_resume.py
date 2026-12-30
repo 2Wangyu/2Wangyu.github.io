@@ -87,7 +87,7 @@ def draw(doc, cv, photo, fingerprint, output):
     def section(node, y):
         x = text(LEFT, y, content(node.find("h3")), BOLD, 13, GREEN)
         line(y-4, x+14)
-        return y + 23
+        return y + 22
 
     def heading(node, y):
         title, period = node.find(".//h4"), content(node.find_class("period")[0])
@@ -122,7 +122,7 @@ def draw(doc, cv, photo, fingerprint, output):
         for li in node.iter("li"):
             c.setFillColor(HexColor(GREEN))
             c.circle(LEFT+3, H-y+3.6, 1.5, stroke=0, fill=1)
-            y = paragraph(li, LEFT+12, y, 17)
+            y = paragraph(li, LEFT+12, y, 16.5)
         return y
 
     # Contact details are read from the two visible links, including their URI schemes.
@@ -144,7 +144,7 @@ def draw(doc, cv, photo, fingerprint, output):
         cv.get_element_by_id(key).getparent()
         for key in ("resume-education", "resume-summary", "resume-projects")
     ]
-    y = section(education, 131)
+    y = section(education, 128)
     y = heading(education, y)
     c.setFillColor(HexColor("#eff6f1"))
     c.roundRect(LEFT, H-y-14, RIGHT-LEFT, 27, 4, fill=1, stroke=0)
@@ -156,7 +156,7 @@ def draw(doc, cv, photo, fingerprint, output):
     y = bullets(education, y+70)
 
     # A two-line project label and a short, linked account of the work.
-    y = section(cases, y+13)
+    y = section(cases, y+10)
     details = LEFT + 128
     for anchor in cases.iter("a"):
         title = content(anchor.find(".//h4"))

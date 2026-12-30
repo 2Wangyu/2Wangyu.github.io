@@ -8,7 +8,7 @@
   <meta name="description" content="余旺，北京交通大学软件工程。Pick Mastery 拼板的 PPO 纠偏与 RUA 视觉装配、双臂开瓶、GPT 与 LIBERO 评测、灵巧手标定、π0.5 抓瓶和河北师大教学项目。附实验记录和一页简历。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="余旺 Yu Wang · 算法工程师 | 项目与简历">
-  <meta property="og:description" content="我用 PPO 和 RUA 两条路线做同一块拼板，另有双臂开瓶实拍、灵巧手标定与机器人操作评测。六个机器人项目、两项算法研究和一页简历。">
+  <meta property="og:description" content="我用 PPO 做仿真拼板纠偏，用 RUA 做视觉装配，记录了两种旧件的单件真机入槽。另有双臂开瓶实拍、灵巧手标定、机器人操作评测和一页简历。">
   <meta property="og:url" content="https://2wangyu.github.io/">
   <meta property="og:image" content="https://2wangyu.github.io/assets/soda/39.jpg">
   <meta property="og:image:alt" content="两只灵巧手配合开汽水的真机实拍">
@@ -43,7 +43,7 @@
           <img src="assets/images/resume-photo.jpg" alt="余旺" width="280" height="327" fetchpriority="high">
         </div>
         <p class="school">北京交通大学 · 软件工程 <span>专业前 5.3%</span></p>
-        <p class="lead">我做机器人操作算法。拼板时，我用 PPO 在仿真里修正入槽偏差，也用 RUA 让模型看图选件。开汽水时，我在双臂真机上让左手抓瓶、右手撬盖。</p>
+        <p class="lead">我做机器人操作算法。拼板时，我用 PPO 在仿真里练入槽纠偏，用 RUA 做看图选件和放置复核。开汽水时，我在双臂真机上让左手抓瓶、右手撬盖。</p>
         <div class="actions">
           <a id="enter-site" href="#resume">查看简历 <span aria-hidden="true">↓</span></a>
           <a href="#work">看项目 <span aria-hidden="true">↓</span></a>
@@ -90,7 +90,7 @@
                 <span class="ppo-score"><strong>10/10 板</strong>每板 18 件退手后全部落稳</span>
                 <span class="ppo-score"><strong>2/10 板</strong>同批通过位姿和双相机严检</span>
                 <span class="ppo-state"><span class="project-stage">v1.1.0 算法适配层已完成，</span><span class="project-stage">真机尚未部署。</span></span>
-                <span class="rua-state"><b>RUA</b> · Codex 看图选件、复核抓放。<span>旧版小 E、小 S 各有一次真机入槽记录。</span></span>
+                <span class="rua-state"><b>RUA</b> · Codex 看图选件，程序控制抓放。<span>旧版小 E、小 S 各有一次真机入槽记录。</span><span>新版暂无整板真机验收记录。</span></span>
               </p>
               <div class="project-links">
                 <a class="project-story" href="pick-mastery.html" aria-label="Pick Mastery 机械臂拼板，共 18 篇">总览 · 18 篇</a>
@@ -184,7 +184,7 @@
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>
             <span>打印</span>
           </button>
-          <a class="download" href="assets/resume/yu-wang.pdf?v=pickrua1" download="余旺-算法工程师-简历.pdf">下载 PDF <span aria-hidden="true">↓</span></a>
+          <a class="download" href="assets/resume/yu-wang.pdf?v=ruareview1230" download="余旺-算法工程师-简历.pdf">下载 PDF <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <p class="print-tip" role="status" hidden>如果浏览器没有弹出打印窗口，可以先下载 PDF 再打印。</p>
@@ -235,7 +235,8 @@
                 <span>P3 联动模型按原布局仿真复测。<span class="project-stage">每板 18 件，</span><span class="project-stage"><strong>10/10 板</strong>退手后全部落稳。</span></span>
                 <span><span class="project-stage">同批按位姿和双相机严检，</span><span class="project-stage">仅 <strong>2/10 板</strong>通过。</span><span class="project-stage">8 板共 9 件腕部终检超差。</span></span>
                 <span>实现九通道映射与腕部补偿。<span class="project-stage">PPO v1.1.0 算法适配层已完成，</span><strong class="project-stage">真机尚未部署。</strong></span>
-                <span><span class="project-stage">RUA 用 Codex 选件、复核抓放。</span><span class="project-stage">旧版小 E、小 S 各有一次真机入槽记录。</span></span>
+                <span><span class="project-stage">RUA 接入 Codex 看图选件与复核，</span><span class="project-stage">实现试提检查、持物纠偏与退手验收。</span></span>
+                <span><span class="project-stage">旧版小 E、小 S 各有一次真机入槽记录。</span><strong class="project-stage">新版暂无整板真机验收记录。</strong></span>
               </p>
             </a>
             <a href="soda-real.html">
@@ -321,6 +322,6 @@
   </footer>
   <div class="copy-notice" role="status" aria-live="polite"></div>
 </div>
-<script type="module" src="assets/js/app.js?v=pickrua1"></script>
+<script type="module" src="assets/js/app.js?v=ruareview1230"></script>
 </body>
 </html>

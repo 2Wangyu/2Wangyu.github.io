@@ -161,6 +161,24 @@ footer a { display:inline-flex; align-items:center; min-height:44px }
 .prose section + section { margin-top:49px }
 .prose section p { margin-top:18px; line-height:2 }
 .prose strong { color:var(--forest) }
+.record-links a { display:grid; grid-template-columns:2em minmax(0,1fr) auto; gap:8px; align-items:baseline; padding:11px 2px; border-bottom:1px solid var(--line); white-space:normal; font-weight:550; color:var(--ink); line-height:1.65 }
+.record-links a b,.record-links a span:last-child { color:var(--forest); font-variant-numeric:tabular-nums }
+.record-links a:hover span:nth-child(2),.prose section a,.references p a { text-decoration:underline; text-underline-offset:4px; text-decoration-color:#8db2a3; color:var(--forest) }
+.prose section a:hover,.references p a:hover { text-decoration-color:currentColor }
+.prose #result a { display:inline-block; white-space:nowrap }
+.references p a { display:flex; width:fit-content; max-width:100%; min-height:44px; align-items:center; font-weight:600; line-height:1.6 }
+.prose #field-time { padding:14px 18px; background:var(--greymint); border-radius:9px }
+.prose #field-time:target { outline:2px solid #a5c6b6; outline-offset:3px }
+.attempt-clock { margin:23px 0 0; padding:16px 0 12px; border-block:1px solid var(--line); font-size:clamp(14px,1.25vw,16px); font-variant-numeric:tabular-nums }
+.attempt-clock figcaption { display:flex; align-items:baseline; flex-wrap:wrap; justify-content:space-between; color:var(--soft); gap:4px 12px; font-size:inherit; margin:0; line-height:1.6 }
+.attempt-clock figcaption span { font-weight:650; color:var(--ink) }
+.clock-strip { display:grid; grid-template-columns:50fr 220fr 31fr; height:16px; margin:13px 0 12px; overflow:hidden; border-radius:4px }
+.attempt-clock ol { margin:0; padding:0; list-style:none }
+.attempt-clock li { display:grid; grid-template-columns:10px minmax(0,1fr) auto; align-items:baseline; gap:10px; line-height:1.65; padding:4px 0 }
+.attempt-clock li::before { content:""; width:10px; height:10px; border-radius:2px }
+.attempt-clock li:first-child::before,.clock-strip span:first-child { background:#b9753f }
+.attempt-clock li:nth-child(2)::before,.clock-strip span:nth-child(2) { background:repeating-linear-gradient(120deg,#dae4e0 0 4px,#9aafa6 4px 6px) }
+.attempt-clock li:last-child::before,.clock-strip span:last-child { background:var(--forest) }
 .references,.decision { font-size:15px; margin-top:36px }
 .decision { background:var(--greymint); padding:23px 26px 14px; border-radius:12px }
 .decision h3 { font-size:19px; margin:4px 0 9px }

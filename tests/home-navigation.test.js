@@ -81,6 +81,7 @@ test("PPO distinguishes the first simulation, P3 re-test and pending deployment"
     assert.match(area, /位姿.*双相机/);
     assert.match(area, /PPO.*v1\.1\.0算法适配层已完成，真机尚未部署/);
     assert.match(area, /RUA.*Codex.*旧版小E、小S各有一次真机入槽记录/);
+    assert.match(area, /RUA.*新版暂无整板真机验收记录/);
   }
 });
 

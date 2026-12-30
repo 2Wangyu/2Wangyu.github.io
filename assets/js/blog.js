@@ -1,4 +1,4 @@
-import { BLOG_POSTS, isArticlePage, setPostTitle } from "./blog-data.js?v=pickrua1";
+import { BLOG_POSTS, isArticlePage, setPostTitle } from "./blog-data.js?v=ruareview1230";
 import { loadLocalPosts, mergePosts, searchPosts } from "./blog-store.js?v=rn1230a";
 
 function element(tagName, className, text) {
